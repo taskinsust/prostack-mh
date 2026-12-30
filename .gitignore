@@ -7,6 +7,20 @@ data/raw/
 data/processed/
 data/private/
 record_level/
+private_manifests/
+private_outputs/
+model_cache/
+checkpoints/
+artifacts/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pickle
+*.joblib
+logs/
+*.log
 
 # Local environment and secrets
 .env
@@ -14,3 +28,7 @@ record_level/
 .venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/

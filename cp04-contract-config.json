@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mode": "synthetic_contract",
+  "data_rights_status": "unverified",
+  "label_order": ["anxiety", "depression"],
+  "seeds": [42, 123, 456],
+  "fold_count": 5,
+  "max_length": 320,
+  "preprocessing_version": "cp04-v1",
+  "model_repositories": {
+    "roberta": "FacebookAI/roberta-base",
+    "distilroberta": "distilbert/distilroberta-base"
+  }
+}
