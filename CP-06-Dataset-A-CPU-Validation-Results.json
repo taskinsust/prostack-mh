@@ -1,0 +1,554 @@
+{
+  "checkpoint": "CP-06 CPU baseline validation",
+  "dataset": "Dataset A (alternative benchmark)",
+  "source": "https://github.com/amurark/mental-health-classification",
+  "data_use_basis": "owner-directed local noncommercial student research; authors' research invitation; explicit dataset license and third-party rights not verified",
+  "source_integrity": {
+    "train": {
+      "name": "both_train.csv",
+      "size_bytes": 16328006,
+      "sha256": "f047dba091ad4a1553998a5e428d6012195296a6c1560d4411872f4027b605b2",
+      "matched": true
+    },
+    "val": {
+      "name": "both_val.csv",
+      "size_bytes": 1756246,
+      "sha256": "3caf0abe998f8695dedce27ee7bcd0d49ec914590fee22c8044e56815d89d678",
+      "matched": true
+    },
+    "test": {
+      "name": "both_test.csv",
+      "size_bytes": 1803070,
+      "sha256": "492686b8e0a425533eb4e097234bdd47035ebe252ed43bfc89566a14041eee8c",
+      "matched": true
+    }
+  },
+  "label_order": [
+    "anxiety",
+    "depression"
+  ],
+  "deduplication": {
+    "qualifying_shingle_pairs": 7,
+    "conflicting_shingle_pairs": 5,
+    "cross_split_shingle_pairs": 0,
+    "connected_groups": 2,
+    "mixed_groups": 2,
+    "rows_removed": 6,
+    "removals_by_split_and_label": {
+      "train": {
+        "0": 3,
+        "1": 3
+      },
+      "val": {
+        "0": 0,
+        "1": 0
+      }
+    }
+  },
+  "source_train_rows": 4872,
+  "prepared_train_rows": 4866,
+  "validation_rows": 496,
+  "test_rows_scored": 0,
+  "test_csv_parsed": false,
+  "prep_seconds": 2.0241200998425484,
+  "shared_vectorization_seconds": 2.1672328000422567,
+  "vocabulary_size": 50000,
+  "vectorizer": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 50000,
+    "sublinear_tf": true,
+    "norm": "l2",
+    "lowercase": true,
+    "token_pattern": "(?u)\\b\\w\\w+\\b"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "device": "CPU",
+    "thread_limit": 4,
+    "packages": {
+      "scikit-learn": "1.7.0",
+      "numpy": "2.3.1",
+      "scipy": "1.16.0",
+      "joblib": "1.5.1",
+      "threadpoolctl": "3.6.0"
+    }
+  },
+  "runs": [
+    {
+      "condition": "E1",
+      "seed": 42,
+      "split": "validation",
+      "status": "completed",
+      "estimator_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 2000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_seconds": 0.1500917999073863,
+      "prediction_seconds": 0.0012355998624116182,
+      "training_presentations": 4894,
+      "training_support": {
+        "0": 2447,
+        "1": 2447
+      },
+      "metrics": {
+        "n": 496,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "probability",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            209,
+            39
+          ],
+          [
+            25,
+            223
+          ]
+        ],
+        "accuracy": 0.8709677419354839,
+        "per_class": {
+          "anxiety": {
+            "support": 248,
+            "precision": 0.8931623931623932,
+            "recall": 0.842741935483871,
+            "f1": 0.8672199170124482,
+            "roc_auc": 0.9586530957336108,
+            "average_precision": 0.9602241762914582,
+            "specificity": 0.8991935483870968
+          },
+          "depression": {
+            "support": 248,
+            "precision": 0.851145038167939,
+            "recall": 0.8991935483870968,
+            "f1": 0.8745098039215686,
+            "roc_auc": 0.9586530957336109,
+            "average_precision": 0.9607699567224421,
+            "specificity": 0.842741935483871
+          }
+        },
+        "macro_precision": 0.8721537156651661,
+        "macro_recall": 0.8709677419354839,
+        "macro_f1": 0.8708648604670084,
+        "macro_roc_auc": 0.9586530957336108,
+        "macro_average_precision": 0.9604970665069501,
+        "depression_positive_f1": 0.8745098039215686,
+        "mcc": 0.7431205112314065,
+        "cohen_kappa": 0.7419354838709677,
+        "macro_jaccard": 0.7712856249441615,
+        "depression_positive_jaccard": 0.7770034843205574,
+        "brier_depression_probability": 0.11335938160579785
+      }
+    },
+    {
+      "condition": "E2",
+      "seed": 42,
+      "split": "validation",
+      "status": "completed",
+      "estimator_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 1000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 42,
+        "tol": 0.0001,
+        "verbose": 0
+      },
+      "fit_seconds": 0.06772850011475384,
+      "prediction_seconds": 0.0004335001576691866,
+      "training_presentations": 4894,
+      "training_support": {
+        "0": 2447,
+        "1": 2447
+      },
+      "metrics": {
+        "n": 496,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "margin",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            215,
+            33
+          ],
+          [
+            28,
+            220
+          ]
+        ],
+        "accuracy": 0.8770161290322581,
+        "per_class": {
+          "anxiety": {
+            "support": 248,
+            "precision": 0.8847736625514403,
+            "recall": 0.8669354838709677,
+            "f1": 0.8757637474541752,
+            "roc_auc": 0.9597099375650365,
+            "average_precision": 0.9588111604552682,
+            "specificity": 0.8870967741935484
+          },
+          "depression": {
+            "support": 248,
+            "precision": 0.8695652173913043,
+            "recall": 0.8870967741935484,
+            "f1": 0.8782435129740519,
+            "roc_auc": 0.9597099375650365,
+            "average_precision": 0.9632734407396617,
+            "specificity": 0.8669354838709677
+          }
+        },
+        "macro_precision": 0.8771694399713723,
+        "macro_recall": 0.877016129032258,
+        "macro_f1": 0.8770036302141135,
+        "macro_roc_auc": 0.9597099375650365,
+        "macro_average_precision": 0.9610423005974649,
+        "depression_positive_f1": 0.8782435129740519,
+        "mcc": 0.7541855534210965,
+        "cohen_kappa": 0.7540322580645161,
+        "macro_jaccard": 0.7809518283562845,
+        "depression_positive_jaccard": 0.7829181494661922,
+        "brier_depression_probability": null
+      }
+    },
+    {
+      "condition": "E1",
+      "seed": 123,
+      "split": "validation",
+      "status": "completed",
+      "estimator_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 2000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 123,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_seconds": 0.1386398000176996,
+      "prediction_seconds": 0.0015567000955343246,
+      "training_presentations": 4894,
+      "training_support": {
+        "0": 2447,
+        "1": 2447
+      },
+      "metrics": {
+        "n": 496,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "probability",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            209,
+            39
+          ],
+          [
+            23,
+            225
+          ]
+        ],
+        "accuracy": 0.875,
+        "per_class": {
+          "anxiety": {
+            "support": 248,
+            "precision": 0.9008620689655172,
+            "recall": 0.842741935483871,
+            "f1": 0.8708333333333333,
+            "roc_auc": 0.9583604318418315,
+            "average_precision": 0.9600783296767461,
+            "specificity": 0.907258064516129
+          },
+          "depression": {
+            "support": 248,
+            "precision": 0.8522727272727273,
+            "recall": 0.907258064516129,
+            "f1": 0.87890625,
+            "roc_auc": 0.9583604318418314,
+            "average_precision": 0.9604216825615924,
+            "specificity": 0.842741935483871
+          }
+        },
+        "macro_precision": 0.8765673981191222,
+        "macro_recall": 0.875,
+        "macro_f1": 0.8748697916666667,
+        "macro_roc_auc": 0.9583604318418315,
+        "macro_average_precision": 0.9602500061191692,
+        "depression_positive_f1": 0.87890625,
+        "mcc": 0.7515657637084617,
+        "cohen_kappa": 0.75,
+        "macro_jaccard": 0.7775949188063309,
+        "depression_positive_jaccard": 0.7839721254355401,
+        "brier_depression_probability": 0.11351643339466405
+      }
+    },
+    {
+      "condition": "E2",
+      "seed": 123,
+      "split": "validation",
+      "status": "completed",
+      "estimator_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 1000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 123,
+        "tol": 0.0001,
+        "verbose": 0
+      },
+      "fit_seconds": 0.060399499954655766,
+      "prediction_seconds": 0.0004303001333028078,
+      "training_presentations": 4894,
+      "training_support": {
+        "0": 2447,
+        "1": 2447
+      },
+      "metrics": {
+        "n": 496,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "margin",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            215,
+            33
+          ],
+          [
+            28,
+            220
+          ]
+        ],
+        "accuracy": 0.8770161290322581,
+        "per_class": {
+          "anxiety": {
+            "support": 248,
+            "precision": 0.8847736625514403,
+            "recall": 0.8669354838709677,
+            "f1": 0.8757637474541752,
+            "roc_auc": 0.9595961238293444,
+            "average_precision": 0.958902905340338,
+            "specificity": 0.8870967741935484
+          },
+          "depression": {
+            "support": 248,
+            "precision": 0.8695652173913043,
+            "recall": 0.8870967741935484,
+            "f1": 0.8782435129740519,
+            "roc_auc": 0.9595961238293444,
+            "average_precision": 0.9630518401166924,
+            "specificity": 0.8669354838709677
+          }
+        },
+        "macro_precision": 0.8771694399713723,
+        "macro_recall": 0.877016129032258,
+        "macro_f1": 0.8770036302141135,
+        "macro_roc_auc": 0.9595961238293444,
+        "macro_average_precision": 0.9609773727285151,
+        "depression_positive_f1": 0.8782435129740519,
+        "mcc": 0.7541855534210965,
+        "cohen_kappa": 0.7540322580645161,
+        "macro_jaccard": 0.7809518283562845,
+        "depression_positive_jaccard": 0.7829181494661922,
+        "brier_depression_probability": null
+      }
+    },
+    {
+      "condition": "E1",
+      "seed": 456,
+      "split": "validation",
+      "status": "completed",
+      "estimator_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 2000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 456,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fit_seconds": 0.1866248999722302,
+      "prediction_seconds": 0.0009787001181393862,
+      "training_presentations": 4894,
+      "training_support": {
+        "0": 2447,
+        "1": 2447
+      },
+      "metrics": {
+        "n": 496,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "probability",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            209,
+            39
+          ],
+          [
+            24,
+            224
+          ]
+        ],
+        "accuracy": 0.8729838709677419,
+        "per_class": {
+          "anxiety": {
+            "support": 248,
+            "precision": 0.8969957081545065,
+            "recall": 0.842741935483871,
+            "f1": 0.8690228690228691,
+            "roc_auc": 0.9580189906347555,
+            "average_precision": 0.9598420291248689,
+            "specificity": 0.9032258064516129
+          },
+          "depression": {
+            "support": 248,
+            "precision": 0.8517110266159695,
+            "recall": 0.9032258064516129,
+            "f1": 0.8767123287671232,
+            "roc_auc": 0.9580189906347555,
+            "average_precision": 0.9599266358528908,
+            "specificity": 0.842741935483871
+          }
+        },
+        "macro_precision": 0.874353367385238,
+        "macro_recall": 0.872983870967742,
+        "macro_f1": 0.8728675988949961,
+        "macro_roc_auc": 0.9580189906347555,
+        "macro_average_precision": 0.9598843324888799,
+        "depression_positive_f1": 0.8767123287671232,
+        "mcc": 0.7473359835499834,
+        "cohen_kappa": 0.7459677419354839,
+        "macro_jaccard": 0.7744350789096126,
+        "depression_positive_jaccard": 0.7804878048780488,
+        "brier_depression_probability": 0.11354579752040819
+      }
+    },
+    {
+      "condition": "E2",
+      "seed": 456,
+      "split": "validation",
+      "status": "completed",
+      "estimator_parameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": "auto",
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "loss": "squared_hinge",
+        "max_iter": 1000,
+        "multi_class": "ovr",
+        "penalty": "l2",
+        "random_state": 456,
+        "tol": 0.0001,
+        "verbose": 0
+      },
+      "fit_seconds": 0.06537359999492764,
+      "prediction_seconds": 0.0005909998435527086,
+      "training_presentations": 4894,
+      "training_support": {
+        "0": 2447,
+        "1": 2447
+      },
+      "metrics": {
+        "n": 496,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "margin",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            215,
+            33
+          ],
+          [
+            28,
+            220
+          ]
+        ],
+        "accuracy": 0.8770161290322581,
+        "per_class": {
+          "anxiety": {
+            "support": 248,
+            "precision": 0.8847736625514403,
+            "recall": 0.8669354838709677,
+            "f1": 0.8757637474541752,
+            "roc_auc": 0.9594660509885535,
+            "average_precision": 0.9588184946390301,
+            "specificity": 0.8870967741935484
+          },
+          "depression": {
+            "support": 248,
+            "precision": 0.8695652173913043,
+            "recall": 0.8870967741935484,
+            "f1": 0.8782435129740519,
+            "roc_auc": 0.9594660509885535,
+            "average_precision": 0.9628474000809135,
+            "specificity": 0.8669354838709677
+          }
+        },
+        "macro_precision": 0.8771694399713723,
+        "macro_recall": 0.877016129032258,
+        "macro_f1": 0.8770036302141135,
+        "macro_roc_auc": 0.9594660509885535,
+        "macro_average_precision": 0.9608329473599718,
+        "depression_positive_f1": 0.8782435129740519,
+        "mcc": 0.7541855534210965,
+        "cohen_kappa": 0.7540322580645161,
+        "macro_jaccard": 0.7809518283562845,
+        "depression_positive_jaccard": 0.7829181494661922,
+        "brier_depression_probability": null
+      }
+    }
+  ],
+  "real_fit_count": 6,
+  "notice": "Validation only; not a final held-out test or clinical diagnosis. Alternative dataset, no author-disjoint guarantee. Aggregate only."
+}
