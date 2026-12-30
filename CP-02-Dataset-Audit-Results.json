@@ -1,0 +1,348 @@
+{
+  "audit_version": "CP-02-v1",
+  "source": "https://github.com/amurark/mental-health-classification",
+  "files": {
+    "train": {
+      "filename": "both_train.csv",
+      "size_bytes": 16328006,
+      "sha256": "f047dba091ad4a1553998a5e428d6012195296a6c1560d4411872f4027b605b2",
+      "rows": 13727
+    },
+    "val": {
+      "filename": "both_val.csv",
+      "size_bytes": 1756246,
+      "sha256": "3caf0abe998f8695dedce27ee7bcd0d49ec914590fee22c8044e56815d89d678",
+      "rows": 1488
+    },
+    "test": {
+      "filename": "both_test.csv",
+      "size_bytes": 1803070,
+      "sha256": "492686b8e0a425533eb4e097234bdd47035ebe252ed43bfc89566a14041eee8c",
+      "rows": 1488
+    }
+  },
+  "schema": [
+    "ID",
+    "title",
+    "post",
+    "class_name",
+    "class_id"
+  ],
+  "source_class_id_mapping": {
+    "adhd": "0",
+    "anxiety": "1",
+    "bipolar": "2",
+    "depression": "3",
+    "ptsd": "4",
+    "none": "5"
+  },
+  "reconstruction_binary_mapping": {
+    "anxiety": 0,
+    "depression": 1
+  },
+  "paper_reported_class_counts": {
+    "adhd": 3082,
+    "anxiety": 3027,
+    "bipolar": 3009,
+    "depression": 3062,
+    "ptsd": 2501,
+    "none": 2478
+  },
+  "observed_minus_paper": {
+    "adhd": -121,
+    "anxiety": -109,
+    "bipolar": -106,
+    "depression": -116,
+    "ptsd": -4,
+    "none": 0
+  },
+  "all_classes": {
+    "rows": 16703,
+    "class_counts": {
+      "adhd": 2961,
+      "anxiety": 2918,
+      "bipolar": 2903,
+      "depression": 2946,
+      "none": 2478,
+      "ptsd": 2497
+    },
+    "split_class_counts": {
+      "train": {
+        "adhd": 2465,
+        "anxiety": 2422,
+        "bipolar": 2407,
+        "depression": 2450,
+        "none": 1982,
+        "ptsd": 2001
+      },
+      "val": {
+        "adhd": 248,
+        "anxiety": 248,
+        "bipolar": 248,
+        "depression": 248,
+        "none": 248,
+        "ptsd": 248
+      },
+      "test": {
+        "adhd": 248,
+        "anxiety": 248,
+        "bipolar": 248,
+        "depression": 248,
+        "none": 248,
+        "ptsd": 248
+      }
+    },
+    "blank_fields": {
+      "ID": 0,
+      "title": 0,
+      "post": 0
+    },
+    "both_text_fields_blank": 0,
+    "duplicates": {
+      "record_id": {
+        "duplicate_groups": 0,
+        "rows_in_duplicate_groups": 0,
+        "within_split_duplicate_groups": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 0,
+        "cross_split_group_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 0
+      },
+      "exact_title_and_body": {
+        "duplicate_groups": 6,
+        "rows_in_duplicate_groups": 12,
+        "within_split_duplicate_groups": {
+          "train": 3,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 3,
+        "cross_split_group_intersections": {
+          "train_val": 0,
+          "train_test": 3,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 2
+      },
+      "normalized_title_and_body": {
+        "duplicate_groups": 6,
+        "rows_in_duplicate_groups": 12,
+        "within_split_duplicate_groups": {
+          "train": 3,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 3,
+        "cross_split_group_intersections": {
+          "train_val": 0,
+          "train_test": 3,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 2
+      },
+      "normalized_body": {
+        "duplicate_groups": 9,
+        "rows_in_duplicate_groups": 19,
+        "within_split_duplicate_groups": {
+          "train": 6,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 4,
+        "cross_split_group_intersections": {
+          "train_val": 1,
+          "train_test": 3,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 3
+      },
+      "normalized_title": {
+        "duplicate_groups": 69,
+        "rows_in_duplicate_groups": 163,
+        "within_split_duplicate_groups": {
+          "train": 50,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 24,
+        "cross_split_group_intersections": {
+          "train_val": 11,
+          "train_test": 13,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 35
+      }
+    },
+    "target_term_occurrences": {
+      "anxiety": {
+        "anxiety": 1884,
+        "depression": 272
+      },
+      "depression": {
+        "anxiety": 250,
+        "depression": 990
+      }
+    }
+  },
+  "binary_subset": {
+    "rows": 5864,
+    "class_counts": {
+      "anxiety": 2918,
+      "depression": 2946
+    },
+    "split_class_counts": {
+      "train": {
+        "anxiety": 2422,
+        "depression": 2450
+      },
+      "val": {
+        "anxiety": 248,
+        "depression": 248
+      },
+      "test": {
+        "anxiety": 248,
+        "depression": 248
+      }
+    },
+    "blank_fields": {
+      "ID": 0,
+      "title": 0,
+      "post": 0
+    },
+    "both_text_fields_blank": 0,
+    "duplicates": {
+      "record_id": {
+        "duplicate_groups": 0,
+        "rows_in_duplicate_groups": 0,
+        "within_split_duplicate_groups": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 0,
+        "cross_split_group_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 0
+      },
+      "exact_title_and_body": {
+        "duplicate_groups": 0,
+        "rows_in_duplicate_groups": 0,
+        "within_split_duplicate_groups": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 0,
+        "cross_split_group_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 0
+      },
+      "normalized_title_and_body": {
+        "duplicate_groups": 0,
+        "rows_in_duplicate_groups": 0,
+        "within_split_duplicate_groups": {
+          "train": 0,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 0,
+        "cross_split_group_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 0
+      },
+      "normalized_body": {
+        "duplicate_groups": 1,
+        "rows_in_duplicate_groups": 2,
+        "within_split_duplicate_groups": {
+          "train": 1,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 0,
+        "cross_split_group_intersections": {
+          "train_val": 0,
+          "train_test": 0,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 1
+      },
+      "normalized_title": {
+        "duplicate_groups": 13,
+        "rows_in_duplicate_groups": 31,
+        "within_split_duplicate_groups": {
+          "train": 10,
+          "val": 0,
+          "test": 0
+        },
+        "cross_split_duplicate_groups": 3,
+        "cross_split_group_intersections": {
+          "train_val": 1,
+          "train_test": 2,
+          "val_test": 0
+        },
+        "conflicting_label_groups": 6
+      }
+    },
+    "target_term_occurrences": {
+      "anxiety": {
+        "anxiety": 1884,
+        "depression": 272
+      },
+      "depression": {
+        "anxiety": 250,
+        "depression": 990
+      }
+    },
+    "near_duplicate_bodies": {
+      "metric": "Jaccard, unique normalized five-word body shingles",
+      "threshold": 0.8,
+      "excluded_short_bodies": 0,
+      "qualifying_pairs": 7,
+      "conflicting_label_pairs": 5,
+      "cross_split_pairs": 0,
+      "within_split_pairs": {
+        "train": 7,
+        "val": 0,
+        "test": 0
+      },
+      "cross_split_pair_counts": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "connected_duplicate_groups": 2,
+      "rows_in_groups": 6,
+      "mixed_label_groups": 2,
+      "projected_removals_by_split_and_class": {
+        "train": {
+          "anxiety": 3,
+          "depression": 3
+        },
+        "val": {},
+        "test": {}
+      }
+    }
+  },
+  "limitations": [
+    "Generated record IDs are not author identifiers; author overlap cannot be measured.",
+    "Normalization uses Unicode NFKC, casefolding, and whitespace collapse; five-word shingle overlap detects lexical near duplicates, not paraphrases or semantic duplicates.",
+    "Class labels identify source forum categories, not confirmed diagnoses.",
+    "No individual records or record-level hashes are exported."
+  ]
+}

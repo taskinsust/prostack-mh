@@ -1,0 +1,16 @@
+# Third-party dataset files and record-level derivatives are not redistributable
+# until the applicable rights and privacy requirements have been verified.
+both_*.csv
+posts_*.csv
+titles_*.csv
+data/raw/
+data/processed/
+data/private/
+record_level/
+
+# Local environment and secrets
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
