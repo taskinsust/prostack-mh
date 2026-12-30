@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "checkpoint": "CP-05",
+  "review_date": "2026-12-30",
+  "status": "readiness_review_only_no_go",
+  "training_authorized": false,
+  "real_data_rights": "unverified",
+  "pretrained_downloads": 0,
+  "real_training_runs": 0,
+  "research_metrics": null,
+  "observed_environment": {
+    "platform": "Windows 11 10.0.26300 x86_64",
+    "python": "3.13.5",
+    "logical_processors": 22,
+    "physical_ram_bytes": 33832394752,
+    "available_ram_bytes_at_probe": 6044274688,
+    "workspace_disk_free_bytes_at_probe": 506339532800,
+    "torch_build": "2.7.1+cpu",
+    "torch_cuda_version": null,
+    "torch_cuda_available": false,
+    "torch_cuda_device_count": 0,
+    "nvidia_smi_on_path": false,
+    "python_launcher_other_interpreters": "py -0p reported no installed Pythons; no separate Python 3.10 demonstrated",
+    "hardware_inventory_cim": "access unavailable; physical GPU presence not established",
+    "packages": {
+      "torch": "2.7.1",
+      "transformers": "4.53.1",
+      "scikit-learn": "1.7.0",
+      "numpy": "2.3.1",
+      "scipy": "1.16.0",
+      "pandas": "2.3.1",
+      "tokenizers": "0.21.2",
+      "huggingface-hub": "0.33.2",
+      "safetensors": "0.5.3",
+      "accelerate": null,
+      "shap": null,
+      "pytest": null,
+      "streamlit": null,
+      "plotly": null
+    },
+    "imports_ok": [
+      "torch.Tensor and torch.cuda",
+      "transformers.AutoTokenizer, AutoModelForSequenceClassification, Trainer, TrainingArguments",
+      "sklearn.model_selection.StratifiedKFold",
+      "sklearn.metrics.accuracy_score, f1_score, roc_auc_score, average_precision_score",
+      "sklearn.linear_model.LogisticRegression",
+      "scipy",
+      "pandas",
+      "safetensors.torch.load_file"
+    ],
+    "pip_check": "No broken requirements found; only installed dependencies, not intended training stack",
+    "training_device_ready": false,
+    "comment": "Read-only import/metadata probes only. No tokenizer/model instantiated, torch.load called, training or timing benchmark executed."
+  },
+  "paper_reference": {
+    "python": "3.10",
+    "torch": "2.2",
+    "transformers": "4.40",
+    "scikit-learn": "1.4",
+    "source": "CP-03-System-Architecture.md; CP-03-Experiment-Protocol.md"
+  },
+  "historical_reference_candidates": {
+    "status": "ARCHIVAL REFERENCE ONLY — not a supported installation recipe, not a resolved lock, not approved for execution",
+    "python": "3.10.x (EOL 2026-10-01)",
+    "torch": "2.2.2 (official cu118/cu121 published; vulnerable historical release)",
+    "transformers": "4.40.2",
+    "scikit-learn": "1.4.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.12.0",
+    "accelerate": "0.29.3",
+    "tokenizers": "0.19.1",
+    "huggingface-hub": "0.23.5",
+    "safetensors": "0.4.3",
+    "shap": "0.45.1",
+    "pytest": "8.2.2",
+    "note": "Patch choices are reconstruction candidates, not versions claimed by paper. Transitive/platform wheel hashes and full resolution not checked. Do not deploy or install in this checkpoint.",
+    "sources": [
+      "https://devguide.python.org/versions/",
+      "https://pytorch.org/get-started/previous-versions/",
+      "https://pypi.org/project/transformers/4.40.2/",
+      "https://pypi.org/project/scikit-learn/1.4.2/",
+      "https://pypi.org/project/numpy/1.26.4/",
+      "https://pypi.org/project/scipy/1.12.0/",
+      "https://pypi.org/project/accelerate/0.29.3/",
+      "https://pypi.org/project/shap/0.45.1/"
+    ]
+  },
+  "supported_runtime_candidate": {
+    "status": "PROPOSED ONLY; approval, full resolver, current vulnerability review and target GPU checks required",
+    "python": "3.12.x supported branch; exact patch pending target",
+    "torch": "2.10.0 candidate (or newer vetted patched release; exact CUDA wheel pending target)",
+    "transformers": "4.57.6 candidate",
+    "accelerate": "1.12.0 candidate",
+    "scikit-learn": "1.7.2 candidate",
+    "tokenizers": "0.22.2 candidate",
+    "safetensors": "0.7.0 candidate",
+    "other_dependencies": "Resolve numpy/scipy/pandas/huggingface-hub and all transitives jointly against target Python, OS and wheels; no unverified pins called a lock.",
+    "optional_later": "SHAP, plotting/UI stack only in separate approved phases",
+    "sources": [
+      "https://pypi.org/project/torch/2.10.0/",
+      "https://pypi.org/project/transformers/4.57.6/",
+      "https://pypi.org/project/accelerate/1.12.0/",
+      "https://pypi.org/project/scikit-learn/1.7.2/",
+      "https://pypi.org/project/tokenizers/0.22.2/",
+      "https://pypi.org/project/safetensors/0.7.0/"
+    ],
+    "note": "Existence and selected Python metadata checked; neither complete resolution nor API/runtime compatibility/security of this whole set verified. No exact package installed or downloaded in CP-05."
+  },
+  "model_loading_policy": {
+    "trust_remote_code": false,
+    "artifact_format": "safetensors only",
+    "allow_pickle_weights": false,
+    "revision_required": "full 40-hex immutable commit",
+    "local_checksum_required": true,
+    "allow_network_during_training": false,
+    "artifact_bytes_verified_locally": false,
+    "security_sources": [
+      "https://github.com/pytorch/pytorch/security/advisories/GHSA-53q9-r3pm-6pq6",
+      "https://github.com/pytorch/pytorch/security/advisories/GHSA-63cw-57p8-fm3p"
+    ],
+    "comment": "Historical torch.load affected releases and installed 2.7.1 are not acceptable for loading untrusted pickle even with weights_only. Patched versions still require advisory scan. Verify approved and pinned tokenizer/config files too."
+  },
+  "models": [
+    {
+      "condition": "E4 / branch A",
+      "repo": "FacebookAI/roberta-base",
+      "revision": "e2da8e2f811d1448a5b465c236feacd80ffbac7b",
+      "license_card": "MIT",
+      "gated": false,
+      "artifact": "model.safetensors",
+      "upstream_weight_sha256": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+      "reported_file_bytes": 498818054,
+      "hash_scope": "pinned revision metadata, no bytes fetched",
+      "status": "metadata pinned; actual load and compatibility pending",
+      "sources": [
+        "https://huggingface.co/api/models/FacebookAI/roberta-base",
+        "https://huggingface.co/FacebookAI/roberta-base/blob/e2da8e2f811d1448a5b465c236feacd80ffbac7b/model.safetensors"
+      ]
+    },
+    {
+      "condition": "E8 / branch B",
+      "repo": "distilbert/distilroberta-base",
+      "revision": "fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b",
+      "license_card": "Apache-2.0",
+      "gated": false,
+      "artifact": "model.safetensors",
+      "upstream_weight_sha256": "2b11ca9cf3d2cbb44cc1a93ad96aedc2894231ae6e33e2d2268c3d7b1ff97663",
+      "reported_file_bytes": 331055963,
+      "hash_scope": "main artifact pointer and same head SHA metadata; exact revision file page inaccessible in this review; reconfirm before download",
+      "status": "metadata pinned; actual load and compatibility pending",
+      "sources": [
+        "https://huggingface.co/api/models/distilbert/distilroberta-base",
+        "https://huggingface.co/distilbert/distilroberta-base/blob/main/model.safetensors"
+      ]
+    },
+    {
+      "condition": "E5",
+      "repo": "microsoft/deberta-base",
+      "revision": "0d1b43ccf21b5acd9f4e5f7b077fa698f05cf195",
+      "license_card": "MIT",
+      "gated": false,
+      "artifact": null,
+      "upstream_weight_sha256": null,
+      "status": "BLOCKED: official pinned inventory offers pytorch_model.bin but no safetensors; verify publisher-authorized equivalent safe artifact or mark E5 unavailable; no pickle or silent substitute",
+      "sources": [
+        "https://huggingface.co/api/models/microsoft/deberta-base"
+      ]
+    },
+    {
+      "condition": "E6",
+      "repo": "distilbert/distilbert-base-uncased",
+      "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+      "license_card": "Apache-2.0",
+      "gated": false,
+      "artifact": "model.safetensors",
+      "upstream_weight_sha256": "5e3f1108e3cb34ee048634875d8482665b65ac713291a7e32396fb18f6ff0063",
+      "reported_file_bytes": 267954768,
+      "hash_scope": "pinned revision metadata; no bytes fetched",
+      "status": "metadata pinned; actual load and compatibility pending",
+      "sources": [
+        "https://huggingface.co/api/models/distilbert/distilbert-base-uncased",
+        "https://huggingface.co/distilbert/distilbert-base-uncased/blob/12040accade4e8a0f71eabdb258fecc2e7e948be/model.safetensors"
+      ]
+    },
+    {
+      "condition": "E7",
+      "repo": "mental/mental-bert-base-uncased",
+      "revision": null,
+      "license_card": "CC-BY-NC-4.0",
+      "gated": true,
+      "artifact": null,
+      "upstream_weight_sha256": null,
+      "status": "BLOCKED: need owner-approved gated access conditions, applicable license, immutable revision and safe artifact; Reddit pretraining overlap unknown",
+      "sources": [
+        "https://huggingface.co/mental/mental-bert-base-uncased"
+      ]
+    },
+    {
+      "condition": "separate GoEmotions audit (not stack feature)",
+      "repo": "SamLowe/roberta-base-go_emotions",
+      "revision": "d75048347613a25d77de8cf6412eaae9fa7b26be",
+      "license_card": "MIT",
+      "artifact": "model.safetensors",
+      "upstream_weight_sha256": "84d6d338b4cf63f0ed3c990a0ce748d32d1d2965c072f4645accaa71af3888c0",
+      "hash_scope": "main artifact pointer; exact revision file view inaccessible, reconfirm before download",
+      "status": "candidate only; underlying data/license review and separate authorization pending; 28 multilabel outputs; pretraining/task dataset overlap unknown",
+      "sources": [
+        "https://huggingface.co/SamLowe/roberta-base-go_emotions",
+        "https://huggingface.co/SamLowe/roberta-base-go_emotions/commit/d75048347613a25d77de8cf6412eaae9fa7b26be",
+        "https://huggingface.co/SamLowe/roberta-base-go_emotions/blob/main/model.safetensors"
+      ]
+    }
+  ],
+  "compute": {
+    "approved_gpu_target": null,
+    "cloud_transfer_approved": false,
+    "spending_approved": false,
+    "load_test_executed": false,
+    "planned_transformer_fits": 45,
+    "primary_branch_fits": 36,
+    "registered_seeds": [
+      42,
+      123,
+      456
+    ],
+    "epochs_max": 30,
+    "per_device_batch_size": 8,
+    "gradient_accumulation": 2,
+    "max_length": 320,
+    "estimated_gpu_hours_using_paper_per_fit_analogy": [
+      30,
+      45
+    ],
+    "estimate_is_measured": false,
+    "notes": "Target local/private single NVIDIA GPU supporting FP16; propose 24 GB VRAM preferred or 16 GB only after calibration, 32+ GB RAM and at least 100 GB scratch provisioned and checked against checkpoint retention. Exact driver/CUDA build and memory/throughput measurement pending. Do not approve cloud or spending by implication.",
+    "fp16_supported_gpu_verified": false
+  }
+}
