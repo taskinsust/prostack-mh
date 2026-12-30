@@ -1,0 +1,435 @@
+{
+  "checkpoint": "CP-06 synthetic baseline implementation",
+  "status": "synthetic_baseline_execution_passed",
+  "notice": "Invented non-personal fantasy inventory only; diagnostic metrics are NOT Dataset A performance or clinical evidence.",
+  "data_rights_status": "unverified",
+  "real_dataset_accessed": false,
+  "real_training_runs": 0,
+  "research_metrics": null,
+  "gpu_required": false,
+  "test_scored": false,
+  "synthetic_fit_count": 6,
+  "packages": {
+    "scikit-learn": "1.7.0",
+    "numpy": "2.3.1",
+    "scipy": "1.16.0",
+    "joblib": "1.5.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "runs": [
+    {
+      "condition": "E1",
+      "seed": 42,
+      "split": "fictional_validation_only",
+      "fixture": {
+        "unique_train_rows": 17,
+        "balanced_train_presentations": 18,
+        "balanced_train_support": {
+          "0": 9,
+          "1": 9
+        },
+        "validation_rows": 4,
+        "test_rows_scored": 0,
+        "vocabulary_size": 150,
+        "vectorization_seconds": 0.002165399957448244
+      },
+      "fit_seconds": 0.0021510999649763107,
+      "inference_seconds": 0.00019509997218847275,
+      "synthetic_diagnostics": {
+        "n": 4,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "probability",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "accuracy": 1.0,
+        "per_class": {
+          "anxiety": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          },
+          "depression": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          }
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "macro_roc_auc": 1.0,
+        "macro_average_precision": 1.0,
+        "depression_positive_f1": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "macro_jaccard": 1.0,
+        "depression_positive_jaccard": 1.0,
+        "brier_depression_probability": 0.14524746449511705
+      }
+    },
+    {
+      "condition": "E2",
+      "seed": 42,
+      "split": "fictional_validation_only",
+      "fixture": {
+        "unique_train_rows": 17,
+        "balanced_train_presentations": 18,
+        "balanced_train_support": {
+          "0": 9,
+          "1": 9
+        },
+        "validation_rows": 4,
+        "test_rows_scored": 0,
+        "vocabulary_size": 150,
+        "vectorization_seconds": 0.002165399957448244
+      },
+      "fit_seconds": 0.0006379000842571259,
+      "inference_seconds": 0.00012500002048909664,
+      "synthetic_diagnostics": {
+        "n": 4,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "margin",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "accuracy": 1.0,
+        "per_class": {
+          "anxiety": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          },
+          "depression": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          }
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "macro_roc_auc": 1.0,
+        "macro_average_precision": 1.0,
+        "depression_positive_f1": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "macro_jaccard": 1.0,
+        "depression_positive_jaccard": 1.0,
+        "brier_depression_probability": null
+      }
+    },
+    {
+      "condition": "E1",
+      "seed": 123,
+      "split": "fictional_validation_only",
+      "fixture": {
+        "unique_train_rows": 17,
+        "balanced_train_presentations": 18,
+        "balanced_train_support": {
+          "0": 9,
+          "1": 9
+        },
+        "validation_rows": 4,
+        "test_rows_scored": 0,
+        "vocabulary_size": 150,
+        "vectorization_seconds": 0.001334599917754531
+      },
+      "fit_seconds": 0.0020957000087946653,
+      "inference_seconds": 0.00016859988681972027,
+      "synthetic_diagnostics": {
+        "n": 4,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "probability",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "accuracy": 1.0,
+        "per_class": {
+          "anxiety": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          },
+          "depression": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          }
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "macro_roc_auc": 1.0,
+        "macro_average_precision": 1.0,
+        "depression_positive_f1": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "macro_jaccard": 1.0,
+        "depression_positive_jaccard": 1.0,
+        "brier_depression_probability": 0.1442336987633526
+      }
+    },
+    {
+      "condition": "E2",
+      "seed": 123,
+      "split": "fictional_validation_only",
+      "fixture": {
+        "unique_train_rows": 17,
+        "balanced_train_presentations": 18,
+        "balanced_train_support": {
+          "0": 9,
+          "1": 9
+        },
+        "validation_rows": 4,
+        "test_rows_scored": 0,
+        "vocabulary_size": 150,
+        "vectorization_seconds": 0.001334599917754531
+      },
+      "fit_seconds": 0.0005455999635159969,
+      "inference_seconds": 0.00012039998546242714,
+      "synthetic_diagnostics": {
+        "n": 4,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "margin",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "accuracy": 1.0,
+        "per_class": {
+          "anxiety": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          },
+          "depression": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          }
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "macro_roc_auc": 1.0,
+        "macro_average_precision": 1.0,
+        "depression_positive_f1": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "macro_jaccard": 1.0,
+        "depression_positive_jaccard": 1.0,
+        "brier_depression_probability": null
+      }
+    },
+    {
+      "condition": "E1",
+      "seed": 456,
+      "split": "fictional_validation_only",
+      "fixture": {
+        "unique_train_rows": 17,
+        "balanced_train_presentations": 18,
+        "balanced_train_support": {
+          "0": 9,
+          "1": 9
+        },
+        "validation_rows": 4,
+        "test_rows_scored": 0,
+        "vocabulary_size": 150,
+        "vectorization_seconds": 0.0013766000047326088
+      },
+      "fit_seconds": 0.002146099926903844,
+      "inference_seconds": 0.00017479993402957916,
+      "synthetic_diagnostics": {
+        "n": 4,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "probability",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "accuracy": 1.0,
+        "per_class": {
+          "anxiety": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          },
+          "depression": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          }
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "macro_roc_auc": 1.0,
+        "macro_average_precision": 1.0,
+        "depression_positive_f1": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "macro_jaccard": 1.0,
+        "depression_positive_jaccard": 1.0,
+        "brier_depression_probability": 0.14524746449511705
+      }
+    },
+    {
+      "condition": "E2",
+      "seed": 456,
+      "split": "fictional_validation_only",
+      "fixture": {
+        "unique_train_rows": 17,
+        "balanced_train_presentations": 18,
+        "balanced_train_support": {
+          "0": 9,
+          "1": 9
+        },
+        "validation_rows": 4,
+        "test_rows_scored": 0,
+        "vocabulary_size": 150,
+        "vectorization_seconds": 0.0013766000047326088
+      },
+      "fit_seconds": 0.0005016999784857035,
+      "inference_seconds": 0.00011870008893311024,
+      "synthetic_diagnostics": {
+        "n": 4,
+        "label_order": [
+          "anxiety",
+          "depression"
+        ],
+        "score_kind": "margin",
+        "confusion_matrix_true_rows_predicted_columns": [
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "accuracy": 1.0,
+        "per_class": {
+          "anxiety": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          },
+          "depression": {
+            "support": 2,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "roc_auc": 1.0,
+            "average_precision": 1.0,
+            "specificity": 1.0
+          }
+        },
+        "macro_precision": 1.0,
+        "macro_recall": 1.0,
+        "macro_f1": 1.0,
+        "macro_roc_auc": 1.0,
+        "macro_average_precision": 1.0,
+        "depression_positive_f1": 1.0,
+        "mcc": 1.0,
+        "cohen_kappa": 1.0,
+        "macro_jaccard": 1.0,
+        "depression_positive_jaccard": 1.0,
+        "brier_depression_probability": null
+      }
+    }
+  ]
+}
