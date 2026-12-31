@@ -59,8 +59,9 @@ The logistic regression learns only from **out-of-fold** predictions: each train
 | CP-06 [CPU](CP-06-Dataset-A-CPU-Validation-Checkpoint.md), [GPU](CP-06-GPU-Validation-Checkpoint.md) | Trained the models | The owner approved local and then private Kaggle processing. Two CPU baselines, then 42 GPU training runs in 8.1 hours with no failures |
 | [CP-07](CP-07-Stacking-Validation-Checkpoint.md) | Combined the two models | No macro F1 gain on validation. Nothing was tuned in response |
 | [CP-08](CP-08-Final-Test-Checkpoint.md) | Ran the final test once | Code and models were frozen first. Stacking and RoBERTa alone were effectively tied |
+| [CP-09](CP-09-Explanation-Checkpoint.md) | Examined what the model relies on | In 40 sampled posts, words like "anxiety" were about 2% of the words but 31% of the attribution, in posts that contain them |
 
-**Not done yet:** the explanation study (SHAP), the separate emotion analysis and a research demo, all described in the [architecture](CP-03-System-Architecture.md). DeBERTa and MentalBERT were registered but could not be run, because of a file-safety rule and gated access.
+**Not done yet:** the public research demo described in the [architecture](CP-03-System-Architecture.md). DeBERTa and MentalBERT were registered but could not be run, because of a file-safety rule and gated access.
 
 ## Data
 
