@@ -1,0 +1,12 @@
+const {check,findPhrases,gate}=require("./engine.js"),a=require("assert"),z=n=>Array(n).fill(0);
+const T=s=>findPhrases(s).found.map(f=>f.scale+f.item),pad=" This is filler text about the weather and the bus ride to town today.";
+a(T("I can't sleep and I feel worthless").join()==="phq3,phq6"); a.deepEqual(T("I am not anxious, no panic at all"),[]); a(T("I'm not eating").includes("phq5"));
+a(T("not anxious, but I feel worthless").join()==="phq6"); a(T("I can’t stop worrying").includes("gad2")); a(T("I don't enjoy music").join()==="phq1");
+let r=check({phq:z(9),gad:z(7),statement:"I can't sleep and I feel worthless."+pad}); a(r.result==="words_more"&&r.zero.length===2&&!r.scoreOnly&&r.software);
+r=check({phq:[0,0,1,0,0,0,0,0,0],gad:z(7),statement:"I can't sleep."+pad}); a(r.result==="match");
+r=check({phq:z(9),gad:z(7),statement:"I can't sleep."+pad}); a(r.result==="not_sure"); r=check({phq:z(9),gad:z(7),statement:"Fine."}); a(r.result==="not_sure");
+r=check({phq:[3,3,3,3,0,0,0,0,0],gad:z(7),statement:"All good."+pad}); a(r.result==="scores_more"&&r.phqBand==="Moderate");
+r=check({phq:[0,0,0,0,0,0,0,0,1],gad:z(7),statement:"All good."+pad}); a(r.safety&&r.scoreOnly&&r.result==="match");
+const c={nWords:30,D:1,A:1}; a(!gate({stack:.95,roberta:.9,distil:.9,masked:.8},c,.7).declined); a(gate({stack:.6,roberta:.6,distil:.4,masked:.6},c,.7).reasons[0][1].includes("disagree"));
+a(gate({stack:.9,roberta:.9,distil:.9,masked:.2},c,.7).reasons[0][0]==="Fragile answer"); a(gate({stack:.9,roberta:.9,distil:.9,masked:.9},{nWords:30,D:0,A:0},.7).declined);
+console.log("engine tests passed");
