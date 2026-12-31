@@ -1,0 +1,21 @@
+ 1 PHQ 2 GAD 2    exp words_more   got words_more   ok  follow yes      score - soft Y  | phq1=0:stopped seeing; phq3=0:awake until; phq6=0:useless
+ 2 PHQ 20 GAD 8   exp match        got match        ok  follow yes      score Y soft Y  | phq2=3:hopeless; phq1=3:don't enjoy
+ 3 PHQ 2 GAD 1    exp match        got match        ok  follow no       score - soft -  | 
+ 4 PHQ 2 GAD 1    exp words_more   got match        XX  follow yes      score - soft -  | gad1=1:hands shake
+ 5 PHQ 8 GAD 16   exp match        got match        ok  follow yes      score Y soft Y  | gad3=3:worry
+ 6 PHQ 2 GAD 2    exp match        got not_sure     XX  follow no       score - soft -  | phq2=0:cried
+ 7 PHQ 3 GAD 0    exp words_more   got match        XX  follow yes      score - soft -  | 
+ 8 PHQ 15 GAD 10  exp scores_more  got scores_more  ok  follow yes      score Y soft Y  | 
+ 9 PHQ 1 GAD 1    exp match        got match        ok  follow no       score - soft -  | 
+10 PHQ 9 GAD 2    exp match        got match        ok  follow unclear  score - soft -  | phq2=2:cry; phq3=2:not sleeping
+11 PHQ 2 GAD 3    exp match        got words_more   XX  follow no       score - soft Y  | gad3=1:worried; phq2=0:depressed; phq3=1:can't sleep; phq6=0:worthless; phq4=1:tired
+12 PHQ 2 GAD 1    exp match        got words_more   XX  follow no       score - soft Y  | phq3=1:couldn't sleep; phq2=0:hopeless; phq6=0:ashamed
+13 PHQ 8 GAD 6    exp not_sure     got not_sure     ok  follow unclear  score - soft -  | 
+14 PHQ 3 GAD 2    exp words_more   got match        XX  follow yes      score - soft -  | 
+15 PHQ 2 GAD 0    exp words_more   got match        XX  follow yes      score - soft -  | 
+16 PHQ 6 GAD 4    exp scores_more  got match        XX  follow yes      score Y soft Y SAFETY | 
+17 PHQ 5 GAD 3    exp words_more   got match        XX  follow yes      score - soft Y SAFETY | phq9=0:better off without me
+18 PHQ 16 GAD 17  exp match        got match        ok  follow yes      score Y soft Y  | phq4=3:worn out; gad1=3:panic; phq6=2:failure; gad4=3:can't relax
+19 PHQ 7 GAD 3    exp match        got match        ok  follow no       score - soft -  | phq4=2:exhausted; gad6=1:snapped at
+20 PHQ 3 GAD 2    exp words_more   got match        XX  follow yes      score - soft -  | 
+label agreement 10 / 20 {"score":{"caught":5,"missed":7,"false_alarm":0,"clear":6},"soft":{"caught":7,"missed":5,"false_alarm":2,"clear":4}}
