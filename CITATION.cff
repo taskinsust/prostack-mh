@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: Khaleque
     given-names: Taskin
-repository-code: "https://github.com/taskinsust/prostack-mh-reproduction"
+repository-code: "https://github.com/taskinsust/prostack-mh"
 license: Apache-2.0
 date-released: 2026-12-31
 references:
