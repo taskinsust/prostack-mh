@@ -60,8 +60,9 @@ The logistic regression learns only from **out-of-fold** predictions: each train
 | [CP-07](CP-07-Stacking-Validation-Checkpoint.md) | Combined the two models | No macro F1 gain on validation. Nothing was tuned in response |
 | [CP-08](CP-08-Final-Test-Checkpoint.md) | Ran the final test once | Code and models were frozen first. Stacking and RoBERTa alone were effectively tied |
 | [CP-09](CP-09-Explanation-Checkpoint.md) | Examined what the model relies on | In 40 sampled posts, words like "anxiety" were about 2% of the words but 31% of the attribution, in posts that contain them |
+| [CP-10](CP-10-Prototype-Checkpoint.md) | Built a [web prototype](prototype/README.md) that compares questionnaire scores with a person's words | On invented cases it caught more than scores alone, but only 6 of 15 in everyday typing. Not reviewed by a clinician |
 
-**Not done yet:** the public research demo described in the [architecture](CP-03-System-Architecture.md). DeBERTa and MentalBERT were registered but could not be run, because of a file-safety rule and gated access.
+**Not done yet:** a clinician review of the prototype's cases. DeBERTa and MentalBERT were registered but could not be run, because of a file-safety rule and gated access.
 
 ## Data
 
@@ -76,7 +77,7 @@ Dataset A is the public release by [Murarka, Radhakrishnan and Ravichandran (202
 **Rights and privacy**
 
 - The authors invite further research, but no explicit dataset license or third-party content rights have been verified. The owner approved noncommercial student research use. That is not legal clearance.
-- This repository holds no posts, post IDs, per-post scores or trained weights. Keep it that way: `.gitignore` helps, but it is not access control.
+- This repository holds no posts, post IDs, per-post scores or ProStack-MH weights. The only model weights here belong to the prototype: a public sentence model, and small classifiers trained on invented text. Keep it that way: `.gitignore` helps, but it is not access control.
 - The Kaggle dataset, notebooks and outputs must stay private.
 
 ## Repository guide
@@ -87,6 +88,7 @@ Dataset A is the public release by [Murarka, Radhakrishnan and Ravichandran (202
 | `CP-*-Results.json` | Totals-only results behind each table |
 | `src/prostack_mh/` | Data checks, preprocessing, metrics and the CPU baselines |
 | `kaggle/` | GPU training, stacking and final-test code, with the notebooks that ran it |
+| `prototype/` | The words-and-scores website, its invented cases and its training code |
 | `tests/` | Unit tests on invented data |
 
 ## Running it
