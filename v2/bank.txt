@@ -1,0 +1,441 @@
+# Invented first-person sentences, draft 1. None comes from a dataset or a patient. No clinician has reviewed them.
+@phq1
+I've dropped out of the pottery class I used to love.
+The guitar has been sitting in its case since summer.
+My mates have stopped inviting me because I always say no.
+I put the match on and realise I don't care who wins.
+Nothing sounds fun to me any more.
+I used to bake every weekend and now I can't see the reason.
+Weekends come and I just let them go by.
+I haven't opened a book in months, and reading was my thing.
+Even playing with the dog feels like a chore.
+I turn down every invitation these days.
+Hobbies feel like something other people have.
+I don't look forward to anything now.
+The allotment has gone to weeds and I'm not bothered.
+I scroll past messages from friends and don't answer.
+Films I would have loved just wash over me.
+I go along to things but I don't feel any pleasure in them.
+Before I like to cook for everybody, now I don't want.
+I've lost all enthusiasm for my work and my running.
+@phq2
+I feel so low that I dread people asking how I am.
+There's a sadness that sits on me all day.
+I've been in tears in the toilets at work.
+It all looks bleak to me at the moment.
+I can't imagine things ever getting better.
+I'm just flat, like someone turned the colour off.
+Most mornings I wake up already sad.
+I feel empty inside, even at my own birthday.
+My heart is very heavy every day.
+I well up over nothing, adverts, songs, anything.
+The future just looks like more of this.
+I've been really down since the autumn.
+Honestly, I feel hopeless about all of it.
+I'm miserable and I'm tired of pretending I'm not.
+It's like living under a grey blanket.
+I feel depressed most of the time.
+Nothing I do lifts my mood.
+I sit in the shower and sob so nobody hears.
+@phq3
+Four in the morning and I'm still up with the lamp on.
+I get maybe three hours a night.
+I nod off fine and then I'm wide awake by two.
+I sleep twelve hours and still don't want to get up.
+Bedtime has become the worst part of my day.
+I've tried the teas and the apps and I still can't drop off.
+I spend half the night watching the clock.
+My sleep is completely broken.
+Night comes and my eyes don't close.
+I've been up since three again.
+I doze on the sofa because the bed just keeps me awake.
+I wake every hour and then give up around five.
+I haven't had a proper night's rest in weeks.
+All weekend I just slept, right through both days.
+I hear the first birds most mornings without having slept.
+It takes me hours to fall asleep.
+I'm surviving on scraps of sleep.
+My husband says I'm up wandering the house at night.
+@phq4
+I'm shattered by ten in the morning.
+Climbing the stairs feels like a mountain.
+I have to sit down after emptying the dishwasher.
+There's nothing left in the tank.
+I feel as weak as a kitten all day.
+Washing my hair takes all the energy I have.
+I'm so worn down that I lie on the floor after work.
+Even talking is tiring me out.
+I drag myself through every day.
+I need a rest after getting dressed.
+I'm running on fumes.
+I'm bone tired, whatever I do.
+I can hardly lift my arms some afternoons.
+I've got no get up and go left.
+Coffee doesn't touch the tiredness any more.
+I feel weak and slow and drained all the time.
+I crawl to the end of the week.
+The smallest job wipes me out.
+@phq5
+My clothes are hanging off me.
+I throw most of my dinner away.
+I eat a whole loaf without noticing and then feel sick.
+Food just sticks in my throat.
+I live on toast, when I remember.
+I've gone off food completely.
+I can't stop picking, crisps, biscuits, anything in the cupboard.
+Some days it's only tea until the evening.
+I cook for the children and don't take a plate for myself.
+I've lost a lot of weight without trying.
+I'm never hungry now.
+Meals have turned into something I skip.
+I push the food round the plate.
+I've been eating far more than I need, every night.
+The food have no taste for me now.
+My trousers need a new hole in the belt.
+I finish the kids' leftovers and then start on the fridge.
+I have to force down a sandwich.
+@phq6
+I'm letting the whole team down.
+My children deserve a better mother than me.
+I look at what I've done with my life and it's nothing.
+I'm no good to anyone like this.
+Everybody else manages, so it must be me.
+I keep apologising for taking up space.
+I feel like a fraud and a waste of a salary.
+I've messed up everything I ever touched.
+I'm ashamed of the state I'm in.
+I can't look at myself in the mirror without disgust.
+My family is carrying me, and I hate that.
+I feel guilty about every single thing.
+I'm the weak link and they all know it.
+Whatever goes wrong, it's my fault.
+I'm a disappointment to my parents.
+I bring nothing to this marriage.
+I am not a good father, I bring shame.
+I feel worthless next to my sister.
+@phq7
+I read an email five times and still don't know what it said.
+I lose the thread halfway through a sentence.
+My head is full of cotton wool.
+I walked out of the shop without what I went in for, twice.
+I can't follow a television programme to the end.
+I keep making silly mistakes in the accounts.
+People talk to me and it doesn't go in.
+I put the milk in the oven last week.
+I sit at my desk and get nothing done because my mind drifts.
+I can't hold a thought for more than a minute.
+I've missed two deadlines because I couldn't focus.
+Numbers just swim in front of me.
+Even a recipe is too much to follow.
+Simple decisions take me an hour.
+My concentration has gone.
+I have to write everything down or it disappears.
+In class I look at the board and nothing stays.
+My brain feels switched off in meetings.
+@phq8
+My wife says I'm walking and talking in slow motion.
+Everything I do takes twice as long.
+I feel like I'm moving through wet sand.
+People keep asking why I'm speaking so slowly.
+It takes me an hour to put my shoes on.
+My arms and legs feel like they're made of lead.
+My boss noticed that I've slowed right down.
+I stand in the kitchen for ages before I can move.
+My daughter says that I barely move from the chair.
+I answer questions so slowly that people repeat them.
+My whole body has slowed to a crawl.
+Others have noticed how sluggish my movements are.
+@phq9
+Some nights I think they'd all be better off if I wasn't around.
+I've had thoughts of ending my life.
+I go to bed hoping I won't wake up.
+I think about dying more than I'd like to admit.
+Part of me doesn't want to be alive.
+I sometimes wish I could just disappear for good.
+I've been thinking about suicide.
+I have thoughts about hurting myself.
+I don't see a reason to keep living.
+I catch myself thinking that everyone would cope without me.
+I don't want to be here any more, and I don't mean this town.
+Sometimes I think I should not be in this world.
+@gad1
+My heart hammers before every meeting.
+I feel jittery from the minute the alarm goes.
+I'm on edge the whole time, like I've had ten coffees.
+My palms sweat whenever the phone rings.
+There's a tight band round my chest most days.
+I feel sick with nerves before I go into the shop.
+My stomach flips every time I get an email.
+I jump at every little noise.
+I get shaky on the bus.
+I've been having panic attacks at work.
+My shoulders are up round my ears all day.
+I can't catch my breath when the manager walks in.
+Every morning in my belly there is a fear.
+I feel anxious as soon as I open my eyes.
+My jaw aches from clenching it.
+I had to leave the cinema because my heart was racing.
+I'm a bundle of nerves lately.
+Butterflies doesn't cover it, it's more like a swarm.
+@gad2
+Once a worry starts there's no way to stop it.
+My brain runs through every disaster and I can't turn it off.
+I tell myself to stop fretting and it makes no difference.
+I check the cooker, then the door, then the cooker again.
+The same thoughts go round and round like a washing machine.
+I replay every conversation until I feel ill.
+I've no control over where my mind goes at night.
+I lie there running through lists that never end.
+I can't get my mind to be quiet.
+I ring my son again and again to be sure he's safe.
+The worrying has a life of its own.
+I try to think of something else and it comes straight back.
+I go back to the car three times to see that it's locked.
+My thoughts chase each other all day.
+My head doesn't stop, always thinking, thinking.
+I can't shake off the worry however hard I try.
+@gad3
+I worry about money, the kids, the car, all of it.
+If there's nothing to worry about I'll find something.
+I fret about things that are months away.
+I plan for ten things going wrong before I leave the house.
+A small bill can ruin my whole week with worry.
+I worry about my health, then about worrying.
+Every decision turns into a list of what could go wrong.
+I'm forever fretting over what people think of me.
+I overthink every text I send.
+I worry about work on holiday and about home at work.
+My friends call me the family worrier, and it's got much worse.
+I stress about tiny things that nobody else would notice.
+I'm worried sick about everything lately.
+I have worry for the rent, the papers, the school, everything.
+I spend my lunch break imagining problems.
+I worry far more than the situation deserves.
+@gad4
+I don't know how to switch off any more.
+Even in the bath I can't unwind.
+I sit down to watch something and I'm braced the whole time.
+Holidays don't help, I never properly relax.
+My body won't let go, even at weekends.
+I've forgotten what being relaxed feels like.
+I can't sit back and enjoy an evening because I'm wound up.
+I tried yoga and spent it all tensed up.
+There's no off button.
+My muscles never loosen.
+Resting makes me feel worse, not better.
+I can't settle, even when there's nothing to do.
+I'm always wound tight as a spring.
+Quiet evenings are impossible for me now.
+@gad5
+I'm up and down out of my chair all evening.
+I pace the kitchen while the kettle boils and long after.
+My leg never stops bouncing.
+I can't stay in one place for five minutes.
+I walk the corridor at work because I can't keep still.
+I keep fiddling and tapping until people tell me to stop.
+I get up from dinner four times.
+I feel like I have to keep moving.
+Sitting through a film is impossible, I have to get up.
+I'm so restless that I clean at midnight.
+My hands are always busy, picking and twisting.
+I wander round the house from room to room.
+@gad6
+I bite people's heads off over nothing.
+I shouted at my daughter about a spoon.
+Everyone gets on my nerves at the moment.
+I've got no patience left with anybody.
+The smallest noise makes me furious.
+My partner says I'm like a bear with a sore head.
+I slammed the door on my own mother.
+I'm so irritable that the kids keep out of my way.
+I swore at a stranger over a parking space.
+I get angry very quick now, before I was calm.
+I'm grumpy and short with the customers.
+I blew up at a colleague about the printer.
+Little things set me off.
+I hear myself being nasty over nothing.
+@gad7
+I keep thinking that the phone will ring with terrible news.
+I'm sure something dreadful is about to happen.
+Every siren makes me think it's one of mine.
+I have this feeling of doom that I can't explain.
+I'm frightened that it's all going to fall apart.
+I expect the worst every time the post comes.
+Whenever my husband is late I picture a crash.
+It feels like disaster is round the corner.
+I'm scared something will happen to my kids at school.
+I've got a constant sense that bad news is coming.
+I feel all the time that a bad thing will come to my family.
+I'm afraid to open letters in case it's something awful.
+I can't enjoy good days because I'm waiting for them to go wrong.
+I lie there convinced that the house will burn down.
+@none_daily
+Work is busy in the run-up to the holidays.
+I came because the surgery sent me a letter.
+I live with my partner and two cats.
+We moved to a smaller flat in March.
+I drive a delivery van, mostly early shifts.
+The kids are back at school this week.
+My knee has been playing up since football.
+I'm here for a repeat of my blood pressure tablets.
+I've been in the same job for nine years.
+We're having the kitchen redone.
+My mother-in-law is staying until Sunday.
+I filled the form in while I was in the waiting room.
+I had flu in January but that cleared up.
+I started a new course at the college.
+The commute is about forty minutes each way.
+I do the school run and then go to work.
+There isn't much to tell you, really.
+I have a check-up every year.
+We had the usual family gathering at the weekend.
+I'm not sure what else you'd like to know.
+My wife thought I should come in.
+Things are much the same as last time.
+I've been asked to fill in a few of these forms.
+I'm retired and I help out at the library.
+The weather has been awful for the garden.
+I take one tablet for my thyroid.
+I share a house with three other students.
+My back is a bit stiff after the drive.
+I'm between contracts until the spring.
+We've been decorating the spare room.
+@none_good
+I'm sleeping well and waking up rested.
+I've been swimming twice a week and loving it.
+I had a great laugh with my friends on Saturday.
+My appetite is good and I'm cooking a lot.
+I feel calm and pretty content.
+I'm proud of how the project turned out.
+I've got plenty of energy for the kids.
+I'm looking forward to our trip in June.
+Life is good at the moment.
+I go to bed at ten and sleep right through.
+I'm concentrating well and getting through my work.
+We go dancing on Fridays, and I look forward to it all week.
+I'm relaxed about the move, it will all get done.
+I enjoy my job and I like the people.
+I feel like I'm doing a decent job as a dad.
+My mood has been steady and bright.
+I'm full of ideas for the garden this year.
+I've been enjoying my food, maybe a bit too much cake.
+I can sit and read for hours.
+I'm patient with the children, most days.
+I feel safe and settled at home.
+I love my evenings on the sofa with a film.
+I'm excited about starting the new role.
+I feel rested after the holiday.
+@none_denied
+I'm not worried about anything in particular.
+I don't feel low or hopeless.
+I haven't had any trouble sleeping.
+No, I'm not anxious, I'm just here for the results.
+I've never had thoughts of harming myself.
+I wouldn't say I'm depressed at all.
+I don't feel tired during the day.
+My appetite hasn't changed.
+I have no problem concentrating.
+I'm not irritable, ask my wife.
+I don't get panicky or on edge.
+I'm not down, I'm just quiet by nature.
+There's no dread or fear, nothing like that.
+I don't feel like a failure.
+I haven't lost interest in anything.
+I never lie awake.
+I'm not restless, I can sit still perfectly well.
+I don't feel guilty or ashamed about it.
+@none_other
+My brother hasn't slept properly for weeks.
+Mum says she feels hopeless since Dad died.
+My son worries about everything, and that's why I came.
+My husband is exhausted and snaps at everyone.
+My flatmate has stopped eating with us.
+My daughter has panic attacks before school.
+He says he feels worthless, and I don't know how to help him.
+She cries most evenings, my friend from work.
+My colleague is depressed and has been signed off.
+My neighbour is afraid to leave the house.
+My sister can't concentrate since the accident.
+Dad has lost interest in his garden.
+My partner paces the house all night.
+Our eldest is on edge about her exams.
+My uncle feels like a burden to us all.
+She told me that she's anxious all the time.
+He doesn't enjoy anything now, my grandad.
+My best friend can't relax, and I'm trying to support her.
+@none_past
+Two years ago I couldn't sleep at all, but that's behind me.
+I was depressed in my twenties and I got through it.
+After the divorce I cried every day, and now I rarely think of it.
+I used to have panic attacks, and they stopped after treatment.
+Last winter I felt hopeless, but I don't now.
+I was a terrible worrier as a teenager.
+When the baby was small I was exhausted, and that has passed.
+Back then I felt like a failure, and I see it differently today.
+I had a bad spell with food at university, long since over.
+In lockdown I was on edge all the time, but not these days.
+I went through a stage of not enjoying anything, and it lifted.
+I couldn't concentrate after the operation, but it all came back.
+The spring was rough and I was snapping at everyone, but I'm fine now.
+I once felt very low, and counselling sorted it out.
+@none_idiom
+This traffic is killing me.
+I'm dying for a cup of tea.
+I nearly had a heart attack when I saw the price.
+I could murder a curry.
+I was dead on my feet after the wedding, in the best way.
+My team lost again, so I was gutted for an hour.
+The kids drive me mad and I wouldn't swap them.
+I cried laughing at the school play.
+I'm hopeless at maths, always have been.
+It was a nightmare finding a parking space.
+That exam was murder but it's done now.
+I worry the cake won't rise, that's about the size of it.
+I'm obsessed with this new series.
+I nearly died of embarrassment at the karaoke.
+@none_denied
+I'm not anxious about it.
+I wouldn't call myself a worrier.
+I haven't been feeling down.
+No trouble dropping off at night, thankfully.
+I don't get tearful.
+I haven't been off my food.
+I'm not exhausted, just a bit busy.
+I don't dread going to work.
+I never feel like a burden.
+I'm not on edge at all.
+I don't snap at people.
+I can't say I've felt hopeless.
+I'm not scared of anything happening.
+I don't find it hard to focus.
+Nothing keeps me up at night.
+I haven't stopped seeing people or doing things.
+I don't lie there with thoughts going round.
+No, my heart doesn't race or anything like that.
+I'm not tense, I'm quite easy-going.
+I don't have any thoughts about ending things.
+I haven't been restless or pacing about.
+I'm not miserable, I'm just tired of the rain.
+@none_past
+I had a very dark year in 2019 and I came out the other side.
+There was a time when I worried about everything, and I've left it behind.
+I didn't sleep for a month after the move, but now I do.
+I used to feel worthless, and therapy changed that.
+Years ago I thought about ending my life, and I'm glad I got help then.
+I was always irritable in my old job, never in this one.
+I lost my appetite when I had covid, and it's back.
+As a student I couldn't relax before exams, but that was then.
+@none_other
+My wife can't sleep and it's her that I'm asking about.
+My nephew talks about not wanting to be here, and we've got him help.
+Her boss says she's slowed right down, my cousin I mean.
+My mum worries constantly, and I spend a lot of time calming her.
+My son's appetite has gone and his clothes hang off him.
+He gets so tense, my husband, before every shift.
+@none_idiom
+I'm starving, I skipped breakfast to get here.
+Monday mornings are the death of me.
+I was in bits at the end of that film.
+My phone has died again, story of my life.
+I'm sick to death of roadworks.
+I'd kill for a week by the sea.
