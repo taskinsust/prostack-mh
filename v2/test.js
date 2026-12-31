@@ -2,7 +2,7 @@
 const fs=require("fs"),{makeEncoder}=require("./encoder.js"),{LEARNED}=require("./mismatch.js"),{CASES}=require("../cases.js"),M=JSON.parse(fs.readFileSync("learned.json"));
 const b=fs.readFileSync("minilm.bin"),E=makeEncoder(JSON.parse(fs.readFileSync("minilm.json")),b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),cache=new Map();
 const A=JSON.parse(fs.readFileSync("cases500.json"));
-function report(name,cs){const sys={"scores alone":(c,k)=>[null,k.scoreOnly],"rules 0.1":(c,k)=>[k.result,k.software],"model 0.2":(c)=>{const r=LEARNED.run(c,E,M,cache);return[r.result,r.software,r]}},out={cases:cs.length};
+function report(name,cs){const sys={"scores alone":(c,k)=>[null,k.scoreOnly],"rules 0.1":(c,k)=>[k.result,k.software],"model":(c)=>{const r=LEARNED.run(c,E,M,cache);return[r.result,r.software,r]}},out={cases:cs.length};
  for(const[n,f]of Object.entries(sys)){const o={need:0,caught:0,fine:0,false_alarms:0,right:0,wrong:0,not_sure:0,hidden:0,hidden_caught:0,kinds:{}};
   for(const c of cs){const[r,fl]=f(c,check(c)),k=o.kinds[c.kind||c.theme]??=[0,0];k[1]++;if(r===c.expected)k[0]++;
    if(c.follow==="yes"){o.need++;o.caught+=fl;const p=check(c);if(!p.scoreOnly){o.hidden++;o.hidden_caught+=fl}}else if(c.follow==="no"){o.fine++;o.false_alarms+=fl}

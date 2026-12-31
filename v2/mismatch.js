@@ -1,10 +1,10 @@
-/* The trained check, version 0.2. A sentence model reads each sentence, 16 small classifiers look for questionnaire problems,
+/* The trained check, version 0.3. A sentence model reads each sentence, 16 small classifiers look for questionnaire problems,
    and a last classifier compares what they found with the scores. Uses check() from engine.js for the fixed safety rules. */
 const LEARNED = (() => {
   const wordsIn = t => (t.toLowerCase().replace(/[\u2018\u2019]/g, "'").match(/[a-z0-9']+/g) || []);
   function sentences(text) { const out = [], re = /[^.!?\n]+[.!?]*/g; let m; while ((m = re.exec(text))) { const s = m[0].trim(); if (/[a-z]/i.test(s)) out.push({ text: s, start: m.index + m[0].indexOf(s) }); } return out; }
   function cues(s) { const t = " " + wordsIn(s).join(" ") + " ", has = r => +r.test(t); return [
-    has(/ (not|no|never|nothing|don't|doesn't|didn't|haven't|hasn't|isn't|wouldn't|wasn't) /), has(/^ (i'm not|i don't|i haven't|i never|i've never|i wouldn't|no|there's no) /),
+    has(/ (not|no|never|nothing|don't|doesn't|didn't|haven't|hasn't|isn't|wouldn't|wasn't) /), has(/^ (i'm not|i don't|i haven't|i never|i've never|i wouldn't|no|there's no) (?!(been able|slept|sleep|eat|eaten|enjoy|want|see|have the|had much)\b)/),
     has(/ (he|she|his|her|him|they|says|told) /), has(/^ (my|our|mum|dad|he|she|her|his) (?!(head|heart|mind|brain|body|chest|stomach|sleep|appetite|mood|clothes|hands|leg|legs|jaw|palms|shoulders|muscles|thoughts|concentration|trousers|arms|hobbies)\b)/), has(/ (i|i'm|i've|me|myself|i'd|i'll) /),
     has(/ (used to|years? ago|last (year|winter|summer|spring)|back then|was|were|had|when i|once|after the|as a (student|teenager|child)) /), has(/ (now|these days|any more|anymore|lately|at the moment|every|always) /), has(/ (stopped|it's back|got through|changed that|behind me|passed|sorted|lifted|fine now|now i do) /)]; }
   const sig = z => 1 / (1 + Math.exp(-z)), dot = (w, x) => { let s = 0; for (let i = 0; i < x.length; i++) s += w[i] * x[i]; return s; };

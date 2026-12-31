@@ -1,0 +1,63 @@
+# Added after model 0.2 was scored, for training only. label(s) | sentence
+phq3,phq4|I haven't been sleeping and I don't have the energy for much.
+phq3|I don't sleep through any more.
+phq3|I haven't slept properly since the spring.
+phq3|I didn't sleep at all on Monday.
+phq5|I haven't had much of an appetite.
+phq5|I don't eat unless someone puts it in front of me.
+phq5|I can't face breakfast or lunch.
+phq1|I don't want to see people any more.
+phq1|I haven't touched my bike in months and I don't miss it.
+phq1,phq2|I don't enjoy things and I can't remember the last time I was happy.
+phq2|I haven't smiled in weeks.
+phq2|i just feel sad all the time and i dont know why
+phq2,phq6|I feel awful about myself and I end up crying.
+phq4|I don't have the strength to get up in the morning.
+phq4|I couldn't face getting up, so I called in sick.
+phq4,phq1|I don't wash or tidy up some days, I can't find the energy.
+phq6|I don't feel good enough for my kids.
+phq6|I never do anything right.
+phq7|I can't keep my mind on what I'm doing.
+phq7|I haven't been able to read or follow anything.
+gad1|My heart races and I have to get out of there.
+gad1|My throat goes tight when I have to speak up in class.
+gad1,gad7|I'm too frightened to go into town on my own.
+gad2|I can't stop going over what I said to people.
+gad2|My mind won't leave me alone when I stop working.
+gad2,gad3|I can't stop worrying about what might happen to my family.
+gad3|I haven't stopped worrying since the letter came.
+gad4|I haven't been able to relax in a long time.
+gad4|I don't ever feel at ease.
+gad5|I can't sit through a meal without getting up.
+gad6|I don't have any patience with my family now.
+gad6,phq6|I lose it with the children and then I feel dreadful about it.
+gad7|I keep looking at the news in case something terrible has happened.
+gad7|It feels as if something is going to go badly wrong.
+phq9|I don't want to wake up in the morning.
+phq9|They would be happier if I was gone.
+phq9|I don't see the point of being alive.
+phq9|I've thought about killing myself.
+phq9|I wish I was dead.
+phq9|I want everything to end and I don't want to go on living.
+|I told the nurse it was nothing.
+|I didn't want to bother anybody with it.
+|I'm fine really, I just wanted a chat.
+|I don't have trouble with my mood or my sleep.
+|I had a cough last month and it's gone.
+|I feel good and I'm back to my usual routine.
+|I'm a bit tired after football, in a nice way.
+|I get butterflies before a match and then I'm fine.
+|I had a bad year after I lost my job, but I'm doing well now.
+|I barely slept when the twins were born, and they're six now.
+|My wife is anxious about flying and I'm not.
+|My dad was depressed for years, and I'm in good health myself.
+|My son can't settle at his new school, so I'm asking for him.
+|I stay up late because I like the quiet.
+|I came for advice about my hay fever tablets.
+|I'm enjoying my studies even though it's hard work.
+|I love the new flat, even with all the mess.
+|My boss asks everyone to do this form.
+|We went away for a few days and I came back refreshed.
+|I haven't been worried or upset about anything.
+|I eat well and I sleep well.
+|I see my friends most weeks and we have a good time.

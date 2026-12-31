@@ -7,13 +7,15 @@ TOP=[k for k in sp if k[:4]!='none']
 S={}                                   # every training sentence, alone and as joined in cases
 for k,v in sp.items():
     for t in v: S[t]=[k] if k in TOP else []
+EX=[l.strip().split('|') for l in open('extra_train.txt') if l.strip() and l[0]!='#']
+for a,t in EX: S[t]=[q for q in a.split(',') if q]
 for c in C:
     for t,l in c['parts']: S[t]=l
 X=list(S); node=lambda f: json.loads(subprocess.run(['node',f],input=json.dumps(X),capture_output=True,text=True,check=True).stdout)
 F=np.hstack([np.array([o['v'] for o in node('embed_cli.js')]),np.array(node('cues_cli.js'),float)*.35])
 Y=np.array([[t in S[x] for t in TOP] for x in X],int); A=Y.max(1); ix={x:i for i,x in enumerate(X)}
 # folds keep a sentence and every joined version of it together
-par={t:i for i,t in enumerate(t for v in sp.values() for t in v)}; root=list(range(len(par)))
+par={t:i for i,t in enumerate([t for v in sp.values() for t in v]+[t for _,t in EX])}; root=list(range(len(par)))
 def find(i):
     while root[i]!=i:i=root[i]
     return i
@@ -58,5 +60,5 @@ E=F[:,:384]; W=E@E.T; W[owner[:,None]==owner[None]]=0; near=W.max(1); fam=float(
 base=[k for k,x in enumerate(X) if x in par]
 row=lambda m:[round(float(v),4) for v in [*m.coef_[0],m.intercept_[0]]]
 fin=lr(bd[1],None).fit(G,y)
-json.dump({'version':'0.2','topics':TOP,'classes':list(fin.classes_),'limit':round(float(limit),2),'safety':round(float(sf),2),'familiar':round(fam,3),'known':[[int(round(v*127)) for v in E[k]] for k in base],'topic':[row((lr(3) if j==R9 else lr(best[1],None)).fit(F,Y[:,j])) for j in range(16)],'any':row(lr(ba[1]).fit(F,A)),
+json.dump({'version':'0.3','topics':TOP,'classes':list(fin.classes_),'limit':round(float(limit),2),'safety':round(float(sf),2),'familiar':round(fam,3),'known':[[int(round(v*127)) for v in E[k]] for k in base],'topic':[row((lr(3) if j==R9 else lr(best[1],None)).fit(F,Y[:,j])) for j in range(16)],'any':row(lr(ba[1]).fit(F,A)),
  'decide':[[round(float(v),4) for v in [*w,b]] for w,b in zip(fin.coef_,fin.intercept_)],'cv':{'accuracy':float((pred==y).mean()),'cases':len(C),'accepted':int((conf>=limit).sum()),'accuracy_accepted':float((pred==y)[conf>=limit].mean())}},open('learned.json','w'),separators=(',',':'))
