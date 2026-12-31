@@ -1,6 +1,6 @@
 /* Scores held-out cases once with the final model, next to the original rules and the scores alone. */
-const fs=require("fs"),{makeEncoder}=require("./encoder.js"),{LEARNED}=require("./mismatch.js"),{CASES}=require("../cases.js"),M=JSON.parse(fs.readFileSync("learned.json"));
-const b=fs.readFileSync("minilm.bin"),E=makeEncoder(JSON.parse(fs.readFileSync("minilm.json")),b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),cache=new Map();
+const fs=require("fs"),{makeEncoder}=require("../site/encoder.js"),{LEARNED}=require("../site/mismatch.js"),{CASES}=require("../site/cases.js"),M=JSON.parse(fs.readFileSync("../site/learned.json"));
+const b=fs.readFileSync("../site/minilm.bin"),E=makeEncoder(JSON.parse(fs.readFileSync("../site/minilm.json")),b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),cache=new Map();
 const A=JSON.parse(fs.readFileSync("cases500.json"));
 function report(name,cs){const sys={"scores alone":(c,k)=>[null,k.scoreOnly],"rules 0.1":(c,k)=>[k.result,k.software],"model":(c)=>{const r=LEARNED.run(c,E,M,cache);return[r.result,r.software,r]}},out={cases:cs.length};
  for(const[n,f]of Object.entries(sys)){const o={need:0,caught:0,fine:0,false_alarms:0,right:0,wrong:0,not_sure:0,hidden:0,hidden_caught:0,kinds:{}};

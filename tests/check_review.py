@@ -6,7 +6,7 @@ async def main():
         for (w,h,th) in ((1280,900,"light"),(400,850,"dark")):
             pg=await b.new_page(viewport=dict(width=w,height=h),color_scheme=th)
             pg.on("pageerror",lambda e:print("ERR",e))
-            await pg.goto("file:///home/claude/prototype/index.html#cases",wait_until="domcontentloaded")
+            await pg.goto("http://localhost:8123/index.html#cases",wait_until="domcontentloaded")
             for v in ("cases","compare","rules","review"):
                 await pg.evaluate(f"location.hash='{v}'"); await pg.wait_for_timeout(250)
                 print(w,v,await pg.evaluate("[document.documentElement.scrollWidth,innerWidth]"))

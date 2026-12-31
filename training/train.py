@@ -61,4 +61,4 @@ base=[k for k,x in enumerate(X) if x in par]
 row=lambda m:[round(float(v),4) for v in [*m.coef_[0],m.intercept_[0]]]
 fin=lr(bd[1],None).fit(G,y)
 json.dump({'version':'0.3','topics':TOP,'classes':list(fin.classes_),'limit':round(float(limit),2),'safety':round(float(sf),2),'familiar':round(fam,3),'known':[[int(round(v*127)) for v in E[k]] for k in base],'topic':[row((lr(3) if j==R9 else lr(best[1],None)).fit(F,Y[:,j])) for j in range(16)],'any':row(lr(ba[1]).fit(F,A)),
- 'decide':[[round(float(v),4) for v in [*w,b]] for w,b in zip(fin.coef_,fin.intercept_)],'cv':{'accuracy':float((pred==y).mean()),'cases':len(C),'accepted':int((conf>=limit).sum()),'accuracy_accepted':float((pred==y)[conf>=limit].mean())}},open('learned.json','w'),separators=(',',':'))
+ 'decide':[[round(float(v),4) for v in [*w,b]] for w,b in zip(fin.coef_,fin.intercept_)],'cv':{'accuracy':float((pred==y).mean()),'cases':len(C),'accepted':int((conf>=limit).sum()),'accuracy_accepted':float((pred==y)[conf>=limit].mean())}},open('../site/learned.json','w'),separators=(',',':'))

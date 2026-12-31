@@ -18,8 +18,8 @@ for k in names:
     if a.ndim==2:
         s=np.abs(a).max(1)/127; s[s==0]=1; man[k]=[list(a.shape),put(s.astype(np.float32)),put(np.round(a/s[:,None]).astype(np.int8))]
     else: man[k]=[list(a.shape),put(a)]
-open('minilm.bin','wb').write(out)
+open('../site/minilm.bin','wb').write(out)
 tk=json.load(open(glob.glob(sys.argv[2]+'/**/tokenizer.json',recursive=True)[0]))['model']['vocab']; v=[None]*len(tk)
 for w,i in tk.items(): v[i]=w
-json.dump({'tensors':man,'vocab':v},open('minilm.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'tensors':man,'vocab':v},open('../site/minilm.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out)/1e6,'MB',len(v))

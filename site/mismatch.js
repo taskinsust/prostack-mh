@@ -25,4 +25,4 @@ const LEARNED = (() => {
   }
   return { sentences, cues, run, feats, features };
 })();
-if (typeof module !== "undefined") { module.exports = { LEARNED }; global.check = require(__dirname.endsWith("v2") ? "../engine.js" : "./engine.js").check; }
+if (typeof module !== "undefined") { module.exports = { LEARNED }; global.check = require("./engine.js").check; }

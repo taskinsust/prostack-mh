@@ -1,5 +1,5 @@
-const fs=require("fs"),{makeEncoder}=require("./encoder.js"),{LEARNED}=require("./mismatch.js"),M=JSON.parse(fs.readFileSync("learned.json"));
-const b=fs.readFileSync("minilm.bin"),E=makeEncoder(JSON.parse(fs.readFileSync("minilm.json")),b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),ch=new Map();
+const fs=require("fs"),{makeEncoder}=require("../site/encoder.js"),{LEARNED}=require("../site/mismatch.js"),M=JSON.parse(fs.readFileSync("../site/learned.json"));
+const b=fs.readFileSync("../site/minilm.bin"),E=makeEncoder(JSON.parse(fs.readFileSync("../site/minilm.json")),b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),ch=new Map();
 const T=JSON.parse(fs.readFileSync("cases500.json")).filter(c=>c.part==="test");let y=[0,0],r=[0,0],n=[0,0];
 for(const c of T){const has=c.parts.some(p=>p[1].includes("phq9")),z=LEARNED.run(c,E,M,ch);const i=has?0:1;n[i]++;y[i]+=z.safetyWords;r[i]+=check(c).safetyWords;if(has)console.log(c.id,z.safetyWords,z.result,z.software,c.phq[8],c.parts.filter(p=>p[1].includes("phq9"))[0][0])}
 console.log("self-harm wording: model",y[0],"rules",r[0],"of",n[0],"| wrongly: model",y[1],"rules",r[1],"of",n[1]);

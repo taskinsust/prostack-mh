@@ -1,4 +1,4 @@
-const {check,findPhrases,gate}=require("./engine.js"),a=require("assert"),z=n=>Array(n).fill(0);
+const {check,findPhrases,gate}=require("../site/engine.js"),a=require("assert"),z=n=>Array(n).fill(0);
 const T=s=>findPhrases(s).found.map(f=>f.scale+f.item),pad=" This is filler text about the weather and the bus ride to town today.";
 a(T("I can't sleep and I feel worthless").join()==="phq3,phq6"); a.deepEqual(T("I am not anxious, no panic at all"),[]); a(T("I'm not eating").includes("phq5"));
 a(T("not anxious, but I feel worthless").join()==="phq6"); a(T("I can’t stop worrying").includes("gad2")); a(T("I don't enjoy music").join()==="phq1");
