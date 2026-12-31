@@ -19,10 +19,10 @@ const LEARNED = (() => {
     for (const s of ss) { let v = cache.get(s.text); if (!v) cache.set(s.text, v = feats(encoder.embed(s.text), cues(s.text))); s.p = M.topic.map(w => sig(dot(w, v) + w[v.length])); s.any = sig(dot(M.any, v) + M.any[v.length]); s.near = Math.max(...M.known.map(k => { let q = 0; for (let i = 0; i < k.length; i++) q += k[i] * v[i]; return q / 127; })); }
     const f = features(ss.map(s => s.p), ss.map(s => s.any), c, M.topics), z = M.decide.map(w => dot(w, f) + w[f.length]), mx = Math.max(...z), e = z.map(a => Math.exp(a - mx)), n = e.reduce((a, b) => a + b), pr = e.map(a => a / n), k = pr.indexOf(Math.max(...pr));
     const r9 = M.topics.indexOf("phq9"), safetyWords = base.safetyWords || ss.some(s => s.p[r9] >= M.safety), short = base.nWords < 15, strange = ss.filter(s => s.near < M.familiar).length * 2 > ss.length;
-    const found = ss.filter(s => s.any >= .5).map(s => { const o = s.p.map((p, i) => [p, M.topics[i]]).sort((a, b) => b[0] - a[0]); return { text: s.text, start: s.start, any: s.any, topics: o.filter((x, i) => !i || x[0] >= .5).slice(0, 3).map(x => x[1]) }; });
+    const found = ss.filter(s => s.any >= .5).map(s => { const o = s.p.map((p, i) => [p, M.topics[i]]).filter(x => x[1] !== "phq9" || x[0] >= M.safety).sort((a, b) => b[0] - a[0]); return { text: s.text, start: s.start, any: s.any, topics: o.filter((x, i) => !i || x[0] >= .5).slice(0, 3).map(x => x[1]) }; });
     const result = short || strange || pr[k] < M.limit ? "not_sure" : M.classes[k];
     return { ...base, result, guess: M.classes[k], confidence: pr[k], probs: pr, short, strange, found, safetyWords, safety: c.phq[8] > 0 || safetyWords, software: base.scoreOnly || safetyWords || result === "words_more" };
   }
   return { sentences, cues, run, feats, features };
 })();
-if (typeof module !== "undefined") { module.exports = { LEARNED }; global.check = require("../engine.js").check; }
+if (typeof module !== "undefined") { module.exports = { LEARNED }; global.check = require(__dirname.endsWith("v2") ? "../engine.js" : "./engine.js").check; }

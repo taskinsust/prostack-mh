@@ -1,0 +1,8 @@
+/* Saves the model's result for every invented case, so the case pages open without the 23 MB download. */
+const fs=require("fs"),{makeEncoder}=require("./encoder.js"),{LEARNED}=require("./mismatch.js"),{CASES}=require("../cases.js"),{TYPED}=require("./typed.js"),M=JSON.parse(fs.readFileSync("learned.json"));
+const b=fs.readFileSync("minilm.bin"),E=makeEncoder(JSON.parse(fs.readFileSync("minilm.json")),b.buffer.slice(b.byteOffset,b.byteOffset+b.length)),ch=new Map(),out={};
+const A=JSON.parse(fs.readFileSync("cases500.json"));
+for(const c of[...CASES,...A,...TYPED]){const r=LEARNED.run(c,E,M,ch);out[c.id]={result:r.result,guess:r.guess,confidence:+r.confidence.toFixed(3),short:r.short,strange:r.strange,safetyWords:r.safetyWords,safety:r.safety,software:r.software,found:r.found.map(f=>({text:f.text,start:f.start,topics:f.topics}))}}
+const slim=A.map(({parts,kind,...c})=>({id:c.id,part:c.part,who:c.who,theme:kind,phq:c.phq,gad:c.gad,statement:c.statement,expected:c.expected,follow:c.follow}));
+const T=JSON.parse(fs.readFileSync("test_results_0.3.json")),T2=JSON.parse(fs.readFileSync("test_results_0.2.json")),pick=t=>Object.fromEntries(Object.entries(t).map(([s,v])=>[s,Object.fromEntries(Object.entries(v).map(([k,o])=>[k,typeof o==="object"?(({kinds,...z})=>z)(o):o]))]));
+fs.writeFileSync("../cases500.js","/* 500 invented cases built by v2/build.py, and saved results of model "+M.version+". No clinician has reviewed them. */\nconst CASES500 = "+JSON.stringify(slim).replace(/\},\{"id"/g,'},\n{"id"')+";\nconst SAVED = "+JSON.stringify(out).replace(/\},"(T?\d+)":/g,'},\n"$1":')+";\nconst TESTS = "+JSON.stringify(pick(T))+";\nconst LEARNED_INFO = "+JSON.stringify({version:M.version,limit:M.limit,cv:M.cv})+";\n");
