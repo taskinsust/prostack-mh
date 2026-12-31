@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "prostack-mh-reproduction"
 version = "0.1.0"
-description = "Synthetic-only implementation contracts for an independent ProStack-MH reconstruction"
+description = "ProStack-MH applied to a new dataset: data checks, metrics and synthetic contract tests"
 requires-python = ">=3.10"
 dependencies = []
 

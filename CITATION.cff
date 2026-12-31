@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it and the original ProStack-MH paper."
-title: "ProStack-MH: independent reconstruction"
+title: "ProStack-MH: extension to a new dataset, with a prototype"
 type: software
 authors:
   - family-names: Khaleque
@@ -13,8 +13,21 @@ references:
     title: "ProStack-MH: An Explainable Stacked Transformer Approach to Anxiety–Depression Differentiation in Real-World Mental-Health Discussions"
     authors:
       - family-names: Hossain
-        given-names: M.
-      - name: "others"
+        given-names: Moinul
+      - family-names: Khaleque
+        given-names: Taskin
+      - family-names: Islam
+        given-names: Md Jahidul
+      - family-names: Das
+        given-names: Sourav Rabi
+      - family-names: Noman
+        given-names: Abdullah Al
+      - family-names: Morol
+        given-names: Md Kishor
+      - family-names: Liew
+        given-names: Tze Hui
+      - family-names: Nandi
+        given-names: Dip
     journal: "IEEE Access"
     volume: 14
     year: 2026

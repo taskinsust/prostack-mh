@@ -1,8 +1,13 @@
-# ProStack-MH: independent reconstruction
+# ProStack-MH: extension to a new dataset, with a prototype
 
-An independent rebuild of **ProStack-MH** (Hossain et al., IEEE Access 2026), a method that combines two language models to tell whether an English post came from an **anxiety** or a **depression** forum. It predicts the forum category. It does not diagnose anyone.
+This project extends our published work on **ProStack-MH** (Hossain, Khaleque et al., IEEE Access 2026), a method that combines two language models to tell whether an English post came from an **anxiety** or a **depression** forum. It predicts the forum category. It does not diagnose anyone.
 
-The paper's original dataset is no longer available, so this project tests the method on a different public dataset, with the rules fixed in advance and one final test.
+It has two parts:
+
+1. **A new dataset.** The paper's approach is applied to a different public dataset, with the rules fixed in advance and one final test.
+2. **A prototype.** A web page compares questionnaire answers with a person's own words, using invented cases.
+
+It is led by Taskin Khaleque, a co-author of the paper, so it is an extension and not an independent replication. The data is different, so the scores can't be compared directly with the paper's.
 
 > **Result:** the method works on the new data, but combining the two models did not beat RoBERTa alone. The difference on the final test was **-0.07 points of macro F1** (95% interval -0.94 to +0.74).
 
@@ -59,7 +64,7 @@ The logistic regression learns only from **out-of-fold** predictions: each train
 
 | Checkpoint | What happened | Outcome |
 |---|---|---|
-| [CP-01](CP-01-ProStack-MH-Reproduction-Feasibility.md), [source audit](CP-01-Addendum-Dataset-Source-Audit.md) | Studied the paper and looked for its data | The Kaggle page was gone, so an exact reproduction was not possible. Several gaps in the paper's description were recorded |
+| [CP-01](CP-01-ProStack-MH-Reproduction-Feasibility.md), [source audit](CP-01-Addendum-Dataset-Source-Audit.md) | Set the purpose, studied the paper and looked for data | The paper's Kaggle page was gone, so the approach was taken to a different dataset. Several gaps in the paper's description were recorded |
 | [CP-02](CP-02-Dataset-Preparation.md) | Chose and audited a replacement, "Dataset A" | Checked labels, duplicates and leakage. Set a rule to remove six conflicting training posts, leaving 5,858 |
 | CP-03 [architecture](CP-03-System-Architecture.md), [protocol](CP-03-Experiment-Protocol.md) | Fixed the design before training | Seeds, folds, settings, metrics and the main comparison were set in advance |
 | [CP-04](CP-04-Implementation-Checkpoint.md) | Built the scaffold | Leakage and data checks, tested only on invented text |

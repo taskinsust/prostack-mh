@@ -1,9 +1,23 @@
-# CP-01 — ProStack-MH: research and reproduction feasibility
+# CP-01 — ProStack-MH: purpose, research and feasibility
 
 **Date:** December 30, 2026  
-**Project:** Independent reconstruction of the ProStack-MH methodology  
+**Purpose updated:** December 31, 2026 (see Project purpose)  
+**Project:** Extension of our published ProStack-MH work to a different dataset, followed by a prototype  
 **Checkpoint state:** Investigation complete with a blocking data-access dependency; awaiting owner review  
 **Scope approval:** CP-01 research only. No repository creation, model training, application implementation, external contact, or data substitution was performed in this checkpoint.
+
+## Project purpose
+
+This project extends our own published work. Taskin Khaleque, who leads it, is a co-author of the ProStack-MH paper (section 2). It has two parts:
+
+1. **Apply the paper's approach to a different dataset.** Use the same method, two language models combined by logistic regression, on data the paper didn't use, and report what it gives.
+2. **Build a prototype.** Turn the work into something people can open and try: a page that compares questionnaire answers with a person's own words, using invented cases. ProStack-MH appears there as a second view.
+
+It doesn't try to repeat the paper's exact numbers. The data is different, so the scores can't be compared directly. It also isn't an independent replication, because a co-author of the paper carried it out.
+
+**What happened next:** route B in section 6 was chosen. [CP-02](CP-02-Dataset-Preparation.md) prepared the new dataset, [CP-08](CP-08-Final-Test-Checkpoint.md) reports the final result, and [CP-10](CP-10-Prototype-Checkpoint.md) covers the prototype.
+
+> **About this update:** this section was added on December 31, 2026, after the experiments and the prototype were finished. CP-01 first described the project as an "independent reconstruction". Sections 1 to 7 are the original December 30 findings, except for the route B status in section 6. Where they say "independent", read "carried out separately from the original code and data".
 
 ## 1. Executive decision
 
@@ -143,7 +157,7 @@ Using depression as the positive class gives accuracy 0.9338447, precision 0.922
 | Route | What it permits | What it cannot prove | Status |
 |---|---|---|---|
 | A — recover the cited dataset | Same-release feature audit, retraining, matched task; potentially user-wise evaluation with required group metadata | Exact results without split and adapter details; token explanations without text | Preferred; currently blocked |
-| B — authorized substitute corpus with anxiety and depression labels and stable group IDs | Independent end-to-end raw-text implementation, transformer tokenization, SHAP, emotion profiling and new evaluation | Same-dataset numerical reproduction or same label/task definition | Requires additional explicit approval |
+| B — authorized substitute corpus with anxiety and depression labels and stable group IDs | Independent end-to-end raw-text implementation, transformer tokenization, SHAP, emotion profiling and new evaluation | Same-dataset numerical reproduction or same label/task definition | **Chosen after CP-01.** Dataset A has no author IDs, so author-separated evaluation was not possible |
 | C — synthetic-only engineering fixture | Test API, input validation and user interface without personal records | Real-world accuracy, published reproduction, generalization, clinical validity | Not a replacement for A/B |
 
 **Candidate external research resource (investigation only):** Georgetown's SMHD dataset documents anxiety and depression groups and predefined user partitions. It contains self-reported conditions rather than the study's forum post-category labels; some users report multiple conditions and source preprocessing excludes condition-referencing posts. Access requires a signed research data-use agreement and forbids reidentification, contact, linkage, and sharing data/excerpts. [S6] If separately approved, first verify institutional/contractual access, allowed processing, class overlap handling and whether the task should be user-level rather than post-level. No request form, agreement, download or author contact has been undertaken in CP-01.
