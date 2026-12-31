@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Words and scores prototype</title>
+<meta name="claude:search" content="A research prototype that puts invented patients' PHQ-9 and GAD-7 answers beside their own words and shows when the two don't match. You can read 20 fictional cases with highlighted phrases, compare it with scores alone, and complete a blinded clinician review. White pages, plum bands and yellow highlighter marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101a);--ink:light-dark(#1d1720,#f4eef5);--soft:light-dark(#655a69,#b9adbd);--line:light-dark(#ded6e0,#3e3043);--panel:light-dark(#f6f1f7,#231a27);--plum:light-dark(#4a1c50,#341339);--mark:light-dark(#ffe45c,#7a6400);--red:light-dark(#c42a17,#ff8b78);--redbg:light-dark(#c42a17,#8f2415);--anx:light-dark(#0f5fb8,#7fb5f5);--dep:light-dark(#8a2f96,#dc9be6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:23px;line-height:1.2;font-weight:800}h3{font-size:18px;font-weight:800}
+.w{padding-inline:max(5vw,16px);max-width:1320px;margin-inline:auto}.soft{color:var(--soft)}.small{font-size:15px}
+button,select,textarea,input{font:inherit;color:inherit}button,.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600}
+button.main{background:var(--plum);border-color:var(--plum);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid var(--anx);outline-offset:2px}
+select,textarea,input[type=text]{width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);font-size:16px}
+[hidden]{display:none!important}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--plum);color:#fff}header .w{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:12px}header b{font-size:19px;margin-inline-end:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px 20px}nav a{color:#fff;text-decoration:none;padding:9px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#ffe45c;font-weight:600}
+.note{background:var(--mark)}.note .w{padding-block:9px;font-size:15px}main>section{padding-block:26px 56px}
+</style>
+<header><div class="w"><b>Words and scores</b><nav id="nav" aria-label="Sections"><a href="#cases">Cases</a><a href="#compare">Scores alone or both?</a><a href="#review">Clinician review</a><a href="#rules">How it decides</a></nav></div></header>
+<div class="note"><div class="w"><strong>Every case is invented.</strong> No clinician has reviewed them yet. This is a research prototype and must not be used for patient care.</div></div>
+<main>
+<style>
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:22px;max-width:760px}.pick label{font-size:15px;color:var(--soft)}
+.verdict{display:grid;gap:4px;padding:18px 22px;border-radius:8px;background:var(--panel);margin-bottom:12px}.verdict h1{font-size:clamp(28px,4.6vw,42px)}.verdict.bad{background:var(--redbg);color:#fff}.verdict.safe{border:3px solid var(--red)}.verdict.unsure{outline:2.5px dashed var(--soft);outline-offset:-2.5px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 44px;margin-top:24px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tot{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}.tot strong{font-size:34px;line-height:1}.track{position:relative;height:12px;background:var(--line);border-radius:6px;margin:4px 0 10px}.track i{position:absolute;inset:0 auto 0 0;background:var(--plum);border-radius:6px}:root[data-theme=dark] .track i{background:#b878c2}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track i{background:#b878c2}}.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:5px 0;border-top:1px solid var(--line);font-size:16px}.item span:last-child{font-weight:600}.item.clash{color:var(--red);font-weight:600}.item em{display:block;font-style:normal;font-size:15px}
+blockquote{margin:14px 0 0;font-size:clamp(20px,2.4vw,25px);line-height:1.6}mark{background:var(--mark);color:inherit;padding:1px 2px;border-radius:3px}mark.zero{box-shadow:0 3px 0 var(--red)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--plum);color:#fff}
+.key{font-size:15px;color:var(--soft);margin-top:14px}.model{background:var(--panel);border-radius:8px;padding:18px 22px;margin-top:26px;display:grid;gap:10px}
+.lean{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--anx) 0 50%,var(--dep) 50%);margin:6px 0}.lean i{position:absolute;top:-6px;width:6px;height:28px;margin-left:-3px;background:var(--ink);border:1.5px solid var(--bg);border-radius:3px}.ends{display:flex;justify-content:space-between;font-size:15px}.model ul{margin:0;padding-inline-start:20px}
+</style>
+<section id="v-cases" class="w"><div class="pick"><button id="prev" aria-label="Previous case">Back</button><div><label for="sel">Fictional case</label><select id="sel"></select></div><button id="next" aria-label="Next case">Next</button></div><div id="case"></div></section>
+<style>
+.bars{display:grid;gap:22px;margin:28px 0;max-width:900px}.bar{display:grid;gap:6px}.bar>div{display:flex;height:46px;border-radius:6px;overflow:hidden;font-weight:800;gap:2px}.bar span{display:grid;place-items:center;background:var(--plum);color:#fff;font-size:19px}.bar span.m{background:var(--line);color:var(--ink)}.bar span.f{background:var(--redbg)}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:14px}th,td{text-align:start;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--soft);border:0}td a{color:inherit}.miss{color:var(--red);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 44px;margin-top:26px}.cols ul{margin:8px 0 0;padding-inline-start:20px}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 9em}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--soft)}}
+</style>
+<section id="v-compare" class="w" hidden></section>
+<style>
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:800;padding:0;margin-bottom:8px}.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 12px;border:1.5px solid var(--soft);border-radius:6px;cursor:pointer}.opts label:has(:checked){background:var(--plum);color:#fff;border-color:var(--plum)}.opts input{width:20px;height:20px;accent-color:#ffe45c}
+.rev{max-width:900px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.prog{height:8px;background:var(--line);border-radius:4px;margin:10px 0 24px}.prog i{display:block;height:100%;background:var(--plum);border-radius:4px}
+</style>
+<section id="v-review" class="w" hidden></section>
+<section id="v-rules" class="w" hidden></section>
+</main>
+<footer style="background:var(--plum);color:#fff"><div class="w" style="padding-block:24px;font-size:16px"><strong>If you're struggling yourself, this site can't help, but people can.</strong> In the US, call or text 988 at any hour, or 911 in an emergency. Elsewhere, call your local emergency number.</div></footer>
+<script src="engine.js"></script><script src="cases.js"></script><script src="model.js"></script><script src="app.js"></script>
+</body></html>

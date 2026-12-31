@@ -1,0 +1,138 @@
+{
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const R = new Map(CASES.map(c => [c.id, check(c)])), G = new Map(CASES.map(c => [c.id, MODEL.cases[c.id] && gate(MODEL.cases[c.id], R.get(c.id), MODEL.limit.limit)]));
+const HEAD = { words_more: "These don't match", scores_more: "These don't match", not_sure: "Not sure", match: "These match" };
+const SHORT = { words_more: "Words say more", scores_more: "Scores say more", not_sure: "Not sure", match: "Match" };
+const PHQ = {}, GAD = {}; for (const [s, i, l] of RULES.topics) (s === "phq" ? PHQ : GAD)[i] = l;
+let cur = 1, look = "check";
+
+/* ---------- pieces shared by the case view and the review ---------- */
+function marked(c, r, mode) {
+  const n = c.statement.length, tag = Array(n).fill(null);
+  if (mode === "check") for (const f of r.found) { const zero = c[f.scale][f.item - 1] === 0; for (let i = f.start; i < f.end; i++) if (!tag[i] || zero) tag[i] = zero ? "zero" : "yes"; }
+  if (mode === "model") for (const [s, w, v] of MODEL.cases[c.id].words) if (Math.abs(v) >= .03) for (let i = s; i < s + w.length; i++) tag[i] = v;
+  let out = "", i = 0;
+  while (i < n) { let j = i; while (j < n && tag[j] === tag[i]) j++; const t = esc(c.statement.slice(i, j)), k = tag[i];
+    out += k === null ? t : typeof k === "number" ? `<mark style="background:color-mix(in srgb,var(${k > 0 ? "--dep" : "--anx"}) ${Math.round(Math.min(60, 14 + Math.abs(k) * 230))}%,transparent)" title="${k > 0 ? "Towards depression" : "Towards anxiety"}">${t}</mark>` : `<mark class="${k}">${t}</mark>`; i = j; }
+  return out;
+}
+function scale(c, r, s, name, max, clash) {
+  const total = r[s], labels = s === "phq" ? PHQ : GAD, hit = new Set(clash ? r.zero.map(t => t.scale + t.item) : []);
+  if (clash && r.safetyWords && c.phq[8] === 0) hit.add("phq9");
+  return `<div class="tot"><strong>${total}</strong><span>of ${max} on ${name}<br><span class="soft small">${r[s + "Band"]}</span></span></div><div class="track" title="The line marks the usual cut-off, 10"><i style="width:${total / max * 100}%"></i><u style="left:${10 / max * 100}%"></u></div>` +
+    c[s].map((v, i) => { const h = hit.has(s + (i + 1)), t = r.topics.find(t => t.scale === s && t.item === i + 1); return `<div class="item ${h ? "clash" : ""}"><span>${esc(labels[i + 1])}${h ? `<em>But says: \u201c${esc(t.phrases[0].text)}\u201d</em>` : ""}</span><span>${v}</span></div>`; }).join("");
+}
+function safety(c, r) {
+  if (!r.safety) return ""; const a = c.phq[8], w = r.safetyWords;
+  return `<div class="verdict safe" role="alert"><h2>Safety concern: check this first</h2><p>${a && w ? "The self-harm question was scored " + a + ", and the words mention it too." : a ? "The self-harm question was scored " + a + ", but the statement doesn't mention it." : "The words suggest thoughts of self-harm, but that question was scored 0."} This alert always shows, whatever else the software finds.</p></div>`;
+}
+function verdict(r, tag = "h1") {
+  const cls = /more/.test(r.result) ? "bad" : r.result === "not_sure" ? "unsure" : "", lead = { words_more: "The words say more than the scores. ", scores_more: "The scores say more than the words. " }[r.result] || "";
+  const quiet = r.safety && r.result === "match";
+  return `<div class="verdict ${cls}"><${tag}>${quiet ? "No mismatch on the other questions" : HEAD[r.result]}</${tag}><p>${lead}${esc(r.reason)}</p></div>`;
+}
+
+/* ---------- 1 and 3: the case view ---------- */
+function drawCase() {
+  const c = CASES.find(k => k.id === cur), r = R.get(cur), m = MODEL.cases[cur], g = G.get(cur);
+  $("sel").value = cur; $("prev").disabled = cur === 1; $("next").disabled = cur === CASES.length;
+  const model = !m ? "" : `<div class="model"><h2>Does it sound more like anxiety or depression?</h2>` + (g.declined
+    ? `<p><strong>Not sure.</strong> ProStack-MH's answer is held back for ${g.reasons.length === 1 ? "this reason" : "these reasons"}:</p><ul>${g.reasons.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join("")}</ul>`
+    : `<p><strong>More like ${g.label} forum posts.</strong> Model confidence ${Math.round(g.confidence * 100)}%.</p><div><div class="lean" role="img" aria-label="Model leaning"><i style="left:${m.stack * 100}%"></i></div><div class="ends"><span>Anxiety</span><span>Depression</span></div></div>`) +
+    `<p class="small soft">ProStack-MH learned from online forum posts, not clinic patients. It compares wording. It can't tell whether someone is unwell or how severe it is.</p></div>`;
+  $("case").innerHTML = safety(c, r) + verdict(r) + `<div class="two"><div><h2>What the form says</h2><p class="soft small">Answers for the last two weeks, 0 to 3. The line marks the usual cut-off, 10.</p>${scale(c, r, "phq", "the PHQ-9 (depression)", 27, true)}${scale(c, r, "gad", "the GAD-7 (anxiety)", 21, true)}</div>
+    <div><h2>What the person says</h2><p class="soft small">${esc(c.who)}. Invented.</p><blockquote>${marked(c, r, look)}</blockquote>
+    ${m ? `<div class="key"><div class="seg" role="group" aria-label="Which words to highlight"><button data-look="check" aria-pressed="${look === "check"}">Checklist words</button><button data-look="model" aria-pressed="${look === "model"}">ProStack-MH words</button></div></div>` : ""}
+    <p class="key">${look === "check" ? (r.found.length ? "Yellow: matches a questionnaire topic. Red underline: that topic was scored 0." : "No checklist words were found in this statement.") + (r.ignored.length ? ` Ignored as ruled out: ${r.ignored.map(f => "\u201c" + esc(f.text) + "\u201d").join(", ")}.` : "") : `<span style="color:var(--anx);font-weight:600">Blue</span> pushed the model towards anxiety, <span style="color:var(--dep);font-weight:600">purple</span> towards depression. Darker means stronger.`}</p>${model}</div></div>`;
+}
+
+/* ---------- 2: scores alone against both ---------- */
+function drawCompare() {
+  const t = { score: { c: 0, m: 0, f: 0 }, soft: { c: 0, m: 0, f: 0 } }, judged = CASES.filter(c => c.follow !== "unclear"), need = judged.filter(c => c.follow === "yes").length, fine = judged.length - need;
+  const cell = (f, flag) => f === "unclear" ? (flag ? "Flagged" : "Not flagged") : f === "yes" ? (flag ? "Caught" : "Missed") : flag ? "False alarm" : "Correctly quiet";
+  for (const c of judged) { const r = R.get(c.id); for (const [n, x] of [["score", r.scoreOnly], ["soft", r.software]]) { if (c.follow === "yes") t[n][x ? "c" : "m"]++; else if (x) t[n].f++; } }
+  const agree = CASES.filter(c => R.get(c.id).result === c.expected).length, held = [...G.values()].filter(g => g && g.declined).length;
+  const bar = (name, k) => `<div class="bar"><strong>${name}</strong><div><span style="width:${k.c / need * 100}%">${k.c} caught</span><span class="m" style="width:${k.m / need * 100}%">${k.m} missed</span></div><span style="font-size:15px;background:none;color:inherit;display:block;font-weight:400">${k.f} false alarm${k.f === 1 ? "" : "s"} among the ${fine} cases that need no follow-up</span></div>`;
+  const cls = s => /Missed|False/.test(s) ? ' class="miss"' : "";
+  $("v-compare").innerHTML = `<h1>Adding the words caught ${t.soft.c - t.score.c} more of ${need} cases, with ${t.soft.f - t.score.f} more false alarms</h1><p style="max-width:70ch;margin-top:12px">That is a weak result. The software still missed ${t.soft.m} of the ${need} invented people who need follow-up. This is the first run, reported without adjusting the rules afterwards.</p>
+    <div class="bars">${bar("Scores alone", t.score)}${bar("Scores and words", t.soft)}</div>
+    <div class="cols"><div><h3>What this does and doesn't show</h3><ul><li>The rules were locked before the cases were written.</li><li>The same author drafted the rules, the cases and the expected answers, so this checks the software, not its value for patients.</li><li>No clinician has confirmed the expected answers yet.</li></ul></div>
+    <div><h3>Other counts</h3><ul><li>The match, don't-match or not-sure result agreed with the draft answer in ${agree} of ${CASES.length} cases.</li><li>ProStack-MH's anxiety-or-depression answer was held back in ${held} of ${CASES.length}.</li><li>${CASES.length - judged.length} cases are left out of the bars because follow-up is a judgement call.</li></ul></div>
+    <div><h3>How a case is flagged</h3><ul><li><strong>Scores alone:</strong> either total is 10 or more, or the self-harm question is above 0.</li><li><strong>Scores and words:</strong> the same, plus words that say more than the scores or mention self-harm.</li><li>\u201cNot sure\u201d doesn't count as a catch.</li></ul></div></div>
+    <h2 style="margin-top:36px">Every case</h2><table class="stack"><thead><tr><th>Case</th><th>Needs follow-up?</th><th>Scores alone</th><th>Scores and words</th><th>Match result</th><th>Draft answer</th></tr></thead><tbody>${CASES.map(c => { const r = R.get(c.id), a = cell(c.follow, r.scoreOnly), b = cell(c.follow, r.software), ok = r.result === c.expected; return `<tr><td data-l="Case"><a href="#cases" data-go="${c.id}">${c.id}. ${esc(c.theme)}</a></td><td data-l="Follow-up?">${{ yes: "Yes", no: "No", unclear: "Judgement call" }[c.follow]}</td><td data-l="Scores alone"${cls(a)}>${a}</td><td data-l="Scores and words"${cls(b)}>${b}</td><td data-l="Match result"${ok ? "" : ' class="miss"'}>${SHORT[r.result]}</td><td data-l="Draft answer">${SHORT[c.expected]}</td></tr>`; }).join("")}</tbody></table>`;
+}
+
+/* ---------- 4: clinician review, blinded until each answer is locked ---------- */
+const KEY = "words-scores-review-v1", ORDER = [7, 13, 2, 16, 11, 4, 19, 1, 15, 9, 18, 6, 14, 3, 17, 12, 5, 20, 8, 10];
+const blank = () => ({ on: false, at: 0, role: "", ans: {}, rules: "", started: "" });
+let S = blank(); try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const now = () => new Date().toISOString();
+const Q = { match: ["Do the words match the scores?", [["match", "They match"], ["words_more", "Words say more"], ["scores_more", "Scores say more"], ["not_sure", "Not sure"]]], follow: ["Would you follow up with this person?", [["yes", "Yes"], ["no", "No"], ["unclear", "Can't tell"]]], real: ["Is the case realistic?", [["yes", "Yes"], ["edit", "Needs changes"], ["no", "No"]]], agree: ["Do you agree with the software?", [["agree", "Agree"], ["partly", "Partly"], ["disagree", "Disagree"]]] };
+const ask = (k, v, dis) => `<fieldset ${dis ? "disabled" : ""}><legend>${Q[k][0]}</legend><div class="opts">${Q[k][1].map(([a, b]) => `<label><input type="radio" name="${k}" value="${a}" ${v === a ? "checked" : ""}>${b}</label>`).join("")}</div></fieldset>`;
+const say = (k, v) => (Q[k][1].find(x => x[0] === v) || [, "-"])[1];
+function drawReview() {
+  $("nav").hidden = S.on && S.at < ORDER.length; const box = $("v-review"), done = ORDER.filter(i => S.ans[i] && S.ans[i].agree).length;
+  if (!S.on) { box.innerHTML = `<div class="rev"><h1>Review 20 cases before you see what the software said</h1><p style="margin-top:14px">You read each fictional case and give your own view. That answer is then locked, the software's result appears, and you say whether you agree. It has no right answers built in, and disagreement is the most useful part.</p>
+    <p style="margin-top:12px"><strong>For a fair review, don't open the other pages first.</strong> They show the software's results.</p>
+    <p style="margin-top:12px">Your answers stay in this browser until you download them. Don't enter anything about a real patient.</p><div style="margin-top:20px;max-width:420px"><label for="role"><strong>Your role</strong> (optional, no name needed)</label><input type="text" id="role" value="${esc(S.role)}" placeholder="Psychologist, 8 years"></div>
+    <div class="acts"><button class="main" data-r="start">${Object.keys(S.ans).length ? "Continue the review" : "Start the review"}</button>${Object.keys(S.ans).length ? `<button data-r="end">Go to download</button>` : ""}</div></div>`; return; }
+  if (S.at >= ORDER.length) { const a = Object.values(S.ans).filter(x => x.agree); box.innerHTML = `<div class="rev"><h1>${done === ORDER.length ? "Thank you. The review is finished" : `${done} of ${ORDER.length} cases reviewed`}</h1><p style="margin-top:14px">You agreed with the software on ${a.filter(x => x.agree === "agree").length}, partly on ${a.filter(x => x.agree === "partly").length}, and disagreed on ${a.filter(x => x.agree === "disagree").length}.</p>
+    <div style="margin-top:20px"><label for="rulesnote"><strong>Anything to change in the checklist?</strong> Phrases to add or remove, or limits that seem wrong. <a href="#rules" style="color:inherit">See the checklist</a></label><textarea id="rulesnote" rows="5">${esc(S.rules)}</textarea></div>
+    <div class="acts"><button class="main" data-r="csv">Download as a spreadsheet file</button><button data-r="copy">Copy answers</button>${done < ORDER.length ? `<button data-r="resume">Finish the remaining cases</button>` : ""}<button data-r="clear">Delete my answers</button></div><p id="msg" class="small" style="margin-top:12px" role="status"></p></div>`; return; }
+  const id = ORDER[S.at], c = CASES.find(k => k.id === id), r = R.get(id), a = S.ans[id] || {}, lock = !!a.locked;
+  box.innerHTML = `<div class="soft small">Case ${S.at + 1} of ${ORDER.length}</div><div class="prog"><i style="width:${S.at / ORDER.length * 100}%"></i></div>${lock ? safety(c, r) + verdict(r, "h2") : ""}
+    <div class="two" style="margin-top:12px"><div><h2>What the person says</h2><p class="soft small">${esc(c.who)}. Invented.</p><blockquote>${lock ? marked(c, r, "check") : esc(c.statement)}</blockquote></div><div><h2>What the form says</h2>${scale(c, r, "phq", "the PHQ-9 (depression)", 27, lock)}${scale(c, r, "gad", "the GAD-7 (anxiety)", 21, lock)}</div></div>
+    <form id="rf" class="rev">${lock ? `<p style="margin-top:24px"><strong>Your locked answer:</strong> ${say("match", a.match)}. Follow up: ${say("follow", a.follow)}. Realistic: ${say("real", a.real)}.</p>${ask("agree", a.agree)}<div style="margin-top:20px"><label for="why"><strong>Why?</strong> (optional)</label><textarea id="why" rows="3">${esc(a.why || "")}</textarea></div>`
+      : ask("match", a.match) + ask("follow", a.follow) + ask("real", a.real) + `<div style="margin-top:20px"><label for="note"><strong>Notes</strong> (optional): what you noticed, or what to change in the case</label><textarea id="note" rows="3">${esc(a.note || "")}</textarea></div>`}
+    <div class="acts"><button class="main" type="submit">${lock ? (S.at + 1 === ORDER.length ? "Finish" : "Next case") : "Lock my answer and show the software's result"}</button><button type="button" data-r="leave">Pause</button></div><p id="msg" class="small" role="status" style="margin-top:10px;color:var(--red)"></p></form>`;
+}
+function rows() {
+  const H = ["case", "theme", "role", "clinician_match", "clinician_follow_up", "realistic", "case_notes", "software_match", "software_flagged", "agreement", "agreement_notes", "locked_at", "rules_version"], out = [H];
+  for (const id of [...ORDER].sort((a, b) => a - b)) { const a = S.ans[id]; if (!a || !a.locked) continue; const c = CASES.find(k => k.id === id), r = R.get(id); out.push([id, c.theme, S.role, a.match, a.follow, a.real, a.note || "", r.result, r.software ? "yes" : "no", a.agree || "", a.why || "", a.locked, RULES.version]); }
+  if (S.rules) out.push(["checklist_feedback", "", S.role, "", "", "", S.rules, "", "", "", "", "", RULES.version]);
+  return out.map(l => l.map(v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(",")).join("\r\n");
+}
+async function download() {
+  const name = "words-and-scores-review.csv", text = "\ufeff" + rows();
+  try { if (window.claude && window.claude.use) { const d = await window.claude.use("downloads"); if (!d) throw 0; await d.save({ filename: name, data: new Blob([text], { type: "text/csv" }) }); }
+    else { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+    $("msg").textContent = "Saved as " + name + "."; } catch { $("msg").textContent = "The file wasn't saved. Use Copy answers and paste them into an email instead."; }
+}
+let sure = false;
+$("v-review").addEventListener("click", async e => { const k = e.target.dataset && e.target.dataset.r; if (!k) return; const first = ORDER.findIndex(i => !(S.ans[i] && S.ans[i].agree));
+  if (k === "start") { S.role = $("role").value.trim(); S.started = S.started || now(); S.on = true; S.at = first < 0 ? ORDER.length : first; }
+  if (k === "end") { S.on = true; S.at = ORDER.length; } if (k === "resume") S.at = first; if (k === "leave") { keep(); S.on = false; }
+  if (k === "csv") return download(); if (k === "copy") { try { await navigator.clipboard.writeText(rows()); $("msg").textContent = "Copied."; } catch { $("msg").textContent = "Copying was blocked by the browser."; } return; }
+  if (k === "clear") { if (!sure) { sure = true; e.target.textContent = "Press again to delete"; return; } S = blank(); sure = false; }
+  save(); drawReview(); scrollTo(0, 0); });
+function keep() { const id = ORDER[S.at]; if (id === undefined) return; const f = $("rf"); if (!f) return; const a = S.ans[id] = S.ans[id] || {}; for (const k of ["match", "follow", "real", "agree"]) { const x = f.querySelector(`[name=${k}]:checked`); if (x) a[k] = x.value; } if ($("note")) a.note = $("note").value; if ($("why")) a.why = $("why").value; save(); }
+$("v-review").addEventListener("input", e => { if (e.target.id === "rulesnote") { S.rules = e.target.value; save(); } else if (e.target.id === "role") { S.role = e.target.value; save(); } else keep(); });
+$("v-review").addEventListener("submit", e => { e.preventDefault(); keep(); const a = S.ans[ORDER[S.at]] || {};
+  if (!a.locked) { if (!(a.match && a.follow && a.real)) { $("msg").textContent = "Answer the three questions first."; return; } a.locked = now(); } else { if (!a.agree) { $("msg").textContent = "Say whether you agree first."; return; } S.at++; }
+  save(); drawReview(); scrollTo(0, 0); });
+
+/* ---------- how it decides ---------- */
+function drawRules() {
+  const L = MODEL.limit, pc = x => (x * 100).toFixed(1) + "%", plain = p => p.replace(/\(\?:/g, "(").replace(/\\w\+ ?/g, "… ").replace(/\\\./g, ".").replace(/\)\?/g, ")*").replace(/\|/g, " / ").replace(/\?/g, "").replace(/\{0,2\}/g, "*");
+  $("v-rules").innerHTML = `<h1>A visible checklist decides whether they match. ProStack-MH only adds a second view</h1><div class="cols"><div><h3>When they don't match</h3><ul><li>The words describe ${RULES.contradictions} or more problems that were scored 0.</li><li>The words describe ${RULES.topicsMany} or more problems on one form, but its total is under ${RULES.minimal}.</li><li>A total is ${RULES.cutoff} or more, but the words mention none of the listed problems.</li></ul></div>
+    <div><h3>When it says \u201cnot sure\u201d</h3><ul><li>The statement has fewer than ${RULES.minWords} words.</li><li>One problem is described but was scored 0.</li><li>Two problems are described with a total under ${RULES.minimal}, or ${RULES.topicsMany} with a total under ${RULES.cutoff}.</li></ul></div>
+    <div><h3>What always raises an alert</h3><ul><li>Any answer above 0 on the PHQ-9 self-harm question.</li><li>Any listed self-harm phrase in the words.</li></ul></div>
+    <div><h3>When ProStack-MH's answer is held back</h3><p style="margin-top:8px">This gate is adapted from TSD-Net, a published method for medical images that declines to answer and says why. The TSD-Net model itself isn't used.</p><ul><li><strong>Unfamiliar text:</strong> too short, or no anxiety or depression words were found.</li><li><strong>Low reliability:</strong> its two models disagree, or confidence is under ${Math.round(L.limit * 100)}%.</li><li><strong>Fragile answer:</strong> it flips when words like \u201canxiety\u201d are hidden.</li></ul></div>
+    <div><h3>Where the ${Math.round(L.limit * 100)}% limit comes from</h3><p style="margin-top:8px">It is the lowest limit that reached at least 95% accuracy on the validation forum posts: ${pc(L.validation_accuracy_accepted)} on ${L.validation_accepted} of ${L.validation_posts} posts, against ${pc(L.accuracy_without_gate)} on all of them. Those posts also helped shape the project, so this may be optimistic. Clinic patients would differ.</p></div>
+    <div><h3>Known weak spots</h3><ul><li>It misses indirect wording, sarcasm, body-focused descriptions and limited English.</li><li>It can't tell who is being described, or whether a problem is over.</li><li>The statements have no title, while ProStack-MH learned from posts that do.</li></ul></div></div>
+    <h2 style="margin-top:36px">The checklist, version ${RULES.version}</h2><p class="soft small">A phrase is ignored if a word like \u201cnot\u201d or \u201cno\u201d comes just before it. * marks optional parts.</p><table class="stack"><thead><tr><th>Question</th><th>Topic</th><th>Phrases</th></tr></thead><tbody>${RULES.topics.map(([s, i, l, p]) => `<tr><td data-l="Question">${s === "phq" ? "PHQ-9" : "GAD-7"}, ${i}</td><td data-l="Topic">${esc(l)}</td><td data-l="Phrases" class="small">${p.map(x => esc(plain(x))).join("; ")}</td></tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- navigation ---------- */
+const VIEWS = ["cases", "compare", "review", "rules"];
+function route() { let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = "cases"; for (const x of VIEWS) $("v-" + x).hidden = x !== v; for (const a of $("nav").children) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + v); $("nav").hidden = false; if (v === "review") drawReview(); }
+$("sel").innerHTML = CASES.map(c => `<option value="${c.id}">${c.id}. ${esc(c.theme)}</option>`).join("");
+$("sel").onchange = e => { cur = +e.target.value; drawCase(); }; $("prev").onclick = () => { cur--; drawCase(); }; $("next").onclick = () => { cur++; drawCase(); };
+$("case").addEventListener("click", e => { const l = e.target.dataset && e.target.dataset.look; if (l) { look = l; drawCase(); } });
+$("v-compare").addEventListener("click", e => { const g = e.target.dataset && e.target.dataset.go; if (g) { cur = +g; drawCase(); } });
+const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ cur, look, S }));
+const boot = d => { if (d && d.cur) { cur = d.cur; look = d.look; S = d.S; } drawCase(); drawCompare(); drawRules(); route(); };
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+}
