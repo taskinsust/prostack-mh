@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Words and scores prototype</title>
+<meta name="claude:search" content="A research prototype that puts invented patients' PHQ-9 and GAD-7 answers beside their own words and shows when the two don't match. You can read 520 fictional cases with highlighted wording, compare the check with scores alone, type a made-up statement to check in the page, and complete a blinded clinician review. White pages, plum bands and yellow highlighter marks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17101a);--ink:light-dark(#1d1720,#f4eef5);--soft:light-dark(#655a69,#b9adbd);--line:light-dark(#ded6e0,#3e3043);--panel:light-dark(#f6f1f7,#231a27);--plum:light-dark(#4a1c50,#341339);--mark:light-dark(#ffe45c,#7a6400);--red:light-dark(#c42a17,#ff8b78);--redbg:light-dark(#c42a17,#8f2415);--anx:light-dark(#0f5fb8,#7fb5f5);--dep:light-dark(#8a2f96,#dc9be6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible Next",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800;text-wrap:balance}h2{font-size:23px;line-height:1.2;font-weight:800}h3{font-size:18px;font-weight:800}
+.w{padding-inline:max(5vw,16px);max-width:1320px;margin-inline:auto}.soft{color:var(--soft)}.small{font-size:15px}
+button,select,textarea,input{font:inherit;color:inherit}button,.btn{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:6px;background:var(--bg);cursor:pointer;font-weight:600}
+button.main{background:var(--plum);border-color:var(--plum);color:#fff}button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:3px solid var(--anx);outline-offset:2px}
+select,textarea,input[type=text]{width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--soft);border-radius:6px;background:var(--bg);font-size:16px}
+[hidden]{display:none!important}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--plum);color:#fff}header .w{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:12px}header b{font-size:19px;margin-inline-end:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px 20px}nav a{color:#fff;text-decoration:none;padding:9px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#ffe45c;font-weight:600}
+.note{background:var(--mark)}.note .w{padding-block:9px;font-size:15px}main>section{padding-block:26px 56px}
+</style>
+<header><div class="w"><b>Words and scores</b><nav id="nav" aria-label="Sections"><a href="#cases">Cases</a><a href="#try">Try your own</a><a href="#compare">Results</a><a href="#review">Clinician review</a><a href="#rules">How it decides</a></nav></div></header>
+<div class="note"><div class="w"><strong>Every case is invented.</strong> No clinician has reviewed them yet. This is a research prototype and must not be used for patient care.</div></div>
+<main>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px 28px;margin:-8px 0 22px;align-items:end}.tools label{font-size:15px;color:var(--soft)}.tools .seg{display:flex}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:22px;max-width:760px}.pick label{font-size:15px;color:var(--soft)}
+.verdict{display:grid;gap:4px;padding:18px 22px;border-radius:8px;background:var(--panel);margin-bottom:12px}.verdict h1{font-size:clamp(28px,4.6vw,42px)}.verdict.bad{background:var(--redbg);color:#fff}.verdict.safe{border:3px solid var(--red)}.verdict.unsure{outline:2.5px dashed var(--soft);outline-offset:-2.5px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px 44px;margin-top:24px}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tot{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}.tot strong{font-size:34px;line-height:1}.track{position:relative;height:12px;background:var(--line);border-radius:6px;margin:4px 0 10px}.track i{position:absolute;inset:0 auto 0 0;background:var(--plum);border-radius:6px}:root[data-theme=dark] .track i{background:#b878c2}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track i{background:#b878c2}}.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:5px 0;border-top:1px solid var(--line);font-size:16px}.item span:last-child{font-weight:600}.item.clash{color:var(--red);font-weight:600}.item em{display:block;font-style:normal;font-size:15px}
+blockquote{margin:14px 0 0;font-size:clamp(20px,2.4vw,25px);line-height:1.6}mark{background:var(--mark);color:inherit;padding:1px 2px;border-radius:3px}mark.zero{box-shadow:0 3px 0 var(--red)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}.seg button{border:0;border-radius:0}.seg button[aria-pressed=true]{background:var(--plum);color:#fff}
+.key{font-size:15px;color:var(--soft);margin-top:14px}.model{background:var(--panel);border-radius:8px;padding:18px 22px;margin-top:26px;display:grid;gap:10px}
+.lean{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--anx) 0 50%,var(--dep) 50%);margin:6px 0}.lean i{position:absolute;top:-6px;width:6px;height:28px;margin-left:-3px;background:var(--ink);border:1.5px solid var(--bg);border-radius:3px}.ends{display:flex;justify-content:space-between;font-size:15px}.model ul{margin:0;padding-inline-start:20px}
+</style>
+<section id="v-cases" class="w"><div class="pick"><button id="prev" aria-label="Previous case">Back</button><div><label for="sel">Fictional case</label><select id="sel"></select></div><button id="next" aria-label="Next case">Next</button></div>
+<div class="tools"><div><label for="set">Set</label><select id="set"><option value="20">First 20, written by hand</option><option value="test">100 test cases</option><option value="train">400 training cases</option></select></div><div><span class="soft small">Checked by</span><div class="seg" id="by" role="group" aria-label="Checked by"><button data-by="rules">Phrase checklist</button><button data-by="model">Trained model</button></div></div></div><div id="case"></div></section>
+<style>
+.try{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:26px 48px;margin-top:22px}@media(max-width:860px){.try{grid-template-columns:minmax(0,1fr)}}
+.try textarea{min-height:210px;font-size:18px;line-height:1.5}.cnt{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-top:6px}.cnt b.no{color:var(--red)}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:3px 0;font-size:16px}.q div{display:flex}.q label{position:relative;width:42px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:6px}.q input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.q label:has(:checked){background:light-dark(#4a1c50,#dc9be6);color:light-dark(#fff,#1d1720);font-weight:600}.q label:has(:focus-visible){outline:3px solid var(--anx)}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:16px;cursor:pointer}.agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--plum)}
+.help{border:3px solid var(--red);border-radius:8px;padding:16px 20px;margin-top:16px}#out{margin-top:26px}
+</style>
+<section id="v-try" class="w" hidden><h1>Type a made-up statement and check it against the scores</h1>
+<p style="max-width:70ch;margin-top:12px">Everything is worked out on your own device. What you type isn't sent or saved, and it's gone when you close the page.</p>
+<p style="max-width:70ch;margin-top:10px"><strong>Expect mistakes.</strong> On 30 statements typed in an everyday style, it caught only <span id="typedhit"></span> that needed follow-up. It can't tell you whether anyone is well or unwell.</p>
+<div class="try"><div><h2>What the person says</h2><ul class="small soft" style="margin:6px 0 10px;padding-inline-start:20px"><li>Make it up. Don't describe yourself, a patient or anyone you know.</li><li>15 to 150 words, in English, as if the person were speaking about the last two weeks.</li><li>No names, emails or phone numbers.</li></ul>
+<label for="own" class="small"><strong>Statement</strong></label><textarea id="own" autocomplete="off"></textarea><div class="cnt"><span id="cnt" role="status"></span><button type="button" id="eg" style="min-height:44px">Fill in an example</button></div><div id="helpbox" aria-live="polite"></div>
+<label class="agree"><input type="checkbox" id="madeup"><span>This is made up and isn't about a real person.</span></label>
+<div class="acts"><button class="main" id="go">Check it</button><button type="button" id="clr">Clear</button></div><p id="goMsg" class="small" role="status" style="margin-top:10px"></p><progress id="bar" max="100" value="0" style="width:100%" hidden></progress></div>
+<div><h2>What the form says</h2><p class="soft small">0 not at all, 1 several days, 2 more than half the days, 3 nearly every day.</p><div id="qs"></div></div></div><div id="out" aria-live="polite"></div></section>
+<style>
+.bars{display:grid;gap:22px;margin:28px 0;max-width:900px}.bar{display:grid;gap:6px}.bar>div{display:flex;height:46px;border-radius:6px;overflow:hidden;font-weight:800;gap:2px}.bar span{display:grid;place-items:center;background:var(--plum);color:#fff;font-size:19px}.bar span.m{background:var(--line);color:var(--ink)}.bar span.f{background:var(--redbg)}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-top:14px}th,td{text-align:start;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--soft);border:0}td a{color:inherit}.miss{color:var(--red);font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 44px;margin-top:26px}.cols ul{margin:8px 0 0;padding-inline-start:20px}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 9em}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--soft)}}
+</style>
+<section id="v-compare" class="w" hidden></section>
+<style>
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:800;padding:0;margin-bottom:8px}.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px 6px 12px;border:1.5px solid var(--soft);border-radius:6px;cursor:pointer}.opts label:has(:checked){background:var(--plum);color:#fff;border-color:var(--plum)}.opts input{width:20px;height:20px;accent-color:#ffe45c}
+.rev{max-width:900px}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.prog{height:8px;background:var(--line);border-radius:4px;margin:10px 0 24px}.prog i{display:block;height:100%;background:var(--plum);border-radius:4px}
+</style>
+<section id="v-review" class="w" hidden></section>
+<section id="v-rules" class="w" hidden></section>
+</main>
+<footer style="background:var(--plum);color:#fff"><div class="w" style="padding-block:24px;font-size:16px"><strong>If you're struggling yourself, this site can't help, but people can.</strong> In the US, call or text 988 at any hour, or 911 in an emergency. Elsewhere, call your local emergency number.<p style="margin-top:14px">The rules, cases and answers were drafted with an AI assistant. <a href="https://github.com/taskinsust/prostack-mh-reproduction" style="color:inherit">Source code, results and limits</a></p></div></footer>
+<script src="engine.js"></script><script src="cases.js"></script><script src="model.js"></script><script src="cases500.js"></script><script src="encoder.js"></script><script src="mismatch.js"></script><script src="app.js"></script>
+</body></html>

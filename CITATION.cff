@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it and the original ProStack-MH paper."
+title: "ProStack-MH: independent reconstruction"
+type: software
+authors:
+  - family-names: Khaleque
+    given-names: Taskin
+repository-code: "https://github.com/taskinsust/prostack-mh-reproduction"
+license: Apache-2.0
+date-released: 2026-12-31
+references:
+  - type: article
+    title: "ProStack-MH: An Explainable Stacked Transformer Approach to Anxiety–Depression Differentiation in Real-World Mental-Health Discussions"
+    authors:
+      - family-names: Hossain
+        given-names: M.
+      - name: "others"
+    journal: "IEEE Access"
+    volume: 14
+    year: 2026
+    doi: 10.1109/ACCESS.2026.3706548
