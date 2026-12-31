@@ -1,44 +1,122 @@
-# prostack-mh-reproduction
+# ProStack-MH: independent reconstruction
 
-Independent reconstruction of ProStack-MH with a separate documented research benchmark, experiment tracking, and reproducible checkpoints.
+An independent rebuild of **ProStack-MH** (Hossain et al., IEEE Access 2026), a method that combines two language models to tell whether an English post came from an **anxiety** or a **depression** forum. It predicts the forum category. It does not diagnose anyone.
 
-## Current checkpoint: CP-06 (partial — first measured CPU validation)
+The paper's original dataset is no longer available, so this project tests the method on a different public dataset, with the rules fixed in advance and one final test.
 
-The two registered classical baselines E1 (TF-IDF + Logistic Regression) and E2 (TF-IDF + LinearSVC) have been evaluated on the **actual alternative Dataset A validation split**, 496 posts, following the owner's local noncommercial student-research instruction and the authors' research invitation. The absence of a verified explicit dataset license and underlying third-party rights remains a limitation. No test records were scored. See the [actual validation checkpoint](CP-06-Dataset-A-CPU-Validation-Checkpoint.md) and [aggregate results](CP-06-Dataset-A-CPU-Validation-Results.json). No transformer trained, no ensemble evaluated, and no final test or paper-equivalent performance claimed. The CPU run outputs aggregate metrics only. No raw data or learned weights are committed.
+> **Result:** the method works on the new data, but combining the two models did not beat RoBERTa alone. The difference on the final test was **-0.07 points of macro F1** (95% interval -0.94 to +0.74).
 
-### Historical CP-04 synthetic-only contract
+**Not for clinical use.** Do not use this code or these results for diagnosis, screening, triage or treatment decisions.
 
-This is a research engineering scaffold, not a trained classifier or a medical application. The source paper's original dataset cannot be recovered at present; alternative Dataset A has been audited, but model-training permission remains unverified. No real corpus, model weights, per-record predictions, diagnosis or research accuracy is included in CP-04. The CLI runs only independently authored in-memory synthetic fixtures, toy tokenizer output and hand-authored numeric coefficients. It reports contract-check status, not benchmark performance.
+## Final test results
 
-### Run locally without installing ML dependencies
+496 unseen posts, 248 per class. Mean ± standard deviation over three training seeds, in percent. Full details are in the [CP-08 checkpoint](CP-08-Final-Test-Checkpoint.md).
 
-From the repository root, on Python 3.10 or later (tested with Python 3.13.5):
+| Model | Macro F1 | ROC-AUC |
+|---|---:|---:|
+| Stack on raw scores | 93.08 ± 0.65 | 96.48 ± 0.94 |
+| Simple average of both models | 92.88 ± 0.31 | 96.51 ± 1.19 |
+| **RoBERTa alone** | **92.81 ± 0.42** | 96.08 ± 0.32 |
+| **ProStack-MH (stack on probabilities)** | **92.74 ± 0.81** | 96.55 ± 1.11 |
+| DistilRoBERTa alone | 91.87 ± 0.31 | 94.11 ± 2.79 |
+| TF-IDF + logistic regression | 89.44 ± 0.12 | 96.50 ± 0.01 |
+| DistilBERT | 89.38 ± 0.12 | 95.47 ± 1.66 |
+| TF-IDF + linear SVM | 88.91 ± 0.00 | 96.27 ± 0.01 |
+| BiLSTM | 85.53 ± 0.47 | 92.34 ± 0.69 |
 
-PowerShell:
+**What we learned**
 
-```powershell
-$env:PYTHONPATH = 'src'
-python -m unittest discover -s tests -p test_contracts.py -v
-python -m prostack_mh --config cp04-contract-config.json
+- **Stacking added little.** The two models mostly make the same mistakes: they disagreed on 26–33 of the 496 test posts and were both wrong on 22–24.
+- **Obvious words matter a lot.** Hiding "anxiety", "depressed" and similar words lowered ProStack-MH from 92.7% to 84.5% macro F1.
+- **Combining made the probabilities more reliable** than RoBERTa's, but simple averaging did about as well as the trained stack.
+- **Simple models rank posts well.** TF-IDF + logistic regression came close to ProStack-MH on ROC-AUC, although it made more classification errors.
+
+The paper reports 93.4% accuracy on its own data. That number and the ones above come from different datasets and cannot be compared directly.
+
+## How the method works
+
+```mermaid
+flowchart LR
+    P[Post: title and body] --> A[RoBERTa]
+    P --> B[DistilRoBERTa]
+    A --> F[Four probabilities]
+    B --> F
+    F --> L[Logistic regression]
+    L --> O[Anxiety or depression forum]
 ```
 
-macOS/Linux:
+The logistic regression learns only from **out-of-fold** predictions: each training post is scored by models that never saw it. This stops the combiner from learning from leaked answers.
+
+## The journey
+
+| Checkpoint | What happened | Outcome |
+|---|---|---|
+| [CP-01](CP-01-ProStack-MH-Reproduction-Feasibility.md), [source audit](CP-01-Addendum-Dataset-Source-Audit.md) | Studied the paper and looked for its data | The Kaggle page was gone, so an exact reproduction was not possible. Several gaps in the paper's description were recorded |
+| [CP-02](CP-02-Dataset-Preparation.md) | Chose and audited a replacement, "Dataset A" | Checked labels, duplicates and leakage. Set a rule to remove six conflicting training posts, leaving 5,858 |
+| CP-03 [architecture](CP-03-System-Architecture.md), [protocol](CP-03-Experiment-Protocol.md) | Fixed the design before training | Seeds, folds, settings, metrics and the main comparison were set in advance |
+| [CP-04](CP-04-Implementation-Checkpoint.md) | Built the scaffold | Leakage and data checks, tested only on invented text |
+| CP-05 [data use](CP-05-Dataset-Use-Readiness.md), [environment](CP-05-Readiness-Checkpoint.md) | Reviewed readiness | Real training was put on hold: usage rights were unverified and no GPU was available |
+| CP-06 [CPU](CP-06-Dataset-A-CPU-Validation-Checkpoint.md), [GPU](CP-06-GPU-Validation-Checkpoint.md) | Trained the models | The owner approved local and then private Kaggle processing. Two CPU baselines, then 42 GPU training runs in 8.1 hours with no failures |
+| [CP-07](CP-07-Stacking-Validation-Checkpoint.md) | Combined the two models | No macro F1 gain on validation. Nothing was tuned in response |
+| [CP-08](CP-08-Final-Test-Checkpoint.md) | Ran the final test once | Code and models were frozen first. Stacking and RoBERTa alone were effectively tied |
+
+**Not done yet:** the explanation study (SHAP), the separate emotion analysis and a research demo, all described in the [architecture](CP-03-System-Architecture.md). DeBERTa and MentalBERT were registered but could not be run, because of a file-safety rule and gated access.
+
+## Data
+
+Dataset A is the public release by [Murarka, Radhakrishnan and Ravichandran (2021)](https://aclanthology.org/2021.louhi-1.7/), from the [authors' repository](https://github.com/amurark/mental-health-classification). Only its anxiety and depression posts are used.
+
+| Split | Anxiety | Depression | Total |
+|---|---:|---:|---:|
+| Train | 2,419 | 2,447 | 4,866 |
+| Validation | 248 | 248 | 496 |
+| Test | 248 | 248 | 496 |
+
+**Rights and privacy**
+
+- The authors invite further research, but no explicit dataset license or third-party content rights have been verified. The owner approved noncommercial student research use. That is not legal clearance.
+- This repository holds no posts, post IDs, per-post scores or trained weights. Keep it that way: `.gitignore` helps, but it is not access control.
+- The Kaggle dataset, notebooks and outputs must stay private.
+
+## Repository guide
+
+| Path | Contents |
+|---|---|
+| `CP-*.md` | Checkpoint notes, in order |
+| `CP-*-Results.json` | Totals-only results behind each table |
+| `src/prostack_mh/` | Data checks, preprocessing, metrics and the CPU baselines |
+| `kaggle/` | GPU training, stacking and final-test code, with the notebooks that ran it |
+| `tests/` | Unit tests on invented data |
+
+## Running it
+
+**Synthetic contract tests** (Python 3.10 or later, no other packages):
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -p test_contracts.py -v
 PYTHONPATH=src python -m prostack_mh --config cp04-contract-config.json
 ```
 
-The smoke command prints `synthetic_contract_passed`, `oof_columns: 4`, `research_metric: null`, and `real_training_runs: 0`. It has no real-data path or model-weights loader. Model repositories in config are identifiers from CP-03, not installed artifacts. PyTorch/Transformers/scikit-learn and other paper-aligned dependency versions, immutable model revisions, licenses, GPU configuration and lockfiles are pending approved setup. No dependency downloads are necessary for this contract-test checkpoint.
+In PowerShell, run `$env:PYTHONPATH = 'src'` first and leave out the `PYTHONPATH=src` prefix.
 
-## Checkpoint documents
+**CPU baselines.** These need scikit-learn and threadpoolctl, plus your own copy of the three Dataset A files. Read the [CP-06 CPU checkpoint](CP-06-Dataset-A-CPU-Validation-Checkpoint.md) first:
 
-- [CP-01 feasibility](CP-01-ProStack-MH-Reproduction-Feasibility.md) and [dataset source audit](CP-01-Addendum-Dataset-Source-Audit.md)
-- [CP-02 dataset preparation](CP-02-Dataset-Preparation.md) and [aggregate audit](CP-02-Dataset-Audit-Results.json)
-- [CP-03 architecture](CP-03-System-Architecture.md) and [experiment protocol](CP-03-Experiment-Protocol.md)
-- [CP-04 implementation checkpoint](CP-04-Implementation-Checkpoint.md)
-- [CP-05 data-use readiness](CP-05-Dataset-Use-Readiness.md), [environment and model manifest](CP-05-Environment-and-Model-Manifest.json), and [readiness checkpoint](CP-05-Readiness-Checkpoint.md)
-- [CP-06 synthetic baseline checkpoint](CP-06-Synthetic-Baseline-Checkpoint.md) and [toy diagnostics](CP-06-Synthetic-Baseline-Evidence.json)
-- [CP-06 actual Dataset A CPU validation checkpoint](CP-06-Dataset-A-CPU-Validation-Checkpoint.md) and [aggregate results](CP-06-Dataset-A-CPU-Validation-Results.json)
+```bash
+PYTHONPATH=src python -m prostack_mh.cp06_real_cpu --data-dir "<folder>" --acknowledge-local-research-only
+```
 
-GitHub stores code, synthetic fixtures, documentation, and safe aggregate evidence. Never commit real raw posts, personal identifiers, row-level data, or model weights until applicable rights and privacy conditions are verified. `.gitignore` is a precaution, not access control. Do not use the project for diagnosis or clinical decisions.
+**GPU training and evaluation.** Import the notebooks in `kaggle/` as private Kaggle notebooks and run them in order: CP-06, CP-07, CP-08. Each notebook lists its inputs and settings. The CP-06 and CP-08 notebooks do nothing with real data until their approval setting is switched on.
+
+The final test has been used. A changed model needs new held-out data; it must not be tuned against these test posts.
+
+## Limits
+
+- One dataset, one platform, English only, 496 test posts.
+- Labels are forum categories, not clinical assessments.
+- Author IDs are missing, so the same person may appear in more than one split.
+- The models may have seen similar Reddit text during pretraining.
+
+## References
+
+- M. Hossain et al., "ProStack-MH: An Explainable Stacked Transformer Approach to Anxiety–Depression Differentiation in Real-World Mental-Health Discussions," *IEEE Access*, vol. 14, 2026. [doi:10.1109/ACCESS.2026.3706548](https://doi.org/10.1109/ACCESS.2026.3706548)
+- A. Murarka, B. Radhakrishnan and S. Ravichandran, "Classification of mental illnesses on social media using RoBERTa," LOUHI 2021. [ACL Anthology](https://aclanthology.org/2021.louhi-1.7/)
