@@ -72,8 +72,8 @@ class StackScorer:
             for i in range(0, len(masks), batch):
                 k = torch.tensor(keep[i:i + batch], device=self.f.device)
                 ids = torch.where(k, base, torch.tensor(self.nets[b].tok.mask_token_id, device=self.f.device))
-                with torch.autocast(self.f.device.type, dtype=torch.float16, enabled=self.f.device.type == "cuda"):
-                    out.append(self.models[b](input_ids=ids, attention_mask=torch.ones_like(ids)).logits.float().cpu().numpy())
+                # Full precision: FP16 rounding alone can exceed the additivity tolerance over many small terms.
+                out.append(self.models[b](input_ids=ids, attention_mask=torch.ones_like(ids)).logits.float().cpu().numpy())
             z[b, SEED] = np.concatenate(out)
         return self.f.combine(z, SEED)["E11"]
 
