@@ -1,0 +1,13 @@
+ProStack-MH: independent reconstruction, and the words-and-scores prototype
+Copyright 2026 Taskin Khaleque
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+The license covers the code, notes, results and invented cases in this repository.
+It does not cover:
+- Dataset A (Murarka, Radhakrishnan and Ravichandran, 2021), which is not included here.
+- The ProStack-MH paper (IEEE Access, 2026), which is only cited here.
+
+prototype/site/minilm.bin and prototype/site/minilm.json are derived from
+sentence-transformers/all-MiniLM-L6-v2, licensed under Apache 2.0. They were changed:
+weights stored as 8-bit numbers and positions limited to 160.

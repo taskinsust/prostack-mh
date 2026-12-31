@@ -8,6 +8,14 @@ The paper's original dataset is no longer available, so this project tests the m
 
 **Not for clinical use.** Do not use this code or these results for diagnosis, screening, triage or treatment decisions.
 
+## Use this repository
+
+- **Try the prototype:** [open the live page](https://taskinsust.github.io/prostack-mh-reproduction/). Its cases are invented and no clinician has reviewed them.
+- **Run the prototype yourself:** it needs only Python. See the [prototype guide](prototype/README.md).
+- **Repeat the experiments:** you need your own copy of the dataset and a GPU. See [Running it](#running-it).
+- **Reuse the code:** it is under the [Apache 2.0 license](LICENSE). The [notice](NOTICE) lists what that doesn't cover, and [CITATION.cff](CITATION.cff) says how to cite it.
+- **Report a problem or suggest a change:** open an issue. Please don't post anything about a real patient.
+
 ## Final test results
 
 496 unseen posts, 248 per class. Mean ± standard deviation over three training seeds, in percent. Full details are in the [CP-08 checkpoint](CP-08-Final-Test-Checkpoint.md).

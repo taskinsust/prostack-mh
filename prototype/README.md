@@ -25,6 +25,14 @@ python -m http.server 8123
 
 Open `http://localhost:8123`. Opening `index.html` directly works too, except for "Try your own", which has to download the model.
 
+## Publish it
+
+GitHub Pages serves the `gh-pages` branch, which holds only `site/`. After changing the site on `main`:
+
+```bash
+git push origin "$(git subtree split --prefix=prototype/site)":refs/heads/gh-pages
+```
+
 ## Rebuild it
 
 Needs Python with NumPy and scikit-learn, and Node. From `training/`, in this order:
