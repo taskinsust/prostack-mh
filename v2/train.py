@@ -32,6 +32,7 @@ def oof(C,y,w):
 from sklearn.metrics import average_precision_score,roc_auc_score
 best=max((np.mean([average_precision_score(Y[:,j],oof(c,Y[:,j],None)) for j in range(16)]),c) for c in (3,10,30)); ba=max((roc_auc_score(A,oof(c,A,'balanced')),c) for c in (1,3,10,30)); print('topic',best,'any',ba)
 P=np.column_stack([oof(best[1],Y[:,j],None) for j in range(16)]); Q=oof(ba[1],A,'balanced')
+R9=TOP.index('phq9'); P[:,R9]=oof(3,Y[:,R9],'balanced')
 print('any: found',(Q[A==1]>=.5).mean().round(3),'false',(Q[A==0]>=.5).mean().round(3))
 def feat(c):
     i=[ix[t] for t,_ in c['parts']]; p=P[i];q=Q[i];z=s=r=0
@@ -49,9 +50,13 @@ for c_ in (.3,1,3,10):
     ll=-np.log(d[np.arange(len(y)),[CL.index(v) for v in y]]).mean()
     if bd is None or ll<bd[0]: bd=(ll,c_,d)
 D=bd[2]; pred=np.array(CL)[D.argmax(1)]; conf=D.max(1); print('case C',bd[1],'cv accuracy',(pred==y).mean())
-limit=next((t for t in np.arange(.4,1,.01) if (pred==y)[conf>=t].mean()>=.95),.9); print('limit',round(float(limit),2),'accepted',(conf>=limit).mean())
-r9=TOP.index('phq9'); sf=round(float(min(.5,np.quantile(P[Y[:,r9]==1,r9],.1))),3); print('safety limit',sf,'found',(P[Y[:,r9]==1,r9]>=sf).mean(),'false',(P[Y[:,r9]==0,r9]>=sf).mean())
+limit=next((t for t in np.arange(.4,1,.01) if (pred==y)[conf>=t].mean()>=.98),.9); print('limit',round(float(limit),2),'accepted',(conf>=limit).mean())
+yes,no=P[Y[:,R9]==1,R9],P[Y[:,R9]==0,R9]
+for t in (.1,.2,.3,.4,.5,.6): print('safety',t,'found',(yes>=t).mean().round(2),'false',(no>=t).mean().round(3))
+sf=next(t for t in np.arange(.05,1,.01) if (no>=t).mean()<=.03); print('safety limit',sf,'found',(yes>=sf).mean())
+E=F[:,:384]; W=E@E.T; W[owner[:,None]==owner[None]]=0; near=W.max(1); fam=float(np.quantile(near,.05)); print('familiar limit',fam)
+base=[k for k,x in enumerate(X) if x in par]
 row=lambda m:[round(float(v),4) for v in [*m.coef_[0],m.intercept_[0]]]
 fin=lr(bd[1],None).fit(G,y)
-json.dump({'version':'0.2','topics':TOP,'classes':list(fin.classes_),'limit':round(float(limit),2),'safety':sf,'topic':[row(lr(best[1],None).fit(F,Y[:,j])) for j in range(16)],'any':row(lr(ba[1]).fit(F,A)),
+json.dump({'version':'0.2','topics':TOP,'classes':list(fin.classes_),'limit':round(float(limit),2),'safety':round(float(sf),2),'familiar':round(fam,3),'known':[[int(round(v*127)) for v in E[k]] for k in base],'topic':[row((lr(3) if j==R9 else lr(best[1],None)).fit(F,Y[:,j])) for j in range(16)],'any':row(lr(ba[1]).fit(F,A)),
  'decide':[[round(float(v),4) for v in [*w,b]] for w,b in zip(fin.coef_,fin.intercept_)],'cv':{'accuracy':float((pred==y).mean()),'cases':len(C),'accepted':int((conf>=limit).sum()),'accuracy_accepted':float((pred==y)[conf>=limit].mean())}},open('learned.json','w'),separators=(',',':'))
