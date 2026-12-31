@@ -60,7 +60,7 @@ Settings follow CP-03: up to 30 epochs with no early stopping, batch 8 with accu
 
 Choices that CP-03 left open for the BiLSTM: lowercase word and punctuation tokens, weight decay 0.01, gradient clipping 1.0, FP32, and no learning-rate schedule or label smoothing.
 
-The GPU runner and its notebook are not in this repository yet.
+Code: [runner](kaggle/cp06_kaggle.py) and [notebook](kaggle/prostack-cp06-kaggle.ipynb). The repository copy of the notebook has `CONFIRM_KAGGLE_PROCESSING = False`; the owner-approved run set it to `True`. Nothing else differed.
 
 ## 5. Not run
 

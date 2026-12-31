@@ -1,0 +1,2165 @@
+{
+  "checkpoint": "CP-07 stacking validation",
+  "dataset": "Dataset A (alternative benchmark)",
+  "split": "validation, 496 posts",
+  "test_rows_scored": 0,
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "meta_settings": {
+    "C": 1.0,
+    "class_weight": "balanced",
+    "max_iter": 2000,
+    "solver": "lbfgs",
+    "fit_intercept": true,
+    "penalty": "l2 (library default)"
+  },
+  "summary": {
+    "E4": {
+      "name": "RoBERTa alone",
+      "accuracy": {
+        "mean": 0.9139784946236559,
+        "sample_sd": 0.004656050557980849
+      },
+      "macro_f1": {
+        "mean": 0.9139668659119752,
+        "sample_sd": 0.004655914193541867
+      },
+      "macro_roc_auc": {
+        "mean": 0.9398033732223379,
+        "sample_sd": 0.016806231935531657
+      },
+      "macro_average_precision": {
+        "mean": 0.9239434827394896,
+        "sample_sd": 0.028035333872254722
+      },
+      "mcc": {
+        "mean": 0.8281816171655034,
+        "sample_sd": 0.009332693098318258
+      },
+      "brier_depression_probability": {
+        "mean": 0.08084916046245207,
+        "sample_sd": 0.0032785602389959105
+      },
+      "ece": {
+        "mean": 0.06328089873698288,
+        "sample_sd": 0.0029342656298793563
+      },
+      "macro_f1_minus_roberta_by_seed": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "E8": {
+      "name": "DistilRoBERTa alone",
+      "accuracy": {
+        "mean": 0.903225806451613,
+        "sample_sd": 0.0034920379184856685
+      },
+      "macro_f1": {
+        "mean": 0.9032202824762772,
+        "sample_sd": 0.0034929351846708476
+      },
+      "macro_roc_auc": {
+        "mean": 0.9300479101630247,
+        "sample_sd": 0.03198321093334297
+      },
+      "macro_average_precision": {
+        "mean": 0.9059338607018548,
+        "sample_sd": 0.05417429465701378
+      },
+      "mcc": {
+        "mean": 0.8065433561398195,
+        "sample_sd": 0.006974023337623725
+      },
+      "brier_depression_probability": {
+        "mean": 0.08414313477019288,
+        "sample_sd": 0.008579852665532212
+      },
+      "ece": {
+        "mean": 0.05715634139066548,
+        "sample_sd": 0.021730320055364145
+      },
+      "macro_f1_minus_roberta_by_seed": [
+        -0.0141014857072157,
+        -0.012080247266172961,
+        -0.006058017333705146
+      ]
+    },
+    "E9": {
+      "name": "Equal average",
+      "accuracy": {
+        "mean": 0.9112903225806451,
+        "sample_sd": 0.008064516129032251
+      },
+      "macro_f1": {
+        "mean": 0.9112839406096542,
+        "sample_sd": 0.008059401544912206
+      },
+      "macro_roc_auc": {
+        "mean": 0.9536046436004163,
+        "sample_sd": 0.014175517820923751
+      },
+      "macro_average_precision": {
+        "mean": 0.9450611239237952,
+        "sample_sd": 0.023299347015785746
+      },
+      "mcc": {
+        "mean": 0.8227069150848539,
+        "sample_sd": 0.01623871192094327
+      },
+      "brier_depression_probability": {
+        "mean": 0.07250307700733834,
+        "sample_sd": 0.004296114167832714
+      },
+      "ece": {
+        "mean": 0.044262437239352644,
+        "sample_sd": 0.0096024410779763
+      },
+      "macro_f1_minus_roberta_by_seed": [
+        0.0,
+        -0.008043006171845946,
+        -5.769735116678554e-06
+      ]
+    },
+    "E10": {
+      "name": "Stack on logits",
+      "accuracy": {
+        "mean": 0.9126344086021505,
+        "sample_sd": 0.003079687967040188
+      },
+      "macro_f1": {
+        "mean": 0.9126236112882379,
+        "sample_sd": 0.0030861831090008753
+      },
+      "macro_roc_auc": {
+        "mean": 0.9526968435657301,
+        "sample_sd": 0.01642832991999357
+      },
+      "macro_average_precision": {
+        "mean": 0.9416036799003898,
+        "sample_sd": 0.02848266614324179
+      },
+      "mcc": {
+        "mean": 0.8254696100897077,
+        "sample_sd": 0.006046889172477853
+      },
+      "brier_depression_probability": {
+        "mean": 0.07168313804029887,
+        "sample_sd": 0.0039017861832561025
+      },
+      "ece": {
+        "mean": 0.03471301547335606,
+        "sample_sd": 0.01563199939919458
+      },
+      "macro_f1_minus_roberta_by_seed": [
+        -0.004025962848456799,
+        0.0020304018345129737,
+        -0.0020342028572676307
+      ]
+    },
+    "E11": {
+      "name": "Stack on probabilities",
+      "accuracy": {
+        "mean": 0.9133064516129031,
+        "sample_sd": 0.0034920379184856685
+      },
+      "macro_f1": {
+        "mean": 0.9132949960248838,
+        "sample_sd": 0.0034946834035576523
+      },
+      "macro_roc_auc": {
+        "mean": 0.9540653182448837,
+        "sample_sd": 0.013694646508244023
+      },
+      "macro_average_precision": {
+        "mean": 0.9456991632536148,
+        "sample_sd": 0.02187882425307781
+      },
+      "mcc": {
+        "mean": 0.8268300303452322,
+        "sample_sd": 0.006942994590391859
+      },
+      "brier_depression_probability": {
+        "mean": 0.07228829826748363,
+        "sample_sd": 0.0029092084479657647
+      },
+      "ece": {
+        "mean": 0.02331350937684637,
+        "sample_sd": 0.007609466957707634
+      },
+      "macro_f1_minus_roberta_by_seed": [
+        -0.002012727186751606,
+        1.010048501570715e-05,
+        -1.2982959537777283e-05
+      ]
+    }
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "meta_learners": {
+        "E10": {
+          "feature_order": [
+            "E4_anxiety",
+            "E4_depression",
+            "E8_anxiety",
+            "E8_depression"
+          ],
+          "input": "logits",
+          "coefficients": [
+            -0.3353234699822272,
+            0.23519179786739167,
+            -1.3432497796083762,
+            -0.42402688990708615
+          ],
+          "intercept": 0.011236154345559317,
+          "fit_rows": 4866
+        },
+        "E11": {
+          "feature_order": [
+            "E4_anxiety",
+            "E4_depression",
+            "E8_anxiety",
+            "E8_depression"
+          ],
+          "input": "probs",
+          "coefficients": [
+            -1.1992766380637436,
+            1.1533440948848308,
+            -1.6572959390402506,
+            1.6113633958613365
+          ],
+          "intercept": -0.04803859865128339,
+          "fit_rows": 4866
+        }
+      },
+      "conditions": {
+        "E4": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                225,
+                23
+              ],
+              [
+                17,
+                231
+              ]
+            ],
+            "accuracy": 0.9193548387096774,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9297520661157025,
+                "recall": 0.907258064516129,
+                "f1": 0.9183673469387755,
+                "roc_auc": 0.9216473725286161,
+                "average_precision": 0.895734526547551,
+                "specificity": 0.9314516129032258
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9094488188976378,
+                "recall": 0.9314516129032258,
+                "f1": 0.9203187250996016,
+                "roc_auc": 0.9216473725286161,
+                "average_precision": 0.888278850195426,
+                "specificity": 0.907258064516129
+              }
+            },
+            "macro_precision": 0.9196004425066702,
+            "macro_recall": 0.9193548387096774,
+            "macro_f1": 0.9193430360191885,
+            "macro_roc_auc": 0.9216473725286161,
+            "macro_average_precision": 0.8920066883714886,
+            "depression_positive_f1": 0.9203187250996016,
+            "mcc": 0.8389552452661438,
+            "cohen_kappa": 0.8387096774193549,
+            "macro_jaccard": 0.8507275638794124,
+            "depression_positive_jaccard": 0.8523985239852399,
+            "brier_depression_probability": 0.07714254876925156
+          },
+          "calibration": {
+            "ece_10_bins": 0.06026193599969015,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 240,
+                "mean_score": 0.020233416895283754,
+                "observed_depression": 0.06666666666666667
+              },
+              {
+                "bin": 1,
+                "count": 1,
+                "mean_score": 0.12023206893638218,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 2,
+                "count": 1,
+                "mean_score": 0.22329236631571986,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 3,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 4,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 5,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 6,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 7,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 8,
+                "count": 2,
+                "mean_score": 0.8479424946517908,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 9,
+                "count": 252,
+                "mean_score": 0.9799483929525059,
+                "observed_depression": 0.9126984126984127
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 0,
+            "broken": 0
+          }
+        },
+        "E8": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                224,
+                24
+              ],
+              [
+                23,
+                225
+              ]
+            ],
+            "accuracy": 0.905241935483871,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9068825910931174,
+                "recall": 0.9032258064516129,
+                "f1": 0.9050505050505051,
+                "roc_auc": 0.9658883975026015,
+                "average_precision": 0.9671413633267487,
+                "specificity": 0.907258064516129
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9036144578313253,
+                "recall": 0.907258064516129,
+                "f1": 0.9054325955734407,
+                "roc_auc": 0.9658883975026015,
+                "average_precision": 0.9673630582937116,
+                "specificity": 0.9032258064516129
+              }
+            },
+            "macro_precision": 0.9052485244622214,
+            "macro_recall": 0.905241935483871,
+            "macro_f1": 0.9052415503119728,
+            "macro_roc_auc": 0.9658883975026015,
+            "macro_average_precision": 0.9672522108102302,
+            "depression_positive_f1": 0.9054325955734407,
+            "mcc": 0.8104904599193095,
+            "cohen_kappa": 0.810483870967742,
+            "macro_jaccard": 0.8268870740177989,
+            "depression_positive_jaccard": 0.8272058823529411,
+            "brier_depression_probability": 0.07449459384988334
+          },
+          "calibration": {
+            "ece_10_bins": 0.032237860178452045,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 201,
+                "mean_score": 0.03519659461706268,
+                "observed_depression": 0.04975124378109453
+              },
+              {
+                "bin": 1,
+                "count": 13,
+                "mean_score": 0.1534575370208828,
+                "observed_depression": 0.3076923076923077
+              },
+              {
+                "bin": 2,
+                "count": 15,
+                "mean_score": 0.24165466976049857,
+                "observed_depression": 0.13333333333333333
+              },
+              {
+                "bin": 3,
+                "count": 9,
+                "mean_score": 0.3641770732178202,
+                "observed_depression": 0.3333333333333333
+              },
+              {
+                "bin": 4,
+                "count": 9,
+                "mean_score": 0.4455621694696942,
+                "observed_depression": 0.4444444444444444
+              },
+              {
+                "bin": 5,
+                "count": 11,
+                "mean_score": 0.5654992774001866,
+                "observed_depression": 0.7272727272727273
+              },
+              {
+                "bin": 6,
+                "count": 14,
+                "mean_score": 0.6358122728315025,
+                "observed_depression": 0.5714285714285714
+              },
+              {
+                "bin": 7,
+                "count": 13,
+                "mean_score": 0.7486624988538758,
+                "observed_depression": 0.8461538461538461
+              },
+              {
+                "bin": 8,
+                "count": 34,
+                "mean_score": 0.854757861495847,
+                "observed_depression": 0.7352941176470589
+              },
+              {
+                "bin": 9,
+                "count": 177,
+                "mean_score": 0.9709777720721989,
+                "observed_depression": 0.9774011299435028
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 7,
+            "broken": 14
+          }
+        },
+        "E9": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                225,
+                23
+              ],
+              [
+                17,
+                231
+              ]
+            ],
+            "accuracy": 0.9193548387096774,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9297520661157025,
+                "recall": 0.907258064516129,
+                "f1": 0.9183673469387755,
+                "roc_auc": 0.9699206555671176,
+                "average_precision": 0.9708134329375826,
+                "specificity": 0.9314516129032258
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9094488188976378,
+                "recall": 0.9314516129032258,
+                "f1": 0.9203187250996016,
+                "roc_auc": 0.9699206555671176,
+                "average_precision": 0.9710749815190989,
+                "specificity": 0.907258064516129
+              }
+            },
+            "macro_precision": 0.9196004425066702,
+            "macro_recall": 0.9193548387096774,
+            "macro_f1": 0.9193430360191885,
+            "macro_roc_auc": 0.9699206555671176,
+            "macro_average_precision": 0.9709442072283407,
+            "depression_positive_f1": 0.9203187250996016,
+            "mcc": 0.8389552452661438,
+            "cohen_kappa": 0.8387096774193549,
+            "macro_jaccard": 0.8507275638794124,
+            "depression_positive_jaccard": 0.8523985239852399,
+            "brier_depression_probability": 0.06756161813442502
+          },
+          "calibration": {
+            "ece_10_bins": 0.03566481741388855,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 209,
+                "mean_score": 0.029662829768708123,
+                "observed_depression": 0.05741626794258373
+              },
+              {
+                "bin": 1,
+                "count": 19,
+                "mean_score": 0.14306558438420236,
+                "observed_depression": 0.05263157894736842
+              },
+              {
+                "bin": 2,
+                "count": 6,
+                "mean_score": 0.22807434095736787,
+                "observed_depression": 0.3333333333333333
+              },
+              {
+                "bin": 3,
+                "count": 4,
+                "mean_score": 0.3550616331819159,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 4,
+                "count": 4,
+                "mean_score": 0.42970819650994496,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 5,
+                "count": 2,
+                "mean_score": 0.5530605028007982,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 6,
+                "count": 7,
+                "mean_score": 0.6424603090418886,
+                "observed_depression": 0.42857142857142855
+              },
+              {
+                "bin": 7,
+                "count": 17,
+                "mean_score": 0.7624528182297292,
+                "observed_depression": 0.7647058823529411
+              },
+              {
+                "bin": 8,
+                "count": 23,
+                "mean_score": 0.8444683229915064,
+                "observed_depression": 0.782608695652174
+              },
+              {
+                "bin": 9,
+                "count": 205,
+                "mean_score": 0.967749853031659,
+                "observed_depression": 0.9512195121951219
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 0,
+            "broken": 0
+          }
+        },
+        "E10": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                225,
+                23
+              ],
+              [
+                19,
+                229
+              ]
+            ],
+            "accuracy": 0.9153225806451613,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9221311475409836,
+                "recall": 0.907258064516129,
+                "f1": 0.9146341463414634,
+                "roc_auc": 0.9696767689906347,
+                "average_precision": 0.9706349416278165,
+                "specificity": 0.9233870967741935
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9087301587301587,
+                "recall": 0.9233870967741935,
+                "f1": 0.916,
+                "roc_auc": 0.9696767689906348,
+                "average_precision": 0.9707859352176477,
+                "specificity": 0.907258064516129
+              }
+            },
+            "macro_precision": 0.9154306531355711,
+            "macro_recall": 0.9153225806451613,
+            "macro_f1": 0.9153170731707317,
+            "macro_roc_auc": 0.9696767689906347,
+            "macro_average_precision": 0.9707104384227321,
+            "depression_positive_f1": 0.916,
+            "mcc": 0.8307532267511701,
+            "cohen_kappa": 0.8306451612903226,
+            "macro_jaccard": 0.8438575396989925,
+            "depression_positive_jaccard": 0.8450184501845018,
+            "brier_depression_probability": 0.06722833012615818
+          },
+          "calibration": {
+            "ece_10_bins": 0.029693237534889956,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 206,
+                "mean_score": 0.04344932443900169,
+                "observed_depression": 0.05339805825242718
+              },
+              {
+                "bin": 1,
+                "count": 23,
+                "mean_score": 0.14004762245679378,
+                "observed_depression": 0.13043478260869565
+              },
+              {
+                "bin": 2,
+                "count": 7,
+                "mean_score": 0.2427112819711972,
+                "observed_depression": 0.2857142857142857
+              },
+              {
+                "bin": 3,
+                "count": 4,
+                "mean_score": 0.34149597205933835,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 4,
+                "count": 4,
+                "mean_score": 0.478637415605607,
+                "observed_depression": 0.25
+              },
+              {
+                "bin": 5,
+                "count": 4,
+                "mean_score": 0.5319649055724354,
+                "observed_depression": 0.25
+              },
+              {
+                "bin": 6,
+                "count": 6,
+                "mean_score": 0.6728806651613715,
+                "observed_depression": 0.8333333333333334
+              },
+              {
+                "bin": 7,
+                "count": 24,
+                "mean_score": 0.7473098704428786,
+                "observed_depression": 0.6666666666666666
+              },
+              {
+                "bin": 8,
+                "count": 47,
+                "mean_score": 0.8611778929620549,
+                "observed_depression": 0.8297872340425532
+              },
+              {
+                "bin": 9,
+                "count": 171,
+                "mean_score": 0.9525944383410547,
+                "observed_depression": 0.9824561403508771
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 0,
+            "broken": 2
+          }
+        },
+        "E11": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                225,
+                23
+              ],
+              [
+                18,
+                230
+              ]
+            ],
+            "accuracy": 0.9173387096774194,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9259259259259259,
+                "recall": 0.907258064516129,
+                "f1": 0.9164969450101833,
+                "roc_auc": 0.9698393600416233,
+                "average_precision": 0.9707310869502673,
+                "specificity": 0.9274193548387096
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9090909090909091,
+                "recall": 0.9274193548387096,
+                "f1": 0.9181636726546906,
+                "roc_auc": 0.9698393600416233,
+                "average_precision": 0.9710016449018559,
+                "specificity": 0.907258064516129
+              }
+            },
+            "macro_precision": 0.9175084175084175,
+            "macro_recall": 0.9173387096774193,
+            "macro_f1": 0.9173303088324369,
+            "macro_roc_auc": 0.9698393600416233,
+            "macro_average_precision": 0.9708663659260617,
+            "depression_positive_f1": 0.9181636726546906,
+            "mcc": 0.8348471099367218,
+            "cohen_kappa": 0.8346774193548387,
+            "macro_jaccard": 0.847286574369503,
+            "depression_positive_jaccard": 0.8487084870848709,
+            "brier_depression_probability": 0.06893277408358928
+          },
+          "calibration": {
+            "ece_10_bins": 0.028771276787278748,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 211,
+                "mean_score": 0.061848803989755056,
+                "observed_depression": 0.05687203791469194
+              },
+              {
+                "bin": 1,
+                "count": 21,
+                "mean_score": 0.1350085412463137,
+                "observed_depression": 0.09523809523809523
+              },
+              {
+                "bin": 2,
+                "count": 2,
+                "mean_score": 0.21518654431183745,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 3,
+                "count": 5,
+                "mean_score": 0.3617934701719388,
+                "observed_depression": 0.4
+              },
+              {
+                "bin": 4,
+                "count": 4,
+                "mean_score": 0.46246674337882393,
+                "observed_depression": 0.25
+              },
+              {
+                "bin": 5,
+                "count": 5,
+                "mean_score": 0.5365963711547196,
+                "observed_depression": 0.4
+              },
+              {
+                "bin": 6,
+                "count": 3,
+                "mean_score": 0.666858224491198,
+                "observed_depression": 0.6666666666666666
+              },
+              {
+                "bin": 7,
+                "count": 17,
+                "mean_score": 0.764221058065064,
+                "observed_depression": 0.7647058823529411
+              },
+              {
+                "bin": 8,
+                "count": 36,
+                "mean_score": 0.8641622709773552,
+                "observed_depression": 0.7777777777777778
+              },
+              {
+                "bin": 9,
+                "count": 192,
+                "mean_score": 0.927223388296242,
+                "observed_depression": 0.9635416666666666
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 0,
+            "broken": 1
+          }
+        }
+      },
+      "branch_disagreement": {
+        "posts": 21,
+        "rate": 0.04233870967741935,
+        "both_wrong": 33,
+        "stack_correct_when_branches_disagree": 13
+      }
+    },
+    {
+      "seed": 123,
+      "meta_learners": {
+        "E10": {
+          "feature_order": [
+            "E4_anxiety",
+            "E4_depression",
+            "E8_anxiety",
+            "E8_depression"
+          ],
+          "input": "logits",
+          "coefficients": [
+            -0.09624724375038189,
+            0.7215694911382887,
+            -0.17619668948680858,
+            0.4222786522606524
+          ],
+          "intercept": -0.1864414825691365,
+          "fit_rows": 4866
+        },
+        "E11": {
+          "feature_order": [
+            "E4_anxiety",
+            "E4_depression",
+            "E8_anxiety",
+            "E8_depression"
+          ],
+          "input": "probs",
+          "coefficients": [
+            -1.6424072268979324,
+            1.5496562265686094,
+            -1.234522731391695,
+            1.1417717310623718
+          ],
+          "intercept": -0.09697759526406607,
+          "fit_rows": 4866
+        }
+      },
+      "conditions": {
+        "E4": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                222,
+                26
+              ],
+              [
+                18,
+                230
+              ]
+            ],
+            "accuracy": 0.9112903225806451,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.925,
+                "recall": 0.8951612903225806,
+                "f1": 0.9098360655737705,
+                "roc_auc": 0.9548159469302809,
+                "average_precision": 0.9373451429610974,
+                "specificity": 0.9274193548387096
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.8984375,
+                "recall": 0.9274193548387096,
+                "f1": 0.9126984126984127,
+                "roc_auc": 0.9548159469302808,
+                "average_precision": 0.951646128969498,
+                "specificity": 0.8951612903225806
+              }
+            },
+            "macro_precision": 0.91171875,
+            "macro_recall": 0.9112903225806451,
+            "macro_f1": 0.9112672391360916,
+            "macro_roc_auc": 0.9548159469302808,
+            "macro_average_precision": 0.9444956359652976,
+            "depression_positive_f1": 0.9126984126984127,
+            "mcc": 0.8230089610690761,
+            "cohen_kappa": 0.8225806451612903,
+            "macro_jaccard": 0.8370012622797871,
+            "depression_positive_jaccard": 0.8394160583941606,
+            "brier_depression_probability": 0.08203558584180436
+          },
+          "calibration": {
+            "ece_10_bins": 0.06345834678028794,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 236,
+                "mean_score": 0.02141782993176224,
+                "observed_depression": 0.06779661016949153
+              },
+              {
+                "bin": 1,
+                "count": 2,
+                "mean_score": 0.13963106433158928,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 2,
+                "count": 1,
+                "mean_score": 0.25697181314867557,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 3,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 4,
+                "count": 1,
+                "mean_score": 0.40252238090225595,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 5,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 6,
+                "count": 2,
+                "mean_score": 0.675939048473615,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 7,
+                "count": 1,
+                "mean_score": 0.7799929002541067,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 8,
+                "count": 2,
+                "mean_score": 0.8464534156608842,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 9,
+                "count": 251,
+                "mean_score": 0.9730067540316683,
+                "observed_depression": 0.9043824701195219
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 0,
+            "broken": 0
+          }
+        },
+        "E8": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                225,
+                23
+              ],
+              [
+                27,
+                221
+              ]
+            ],
+            "accuracy": 0.8991935483870968,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.8928571428571429,
+                "recall": 0.907258064516129,
+                "f1": 0.9,
+                "roc_auc": 0.9044127211238293,
+                "average_precision": 0.8515273927279872,
+                "specificity": 0.8911290322580645
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9057377049180327,
+                "recall": 0.8911290322580645,
+                "f1": 0.8983739837398373,
+                "roc_auc": 0.9044127211238293,
+                "average_precision": 0.8775837737381198,
+                "specificity": 0.907258064516129
+              }
+            },
+            "macro_precision": 0.8992974238875878,
+            "macro_recall": 0.8991935483870968,
+            "macro_f1": 0.8991869918699187,
+            "macro_roc_auc": 0.9044127211238293,
+            "macro_average_precision": 0.8645555832330535,
+            "depression_positive_f1": 0.8983739837398373,
+            "mcc": 0.7984909655181149,
+            "cohen_kappa": 0.7983870967741935,
+            "macro_jaccard": 0.816839986581684,
+            "depression_positive_jaccard": 0.8154981549815498,
+            "brier_depression_probability": 0.09091499742176619
+          },
+          "calibration": {
+            "ece_10_bins": 0.06706435086926033,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 243,
+                "mean_score": 0.022910505775847134,
+                "observed_depression": 0.102880658436214
+              },
+              {
+                "bin": 1,
+                "count": 2,
+                "mean_score": 0.1413991964741953,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 2,
+                "count": 2,
+                "mean_score": 0.2517891934444149,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 3,
+                "count": 2,
+                "mean_score": 0.35954569457161945,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 4,
+                "count": 3,
+                "mean_score": 0.4597791525777663,
+                "observed_depression": 0.3333333333333333
+              },
+              {
+                "bin": 5,
+                "count": 1,
+                "mean_score": 0.584300825415233,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 6,
+                "count": 4,
+                "mean_score": 0.65898089587436,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 7,
+                "count": 2,
+                "mean_score": 0.7387347465814744,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 8,
+                "count": 4,
+                "mean_score": 0.8810998844193125,
+                "observed_depression": 0.75
+              },
+              {
+                "bin": 9,
+                "count": 233,
+                "mean_score": 0.9663624662940078,
+                "observed_depression": 0.9227467811158798
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 12,
+            "broken": 18
+          }
+        },
+        "E9": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                225,
+                23
+              ],
+              [
+                25,
+                223
+              ]
+            ],
+            "accuracy": 0.9032258064516129,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9,
+                "recall": 0.907258064516129,
+                "f1": 0.9036144578313253,
+                "roc_auc": 0.9443125650364205,
+                "average_precision": 0.9390532594639508,
+                "specificity": 0.8991935483870968
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9065040650406504,
+                "recall": 0.8991935483870968,
+                "f1": 0.902834008097166,
+                "roc_auc": 0.9443125650364205,
+                "average_precision": 0.9124722792627553,
+                "specificity": 0.907258064516129
+              }
+            },
+            "macro_precision": 0.9032520325203253,
+            "macro_recall": 0.9032258064516129,
+            "macro_f1": 0.9032242329642457,
+            "macro_roc_auc": 0.9443125650364205,
+            "macro_average_precision": 0.925762769363353,
+            "depression_positive_f1": 0.902834008097166,
+            "mcc": 0.8064778385455118,
+            "cohen_kappa": 0.8064516129032258,
+            "macro_jaccard": 0.823527026479056,
+            "depression_positive_jaccard": 0.8228782287822878,
+            "brier_depression_probability": 0.07459554053397414
+          },
+          "calibration": {
+            "ece_10_bins": 0.042497619965441644,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 226,
+                "mean_score": 0.022168939542246396,
+                "observed_depression": 0.061946902654867256
+              },
+              {
+                "bin": 1,
+                "count": 3,
+                "mean_score": 0.14087393963185593,
+                "observed_depression": 0.3333333333333333
+              },
+              {
+                "bin": 2,
+                "count": 2,
+                "mean_score": 0.2520224805850949,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 3,
+                "count": 2,
+                "mean_score": 0.3493673663414945,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 4,
+                "count": 17,
+                "mean_score": 0.4881714314023532,
+                "observed_depression": 0.5294117647058824
+              },
+              {
+                "bin": 5,
+                "count": 7,
+                "mean_score": 0.5171170678943983,
+                "observed_depression": 0.42857142857142855
+              },
+              {
+                "bin": 6,
+                "count": 2,
+                "mean_score": 0.6589758310451723,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 7,
+                "count": 5,
+                "mean_score": 0.7557347418560942,
+                "observed_depression": 0.4
+              },
+              {
+                "bin": 8,
+                "count": 4,
+                "mean_score": 0.8375158447699349,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 9,
+                "count": 228,
+                "mean_score": 0.9690294628857183,
+                "observed_depression": 0.9429824561403509
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 6,
+            "broken": 10
+          }
+        },
+        "E10": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                224,
+                24
+              ],
+              [
+                19,
+                229
+              ]
+            ],
+            "accuracy": 0.9133064516129032,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9218106995884774,
+                "recall": 0.9032258064516129,
+                "f1": 0.9124236252545825,
+                "roc_auc": 0.9515316077003121,
+                "average_precision": 0.9458284295413519,
+                "specificity": 0.9233870967741935
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9051383399209486,
+                "recall": 0.9233870967741935,
+                "f1": 0.9141716566866267,
+                "roc_auc": 0.9515316077003121,
+                "average_precision": 0.9347945944672142,
+                "specificity": 0.9032258064516129
+              }
+            },
+            "macro_precision": 0.9134745197547129,
+            "macro_recall": 0.9133064516129032,
+            "macro_f1": 0.9132976409706046,
+            "macro_roc_auc": 0.9515316077003121,
+            "macro_average_precision": 0.9403115120042831,
+            "depression_positive_f1": 0.9141716566866267,
+            "mcc": 0.8267809542851593,
+            "cohen_kappa": 0.8266129032258065,
+            "macro_jaccard": 0.8404315377836529,
+            "depression_positive_jaccard": 0.8419117647058824,
+            "brier_depression_probability": 0.07332748946463281
+          },
+          "calibration": {
+            "ece_10_bins": 0.05223825583051162,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 228,
+                "mean_score": 0.04112815291335968,
+                "observed_depression": 0.06140350877192982
+              },
+              {
+                "bin": 1,
+                "count": 3,
+                "mean_score": 0.14103528834762405,
+                "observed_depression": 0.3333333333333333
+              },
+              {
+                "bin": 2,
+                "count": 7,
+                "mean_score": 0.25778082868214364,
+                "observed_depression": 0.42857142857142855
+              },
+              {
+                "bin": 3,
+                "count": 4,
+                "mean_score": 0.32578791460376166,
+                "observed_depression": 0.25
+              },
+              {
+                "bin": 4,
+                "count": 1,
+                "mean_score": 0.4585646334979603,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 5,
+                "count": 11,
+                "mean_score": 0.5342871932654201,
+                "observed_depression": 0.7272727272727273
+              },
+              {
+                "bin": 6,
+                "count": 4,
+                "mean_score": 0.6458620625686369,
+                "observed_depression": 0.25
+              },
+              {
+                "bin": 7,
+                "count": 5,
+                "mean_score": 0.7557853540877166,
+                "observed_depression": 0.4
+              },
+              {
+                "bin": 8,
+                "count": 16,
+                "mean_score": 0.8576626426797824,
+                "observed_depression": 0.625
+              },
+              {
+                "bin": 9,
+                "count": 217,
+                "mean_score": 0.9145371845510847,
+                "observed_depression": 0.9585253456221198
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 2,
+            "broken": 1
+          }
+        },
+        "E11": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                223,
+                25
+              ],
+              [
+                19,
+                229
+              ]
+            ],
+            "accuracy": 0.9112903225806451,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9214876033057852,
+                "recall": 0.8991935483870968,
+                "f1": 0.9102040816326531,
+                "roc_auc": 0.9471416493236212,
+                "average_precision": 0.9462895895643861,
+                "specificity": 0.9233870967741935
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9015748031496063,
+                "recall": 0.9233870967741935,
+                "f1": 0.9123505976095617,
+                "roc_auc": 0.9471416493236213,
+                "average_precision": 0.916124790668816,
+                "specificity": 0.8991935483870968
+              }
+            },
+            "macro_precision": 0.9115312032276957,
+            "macro_recall": 0.9112903225806451,
+            "macro_f1": 0.9112773396211074,
+            "macro_roc_auc": 0.9471416493236213,
+            "macro_average_precision": 0.931207190116601,
+            "depression_positive_f1": 0.9123505976095617,
+            "mcc": 0.8228214905494873,
+            "cohen_kappa": 0.8225806451612903,
+            "macro_jaccard": 0.8370169156686011,
+            "depression_positive_jaccard": 0.8388278388278388,
+            "brier_depression_probability": 0.07382881283781237
+          },
+          "calibration": {
+            "ece_10_bins": 0.026548145483843516,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 228,
+                "mean_score": 0.054981025922496166,
+                "observed_depression": 0.06140350877192982
+              },
+              {
+                "bin": 1,
+                "count": 3,
+                "mean_score": 0.15070533941846606,
+                "observed_depression": 0.3333333333333333
+              },
+              {
+                "bin": 2,
+                "count": 1,
+                "mean_score": 0.21909488850028289,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 3,
+                "count": 10,
+                "mean_score": 0.35819814366993685,
+                "observed_depression": 0.4
+              },
+              {
+                "bin": 4,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 5,
+                "count": 14,
+                "mean_score": 0.5451805443046746,
+                "observed_depression": 0.6428571428571429
+              },
+              {
+                "bin": 6,
+                "count": 1,
+                "mean_score": 0.6289800104811654,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 7,
+                "count": 5,
+                "mean_score": 0.7533177647287121,
+                "observed_depression": 0.4
+              },
+              {
+                "bin": 8,
+                "count": 10,
+                "mean_score": 0.8638533101932311,
+                "observed_depression": 0.7
+              },
+              {
+                "bin": 9,
+                "count": 224,
+                "mean_score": 0.9191206146384893,
+                "observed_depression": 0.9419642857142857
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 1,
+            "broken": 1
+          }
+        }
+      },
+      "branch_disagreement": {
+        "posts": 30,
+        "rate": 0.06048387096774194,
+        "both_wrong": 32,
+        "stack_correct_when_branches_disagree": 18
+      }
+    },
+    {
+      "seed": 456,
+      "meta_learners": {
+        "E10": {
+          "feature_order": [
+            "E4_anxiety",
+            "E4_depression",
+            "E8_anxiety",
+            "E8_depression"
+          ],
+          "input": "logits",
+          "coefficients": [
+            -0.46022684214346826,
+            0.1389870380301524,
+            -0.8984812932366782,
+            -0.006568441180530702
+          ],
+          "intercept": -0.01881836458558893,
+          "fit_rows": 4866
+        },
+        "E11": {
+          "feature_order": [
+            "E4_anxiety",
+            "E4_depression",
+            "E8_anxiety",
+            "E8_depression"
+          ],
+          "input": "probs",
+          "coefficients": [
+            -1.2488788649330598,
+            1.2169281563965877,
+            -1.569314535045528,
+            1.537363826509054
+          ],
+          "intercept": -0.03356038420375624,
+          "fit_rows": 4866
+        }
+      },
+      "conditions": {
+        "E4": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                226,
+                22
+              ],
+              [
+                22,
+                226
+              ]
+            ],
+            "accuracy": 0.9112903225806451,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9112903225806451,
+                "recall": 0.9112903225806451,
+                "f1": 0.9112903225806451,
+                "roc_auc": 0.9429468002081165,
+                "average_precision": 0.9265622052533039,
+                "specificity": 0.9112903225806451
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9112903225806451,
+                "recall": 0.9112903225806451,
+                "f1": 0.9112903225806451,
+                "roc_auc": 0.9429468002081166,
+                "average_precision": 0.9440940425100611,
+                "specificity": 0.9112903225806451
+              }
+            },
+            "macro_precision": 0.9112903225806451,
+            "macro_recall": 0.9112903225806451,
+            "macro_f1": 0.9112903225806451,
+            "macro_roc_auc": 0.9429468002081165,
+            "macro_average_precision": 0.9353281238816825,
+            "depression_positive_f1": 0.9112903225806451,
+            "mcc": 0.8225806451612904,
+            "cohen_kappa": 0.8225806451612903,
+            "macro_jaccard": 0.837037037037037,
+            "depression_positive_jaccard": 0.837037037037037,
+            "brier_depression_probability": 0.08336934677630028
+          },
+          "calibration": {
+            "ece_10_bins": 0.06612241343097054,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 244,
+                "mean_score": 0.020538366842460052,
+                "observed_depression": 0.0860655737704918
+              },
+              {
+                "bin": 1,
+                "count": 2,
+                "mean_score": 0.11829246483887235,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 2,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 3,
+                "count": 1,
+                "mean_score": 0.38254503125507344,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 4,
+                "count": 1,
+                "mean_score": 0.43632554327540907,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 5,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 6,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 7,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 8,
+                "count": 2,
+                "mean_score": 0.8356408930969061,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 9,
+                "count": 246,
+                "mean_score": 0.9754227332010993,
+                "observed_depression": 0.9146341463414634
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 0,
+            "broken": 0
+          }
+        },
+        "E8": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                222,
+                26
+              ],
+              [
+                21,
+                227
+              ]
+            ],
+            "accuracy": 0.905241935483871,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9135802469135802,
+                "recall": 0.8951612903225806,
+                "f1": 0.9042769857433809,
+                "roc_auc": 0.919842611862643,
+                "average_precision": 0.93336735162713,
+                "specificity": 0.9153225806451613
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.8972332015810277,
+                "recall": 0.9153225806451613,
+                "f1": 0.906187624750499,
+                "roc_auc": 0.919842611862643,
+                "average_precision": 0.8386202244974312,
+                "specificity": 0.8951612903225806
+              }
+            },
+            "macro_precision": 0.905406724247304,
+            "macro_recall": 0.905241935483871,
+            "macro_f1": 0.90523230524694,
+            "macro_roc_auc": 0.919842611862643,
+            "macro_average_precision": 0.8859937880622806,
+            "depression_positive_f1": 0.906187624750499,
+            "mcc": 0.8106486429820342,
+            "cohen_kappa": 0.810483870967742,
+            "macro_jaccard": 0.8268729818467968,
+            "depression_positive_jaccard": 0.8284671532846716,
+            "brier_depression_probability": 0.08701981303892911
+          },
+          "calibration": {
+            "ece_10_bins": 0.07216681312428408,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 236,
+                "mean_score": 0.02213254957807727,
+                "observed_depression": 0.07203389830508475
+              },
+              {
+                "bin": 1,
+                "count": 4,
+                "mean_score": 0.15621311787117362,
+                "observed_depression": 0.75
+              },
+              {
+                "bin": 2,
+                "count": 1,
+                "mean_score": 0.2758606717148215,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 3,
+                "count": 1,
+                "mean_score": 0.31006729966010704,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 4,
+                "count": 1,
+                "mean_score": 0.4029279504178928,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 5,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 6,
+                "count": 1,
+                "mean_score": 0.6410292052471258,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 7,
+                "count": 2,
+                "mean_score": 0.7924596578694822,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 8,
+                "count": 4,
+                "mean_score": 0.8654793255822061,
+                "observed_depression": 0.75
+              },
+              {
+                "bin": 9,
+                "count": 246,
+                "mean_score": 0.9794383994665115,
+                "observed_depression": 0.9024390243902439
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 11,
+            "broken": 14
+          }
+        },
+        "E9": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                224,
+                24
+              ],
+              [
+                20,
+                228
+              ]
+            ],
+            "accuracy": 0.9112903225806451,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9180327868852459,
+                "recall": 0.9032258064516129,
+                "f1": 0.9105691056910569,
+                "roc_auc": 0.9465807101977107,
+                "average_precision": 0.94936793088428,
+                "specificity": 0.9193548387096774
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9047619047619048,
+                "recall": 0.9193548387096774,
+                "f1": 0.912,
+                "roc_auc": 0.9465807101977107,
+                "average_precision": 0.9275848594751033,
+                "specificity": 0.9032258064516129
+              }
+            },
+            "macro_precision": 0.9113973458235753,
+            "macro_recall": 0.9112903225806451,
+            "macro_f1": 0.9112845528455285,
+            "macro_roc_auc": 0.9465807101977107,
+            "macro_average_precision": 0.9384763951796916,
+            "depression_positive_f1": 0.912,
+            "mcc": 0.8226876614429064,
+            "cohen_kappa": 0.8225806451612903,
+            "macro_jaccard": 0.8370280948200175,
+            "depression_positive_jaccard": 0.8382352941176471,
+            "brier_depression_probability": 0.07535207235361586
+          },
+          "calibration": {
+            "ece_10_bins": 0.054624874338727744,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 230,
+                "mean_score": 0.021117005936236357,
+                "observed_depression": 0.06521739130434782
+              },
+              {
+                "bin": 1,
+                "count": 1,
+                "mean_score": 0.10188010209287915,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 2,
+                "count": 2,
+                "mean_score": 0.20705908566576647,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 3,
+                "count": 1,
+                "mean_score": 0.33017789580702356,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 4,
+                "count": 10,
+                "mean_score": 0.4887020799459353,
+                "observed_depression": 0.3
+              },
+              {
+                "bin": 5,
+                "count": 11,
+                "mean_score": 0.523571333445441,
+                "observed_depression": 0.45454545454545453
+              },
+              {
+                "bin": 6,
+                "count": 2,
+                "mean_score": 0.6407329032391558,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 7,
+                "count": 1,
+                "mean_score": 0.7097619644233768,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 8,
+                "count": 3,
+                "mean_score": 0.8866859663722235,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 9,
+                "count": 235,
+                "mean_score": 0.9769307149134606,
+                "observed_depression": 0.9319148936170213
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 7,
+            "broken": 7
+          }
+        },
+        "E10": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                222,
+                26
+              ],
+              [
+                19,
+                229
+              ]
+            ],
+            "accuracy": 0.9092741935483871,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.921161825726141,
+                "recall": 0.8951612903225806,
+                "f1": 0.9079754601226994,
+                "roc_auc": 0.9368821540062435,
+                "average_precision": 0.9316335780023299,
+                "specificity": 0.9233870967741935
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.8980392156862745,
+                "recall": 0.9233870967741935,
+                "f1": 0.9105367793240556,
+                "roc_auc": 0.9368821540062435,
+                "average_precision": 0.8959446005459787,
+                "specificity": 0.8951612903225806
+              }
+            },
+            "macro_precision": 0.9096005207062078,
+            "macro_recall": 0.909274193548387,
+            "macro_f1": 0.9092561197233775,
+            "macro_roc_auc": 0.9368821540062435,
+            "macro_average_precision": 0.9137890892741543,
+            "depression_positive_f1": 0.9105367793240556,
+            "mcc": 0.8188746492327934,
+            "cohen_kappa": 0.8185483870967742,
+            "macro_jaccard": 0.8336135487574838,
+            "depression_positive_jaccard": 0.8357664233576643,
+            "brier_depression_probability": 0.07449359453010562
+          },
+          "calibration": {
+            "ece_10_bins": 0.022207553054666603,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 226,
+                "mean_score": 0.05756137149260932,
+                "observed_depression": 0.06637168141592921
+              },
+              {
+                "bin": 1,
+                "count": 5,
+                "mean_score": 0.1204685906682967,
+                "observed_depression": 0.2
+              },
+              {
+                "bin": 2,
+                "count": 3,
+                "mean_score": 0.2727060598629958,
+                "observed_depression": 0.3333333333333333
+              },
+              {
+                "bin": 3,
+                "count": 5,
+                "mean_score": 0.3608935986681949,
+                "observed_depression": 0.2
+              },
+              {
+                "bin": 4,
+                "count": 2,
+                "mean_score": 0.42243173013274427,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 5,
+                "count": 4,
+                "mean_score": 0.5477889524212336,
+                "observed_depression": 0.25
+              },
+              {
+                "bin": 6,
+                "count": 10,
+                "mean_score": 0.6416285063893487,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 7,
+                "count": 2,
+                "mean_score": 0.7306802556283627,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 8,
+                "count": 8,
+                "mean_score": 0.8669225573441668,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 9,
+                "count": 231,
+                "mean_score": 0.9409145105896862,
+                "observed_depression": 0.9307359307359307
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 9,
+            "broken": 10
+          }
+        },
+        "E11": {
+          "metrics": {
+            "n": 496,
+            "label_order": [
+              "anxiety",
+              "depression"
+            ],
+            "score_kind": "probability",
+            "confusion_matrix_true_rows_predicted_columns": [
+              [
+                223,
+                25
+              ],
+              [
+                19,
+                229
+              ]
+            ],
+            "accuracy": 0.9112903225806451,
+            "per_class": {
+              "anxiety": {
+                "support": 248,
+                "precision": 0.9214876033057852,
+                "recall": 0.8991935483870968,
+                "f1": 0.9102040816326531,
+                "roc_auc": 0.9452149453694069,
+                "average_precision": 0.9489313859633243,
+                "specificity": 0.9233870967741935
+              },
+              "depression": {
+                "support": 248,
+                "precision": 0.9015748031496063,
+                "recall": 0.9233870967741935,
+                "f1": 0.9123505976095617,
+                "roc_auc": 0.9452149453694068,
+                "average_precision": 0.9211164814730388,
+                "specificity": 0.8991935483870968
+              }
+            },
+            "macro_precision": 0.9115312032276957,
+            "macro_recall": 0.9112903225806451,
+            "macro_f1": 0.9112773396211074,
+            "macro_roc_auc": 0.9452149453694068,
+            "macro_average_precision": 0.9350239337181816,
+            "depression_positive_f1": 0.9123505976095617,
+            "mcc": 0.8228214905494873,
+            "cohen_kappa": 0.8225806451612903,
+            "macro_jaccard": 0.8370169156686011,
+            "depression_positive_jaccard": 0.8388278388278388,
+            "brier_depression_probability": 0.07410330788104928
+          },
+          "calibration": {
+            "ece_10_bins": 0.014621105859416846,
+            "bins": [
+              {
+                "bin": 0,
+                "count": 231,
+                "mean_score": 0.061215381389900916,
+                "observed_depression": 0.06926406926406926
+              },
+              {
+                "bin": 1,
+                "count": 2,
+                "mean_score": 0.1663235361392311,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 2,
+                "count": 0,
+                "mean_score": null,
+                "observed_depression": null
+              },
+              {
+                "bin": 3,
+                "count": 2,
+                "mean_score": 0.35300481029316777,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 4,
+                "count": 7,
+                "mean_score": 0.42398139519138545,
+                "observed_depression": 0.2857142857142857
+              },
+              {
+                "bin": 5,
+                "count": 12,
+                "mean_score": 0.5515495473360339,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 6,
+                "count": 2,
+                "mean_score": 0.6183442750458406,
+                "observed_depression": 0.0
+              },
+              {
+                "bin": 7,
+                "count": 2,
+                "mean_score": 0.7455805186979424,
+                "observed_depression": 0.5
+              },
+              {
+                "bin": 8,
+                "count": 4,
+                "mean_score": 0.8893404591597496,
+                "observed_depression": 1.0
+              },
+              {
+                "bin": 9,
+                "count": 234,
+                "mean_score": 0.9305021069495328,
+                "observed_depression": 0.9316239316239316
+              }
+            ]
+          },
+          "versus_roberta": {
+            "fixed": 10,
+            "broken": 10
+          }
+        }
+      },
+      "branch_disagreement": {
+        "posts": 25,
+        "rate": 0.05040322580645161,
+        "both_wrong": 33,
+        "stack_correct_when_branches_disagree": 14
+      }
+    }
+  ],
+  "runtime": {
+    "python": "3.13.18",
+    "scikit-learn": "1.6.1",
+    "numpy": "2.1.3"
+  },
+  "notice": "Validation posts also selected the branch epochs, so scores are optimistic. Not test results; no significance claim; not for diagnosis."
+}
