@@ -10,4 +10,4 @@ function report(name,cs){const sys={"scores alone":(c,k)=>[null,k.scoreOnly],"ru
   out[n]=o}
  console.log("\n"+name);for(const n in sys)console.log(n,JSON.stringify(out[n]));return out}
 if(process.argv[2]==="parity"){const t=A.filter(c=>c.part==="train");let ok=0;for(const c of t)ok+=LEARNED.run(c,E,M,cache).guess===c.expected;console.log("training fit",ok,"of",t.length)}
-else fs.writeFileSync("test_results.json",JSON.stringify({test100:report("100 test cases, unseen wording",A.filter(c=>c.part==="test")),first20:report("First 20 cases",CASES)},null,1));
+else fs.writeFileSync("test_results_"+M.version+".json",JSON.stringify({test100:report("100 test cases, unseen wording",A.filter(c=>c.part==="test")),first20:report("First 20 cases",CASES),typed30:report("30 typed statements",require("./typed.js").TYPED)},null,1));

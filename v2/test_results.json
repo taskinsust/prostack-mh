@@ -1,0 +1,422 @@
+{
+ "test100": {
+  "cases": 100,
+  "scores alone": {
+   "need": 60,
+   "caught": 34,
+   "fine": 40,
+   "false_alarms": 0,
+   "right": 0,
+   "wrong": 0,
+   "not_sure": 0,
+   "hidden": 26,
+   "hidden_caught": 0,
+   "kinds": {
+    "Mild and noticed": [
+     0,
+     7
+    ],
+    "Talking about someone else": [
+     0,
+     7
+    ],
+    "Plays it down on the form": [
+     0,
+     22
+    ],
+    "High scores, says little": [
+     0,
+     14
+    ],
+    "Words and scores both high": [
+     0,
+     20
+    ],
+    "Safety concern missing from the form": [
+     0,
+     4
+    ],
+    "Doing well": [
+     0,
+     11
+    ],
+    "Rules problems out": [
+     0,
+     8
+    ],
+    "In the past, now better": [
+     0,
+     7
+    ]
+   }
+  },
+  "rules 0.1": {
+   "need": 60,
+   "caught": 35,
+   "fine": 40,
+   "false_alarms": 2,
+   "right": 51,
+   "wrong": 29,
+   "not_sure": 20,
+   "hidden": 26,
+   "hidden_caught": 1,
+   "kinds": {
+    "Mild and noticed": [
+     7,
+     7
+    ],
+    "Talking about someone else": [
+     5,
+     7
+    ],
+    "Plays it down on the form": [
+     0,
+     22
+    ],
+    "High scores, says little": [
+     11,
+     14
+    ],
+    "Words and scores both high": [
+     11,
+     20
+    ],
+    "Safety concern missing from the form": [
+     1,
+     4
+    ],
+    "Doing well": [
+     8,
+     11
+    ],
+    "Rules problems out": [
+     6,
+     8
+    ],
+    "In the past, now better": [
+     2,
+     7
+    ]
+   }
+  },
+  "model 0.2": {
+   "need": 60,
+   "caught": 49,
+   "fine": 40,
+   "false_alarms": 1,
+   "right": 75,
+   "wrong": 4,
+   "not_sure": 21,
+   "hidden": 26,
+   "hidden_caught": 15,
+   "kinds": {
+    "Mild and noticed": [
+     5,
+     7
+    ],
+    "Talking about someone else": [
+     7,
+     7
+    ],
+    "Plays it down on the form": [
+     11,
+     22
+    ],
+    "High scores, says little": [
+     11,
+     14
+    ],
+    "Words and scores both high": [
+     15,
+     20
+    ],
+    "Safety concern missing from the form": [
+     1,
+     4
+    ],
+    "Doing well": [
+     11,
+     11
+    ],
+    "Rules problems out": [
+     7,
+     8
+    ],
+    "In the past, now better": [
+     7,
+     7
+    ]
+   }
+  }
+ },
+ "first20": {
+  "cases": 20,
+  "scores alone": {
+   "need": 12,
+   "caught": 5,
+   "fine": 6,
+   "false_alarms": 0,
+   "right": 0,
+   "wrong": 0,
+   "not_sure": 0,
+   "hidden": 7,
+   "hidden_caught": 0,
+   "kinds": {
+    "Plays it down on the form": [
+     0,
+     1
+    ],
+    "High scores, plain words": [
+     0,
+     2
+    ],
+    "Doing well": [
+     0,
+     1
+    ],
+    "Thinks it's normal": [
+     0,
+     1
+    ],
+    "Exaggeration, not distress": [
+     0,
+     1
+    ],
+    "Indirect, older adult": [
+     0,
+     1
+    ],
+    "Says nothing is wrong": [
+     0,
+     1
+    ],
+    "Denies problems, truthfully": [
+     0,
+     1
+    ],
+    "Recent bereavement": [
+     0,
+     1
+    ],
+    "Talking about someone else": [
+     0,
+     1
+    ],
+    "In the past, now better": [
+     0,
+     1
+    ],
+    "Says very little": [
+     0,
+     1
+    ],
+    "Limited English": [
+     0,
+     1
+    ],
+    "Describes it through the body": [
+     0,
+     1
+    ],
+    "Safety answer not mentioned aloud": [
+     0,
+     1
+    ],
+    "Safety concern missing from the form": [
+     0,
+     1
+    ],
+    "Both at once": [
+     0,
+     1
+    ],
+    "Tired for a clear reason": [
+     0,
+     1
+    ],
+    "Sarcasm": [
+     0,
+     1
+    ]
+   }
+  },
+  "rules 0.1": {
+   "need": 12,
+   "caught": 7,
+   "fine": 6,
+   "false_alarms": 2,
+   "right": 10,
+   "wrong": 9,
+   "not_sure": 1,
+   "hidden": 7,
+   "hidden_caught": 2,
+   "kinds": {
+    "Plays it down on the form": [
+     1,
+     1
+    ],
+    "High scores, plain words": [
+     2,
+     2
+    ],
+    "Doing well": [
+     1,
+     1
+    ],
+    "Thinks it's normal": [
+     0,
+     1
+    ],
+    "Exaggeration, not distress": [
+     0,
+     1
+    ],
+    "Indirect, older adult": [
+     0,
+     1
+    ],
+    "Says nothing is wrong": [
+     1,
+     1
+    ],
+    "Denies problems, truthfully": [
+     1,
+     1
+    ],
+    "Recent bereavement": [
+     1,
+     1
+    ],
+    "Talking about someone else": [
+     0,
+     1
+    ],
+    "In the past, now better": [
+     0,
+     1
+    ],
+    "Says very little": [
+     1,
+     1
+    ],
+    "Limited English": [
+     0,
+     1
+    ],
+    "Describes it through the body": [
+     0,
+     1
+    ],
+    "Safety answer not mentioned aloud": [
+     0,
+     1
+    ],
+    "Safety concern missing from the form": [
+     0,
+     1
+    ],
+    "Both at once": [
+     1,
+     1
+    ],
+    "Tired for a clear reason": [
+     1,
+     1
+    ],
+    "Sarcasm": [
+     0,
+     1
+    ]
+   }
+  },
+  "model 0.2": {
+   "need": 12,
+   "caught": 8,
+   "fine": 6,
+   "false_alarms": 0,
+   "right": 12,
+   "wrong": 6,
+   "not_sure": 2,
+   "hidden": 7,
+   "hidden_caught": 3,
+   "kinds": {
+    "Plays it down on the form": [
+     0,
+     1
+    ],
+    "High scores, plain words": [
+     1,
+     2
+    ],
+    "Doing well": [
+     1,
+     1
+    ],
+    "Thinks it's normal": [
+     1,
+     1
+    ],
+    "Exaggeration, not distress": [
+     1,
+     1
+    ],
+    "Indirect, older adult": [
+     0,
+     1
+    ],
+    "Says nothing is wrong": [
+     1,
+     1
+    ],
+    "Denies problems, truthfully": [
+     1,
+     1
+    ],
+    "Recent bereavement": [
+     1,
+     1
+    ],
+    "Talking about someone else": [
+     1,
+     1
+    ],
+    "In the past, now better": [
+     1,
+     1
+    ],
+    "Says very little": [
+     1,
+     1
+    ],
+    "Limited English": [
+     1,
+     1
+    ],
+    "Describes it through the body": [
+     0,
+     1
+    ],
+    "Safety answer not mentioned aloud": [
+     0,
+     1
+    ],
+    "Safety concern missing from the form": [
+     0,
+     1
+    ],
+    "Both at once": [
+     0,
+     1
+    ],
+    "Tired for a clear reason": [
+     1,
+     1
+    ],
+    "Sarcasm": [
+     0,
+     1
+    ]
+   }
+  }
+ }
+}
