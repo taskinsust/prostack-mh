@@ -32,3 +32,7 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+
+# Answers people sent through the forms. These must never be published from here
+prototype/collection/*.csv
+prototype/collection/private/

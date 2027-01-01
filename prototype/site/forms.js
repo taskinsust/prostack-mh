@@ -1,5 +1,6 @@
-/* Link to the Google Form, as printed by request-form/make_form.gs. While it is empty, the page says requests aren't open and its menu entry is hidden. */
+/* Links to the two Google Forms, as printed by google-forms/make_forms.gs. While a link is empty, its page says it isn't open and its menu entry is hidden. */
 const REQUEST_FORM = "";
+const STATEMENT_FORM = "";
 
 /* The packaged test kit is not on this site. People ask for it, and it is sent to them once the request has been read. */
 function drawKit(box) {

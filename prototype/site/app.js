@@ -148,15 +148,13 @@ function drawRules() {
 }
 
 /* ---------- try your own: everything runs on this device ---------- */
-const HELP = /suicid|kill(ing)? my ?self|(hurt|harm|cut)(ing)? my ?self|self.?harm|end(ing)? (it all|my (own )?life|things for good)|take my (own )?life|(want|wish|like|hoping|ready|going) to (die|be dead)|wish i (was|were|wasn't|weren't) (dead|here|alive|gone|born)|(don't|dont|do not|didn't|not) (want|wanna|wish) to (wake up|be here|be alive|live|exist|go on|keep living)|(no|not? see an?y?|don't see (a|any|the)) (reason|point)( to| in| of)? (keep |go(ing)? on |be(ing)? )?(liv|alive|here)|better off (if i|without me|dead)|(happier|easier|better|cope|manage) (if i (was|were|wasn't|weren't)|without me)|(hoping|hope|wish) i (won't|don't|didn't|wouldn't|never) wake|disappear for good|not be in this world|think(ing)? (about|of) (dying|death)|life (isn't|is not|isnt) worth/i;
 const LOWS = { phq: [0,1,0,1,0,0,0,0,0], gad: [0,0,1,0,0,0,0] }, EGS = ["I put low numbers because I didn't want a fuss. I haven't slept properly in weeks. I cry on the way home most days. I can't stop going over everything I've done wrong.", "It's been hard to keep up. I haven't slept properly in weeks, I cry on the way home, and I can't stop going over everything I've done wrong.", "My brother is the one who can't sleep, not me. I'm eating well, work is going fine, and we're all looking forward to a week at the coast."];
-const COMMON = new Set("i the a and to of it my is in that was for but on with not have be so me at this just all feel what when can i'm don't it's i've are you had do like about up".split(" ")); let eg = 0, engine = null, own = null;
+let eg = 0, engine = null, own = null;
 $("qs").innerHTML = [["phq", "PHQ-9 (depression)", PHQ, 9], ["gad", "GAD-7 (anxiety)", GAD, 7]].map(([k, n, l, m]) => `<h3 style="margin:14px 0 6px;display:flex;justify-content:space-between">${n}<span id="t${k}"></span></h3>` + Array.from({ length: m }, (_, i) => `<div class="q" role="radiogroup" aria-label="${esc(l[i + 1])}"><span>${esc(l[i + 1])}</span><div>${[0, 1, 2, 3].map(v => `<label><input type="radio" name="${k}${i}" value="${v}" ${v ? "" : "checked"}><span>${v}</span></label>`).join("")}</div></div>`).join("")).join("");
 const answers = () => Object.fromEntries([["phq", 9], ["gad", 7]].map(([k, m]) => [k, Array.from({ length: m }, (_, i) => +document.querySelector(`[name=${k}${i}]:checked`).value)]));
 const setAnswers = a => { for (const k of ["phq", "gad"]) a[k].forEach((v, i) => document.querySelector(`[name=${k}${i}][value="${v}"]`).checked = true); };
-function problem(t) { const w = wordsOf(t), n = w.length; return n < 15 ? `Write at least 15 words. You have ${n}.` : n > 150 ? `Keep it to 150 words. You have ${n}.` : /\S+@\S+\.\S+|https?:|www\./i.test(t) || (t.match(/\d/g) || []).length >= 7 ? "Take out email addresses, links and long numbers." : w.filter(x => COMMON.has(x)).length / n < .15 ? "This check only works in English sentences." : ""; }
 function typing() { const n = wordsOf($("own").value).length; $("cnt").innerHTML = `<b class="${n > 150 ? "no" : ""}">${n}</b> of 15 to 150 words`; const a = answers(); $("tphq").textContent = sum(a.phq); $("tgad").textContent = sum(a.gad);
-  const h = HELP.test($("own").value.replace(/[\u2018\u2019]/g, "'")) || a.phq[8] > 0; if (h !== !!$("helpbox").firstChild) $("helpbox").innerHTML = h ? `<div class="help"><strong>If any of this is about you, please talk to someone now.</strong> In the US, call or text 988 at any hour, or call 911 if you're in danger. Elsewhere, call your local emergency number. This page can't help and nobody sees what you type.</div>` : ""; }
+  const h = hasHelp($("own").value) || a.phq[8] > 0; if (h !== !!$("helpbox").firstChild) $("helpbox").innerHTML = h ? `<div class="help"><strong>If any of this is about you, please talk to someone now.</strong> In the US, call or text 988 at any hour, or call 911 if you're in danger. Elsewhere, call your local emergency number. This page can't help and nobody sees what you type.</div>` : ""; }
 async function loadEngine() {
   if (engine) return engine; $("bar").hidden = false; const total = 22728048;
   const [a, b] = await Promise.all(["minilm.json", "learned.json"].map(async f => { const r = await fetch(f); if (!r.ok) throw Error(f); return r.json(); })), r = await fetch("minilm.bin"); if (!r.ok) throw Error("minilm.bin");
@@ -167,7 +165,7 @@ let busy = false;
 $("go").onclick = async () => { if (busy) return; const text = $("own").value.trim(), p = problem(text), msg = $("goMsg"); if (p) { msg.textContent = p; return; } if (!$("madeup").checked) { msg.textContent = "Tick the box to confirm that it's made up."; return; }
   busy = true; $("go").disabled = true; const c = { ...answers(), statement: text, who: "" };
   try { const e = await loadEngine(); msg.textContent = "Reading the sentences\u2026"; for (const s of LEARNED.sentences(text).slice(0, 25)) { if (!e.cache.has(s.text)) { await new Promise(r => setTimeout(r)); e.cache.set(s.text, LEARNED.feats(e.enc.embed(s.text), LEARNED.cues(s.text))); } }
-    const m = LEARNED.run(c, e.enc, e.M, e.cache); if (HELP.test(text.replace(/[\u2018\u2019]/g, "'"))) m.safetyWords = m.safety = true; const r = learnedView(c, m); msg.textContent = "";
+    const m = LEARNED.run(c, e.enc, e.M, e.cache); if (hasHelp(text)) m.safetyWords = m.safety = true; const r = learnedView(c, m); msg.textContent = "";
     $("out").innerHTML = safety(c, r) + verdict(r, "h2") + `<div class="two"><div><h3>What the model noticed</h3><blockquote>${marked(c, r, "check")}</blockquote><p class="key">${r.found.length ? "Yellow: a sentence that sounded like a current problem. Red underline: its topic was scored 0." : "No sentence sounded like a current problem."}</p></div><div><h3>Topics it heard</h3>${r.topics.length ? r.topics.map(t => `<div class="item ${t.score === 0 ? "clash" : ""}"><span>${esc(t.label)}</span><span>scored ${t.score}</span></div>`).join("") : "<p>None.</p>"}<p class="key">Topics are guesses and often land on a neighbouring one. This is a demonstration, not an assessment. It misses more than half of the problems in everyday wording.</p></div></div>`;
     $("out").scrollIntoView({ block: "start" });
   } catch (x) { $("bar").hidden = true; msg.textContent = "The model couldn't be loaded. Check your connection and press Check it again."; } busy = false; $("go").disabled = false; };
@@ -177,7 +175,7 @@ $("clr").onclick = () => { $("own").value = ""; setAnswers({ phq: Array(9).fill(
 typing();
 
 /* ---------- navigation ---------- */
-const VIEWS = ["cases", "try", "compare", "review", "rules", "kit"]; $("kitlink").hidden = !REQUEST_FORM;
+const VIEWS = ["cases", "try", "compare", "review", "rules", "write", "kit"]; $("kitlink").hidden = !REQUEST_FORM; $("writelink").hidden = !STATEMENT_FORM;
 function route() { let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = "cases"; for (const x of VIEWS) $("v-" + x).hidden = x !== v; for (const a of $("nav").children) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + v); $("nav").hidden = false; if (v === "review") drawReview(); }
 const fill = () => $("sel").innerHTML = LIST().map(c => `<option value="${c.id}">${c.id}. ${esc(c.theme)}</option>`).join(""); fill();
 $("set").onchange = e => { set = e.target.value; by = set === "20" ? "rules" : "model"; fill(); cur = LIST()[0].id; drawCase(); };
@@ -186,7 +184,7 @@ $("sel").onchange = e => { cur = +e.target.value; drawCase(); }; $("prev").oncli
 $("case").addEventListener("click", e => { const l = e.target.dataset && e.target.dataset.look; if (l) { look = l; drawCase(); } });
 $("v-compare").addEventListener("click", e => { const g = e.target.dataset && e.target.dataset.go; if (g) { set = "20"; by = "rules"; fill(); cur = +g; drawCase(); } });
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ cur, look, set, by, S }));
-const boot = d => { if (d && d.cur) { cur = d.cur; look = d.look; set = d.set || "20"; by = d.by || "rules"; S = d.S; fill(); } drawCase(); drawCompare(); drawRules(); drawKit($("v-kit")); route(); };
+const boot = d => { if (d && d.cur) { cur = d.cur; look = d.look; set = d.set || "20"; by = d.by || "rules"; S = d.S; fill(); } drawCase(); drawCompare(); drawRules(); drawWrite($("v-write"), esc); drawKit($("v-kit")); route(); };
 addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }
