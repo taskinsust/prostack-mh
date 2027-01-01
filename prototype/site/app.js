@@ -177,7 +177,7 @@ $("clr").onclick = () => { $("own").value = ""; setAnswers({ phq: Array(9).fill(
 typing();
 
 /* ---------- navigation ---------- */
-const VIEWS = ["cases", "try", "compare", "review", "rules"];
+const VIEWS = ["cases", "try", "compare", "review", "rules", "kit"]; $("kitlink").hidden = !REQUEST_FORM;
 function route() { let v = location.hash.slice(1); if (!VIEWS.includes(v)) v = "cases"; for (const x of VIEWS) $("v-" + x).hidden = x !== v; for (const a of $("nav").children) a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + v); $("nav").hidden = false; if (v === "review") drawReview(); }
 const fill = () => $("sel").innerHTML = LIST().map(c => `<option value="${c.id}">${c.id}. ${esc(c.theme)}</option>`).join(""); fill();
 $("set").onchange = e => { set = e.target.value; by = set === "20" ? "rules" : "model"; fill(); cur = LIST()[0].id; drawCase(); };
@@ -186,7 +186,7 @@ $("sel").onchange = e => { cur = +e.target.value; drawCase(); }; $("prev").oncli
 $("case").addEventListener("click", e => { const l = e.target.dataset && e.target.dataset.look; if (l) { look = l; drawCase(); } });
 $("v-compare").addEventListener("click", e => { const g = e.target.dataset && e.target.dataset.go; if (g) { set = "20"; by = "rules"; fill(); cur = +g; drawCase(); } });
 const hot = window.claude && window.claude.hot; if (hot && hot.snapshot) hot.snapshot(() => ({ cur, look, set, by, S }));
-const boot = d => { if (d && d.cur) { cur = d.cur; look = d.look; set = d.set || "20"; by = d.by || "rules"; S = d.S; fill(); } drawCase(); drawCompare(); drawRules(); route(); };
+const boot = d => { if (d && d.cur) { cur = d.cur; look = d.look; set = d.set || "20"; by = d.by || "rules"; S = d.S; fill(); } drawCase(); drawCompare(); drawRules(); drawKit($("v-kit")); route(); };
 addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
 if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
 }

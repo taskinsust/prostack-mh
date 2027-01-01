@@ -20,7 +20,7 @@ header{background:var(--plum);color:#fff}header .w{display:flex;flex-wrap:wrap;g
 nav{display:flex;flex-wrap:wrap;gap:2px 20px}nav a{color:#fff;text-decoration:none;padding:9px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#ffe45c;font-weight:600}
 .note{background:var(--mark)}.note .w{padding-block:9px;font-size:15px}main>section{padding-block:26px 56px}
 </style>
-<header><div class="w"><b>Words and scores</b><nav id="nav" aria-label="Sections"><a href="#cases">Cases</a><a href="#try">Try your own</a><a href="#compare">Results</a><a href="#review">Clinician review</a><a href="#rules">How it decides</a></nav></div></header>
+<header><div class="w"><b>Words and scores</b><nav id="nav" aria-label="Sections"><a href="#cases">Cases</a><a href="#try">Try your own</a><a href="#compare">Results</a><a href="#review">Clinician review</a><a href="#rules">How it decides</a><a href="#kit" id="kitlink" hidden>Request the data</a></nav></div></header>
 <div class="note"><div class="w"><strong>Every case is invented.</strong> No clinician has reviewed them yet. This is a research prototype and must not be used for patient care.</div></div>
 <main>
 <style>
@@ -65,7 +65,9 @@ fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:800;padding:0;mar
 </style>
 <section id="v-review" class="w" hidden></section>
 <section id="v-rules" class="w" hidden></section>
+<style>a.btn{display:inline-flex;align-items:center;text-decoration:none;color:inherit}a.btn.main{background:var(--plum);border-color:var(--plum);color:#fff}</style>
+<section id="v-kit" class="w" hidden></section>
 </main>
 <footer style="background:var(--plum);color:#fff"><div class="w" style="padding-block:24px;font-size:16px"><strong>If you're struggling yourself, this site can't help, but people can.</strong> In the US, call or text 988 at any hour, or 911 in an emergency. Elsewhere, call your local emergency number.<p style="margin-top:14px">The rules, cases and answers were drafted with an AI assistant. <a href="https://github.com/taskinsust/prostack-mh" style="color:inherit">Source code, results and limits</a></p></div></footer>
-<script src="engine.js"></script><script src="cases.js"></script><script src="model.js"></script><script src="cases500.js"></script><script src="encoder.js"></script><script src="mismatch.js"></script><script src="app.js"></script>
+<script src="engine.js"></script><script src="cases.js"></script><script src="model.js"></script><script src="cases500.js"></script><script src="encoder.js"></script><script src="mismatch.js"></script><script src="forms.js"></script><script src="app.js"></script>
 </body></html>

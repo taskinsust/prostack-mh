@@ -14,6 +14,7 @@ Results, limits and version history are in [CP-10](../CP-10-Prototype-Checkpoint
 | `rules/` | Tests for the phrase checklist 0.1, and its first recorded run |
 | `training/` | Sentence bank, case builder, model training and scoring |
 | `prostack_view/` | How ProStack-MH's saved answers for the first 20 cases were produced |
+| `request-form/` | Script that makes the data request form and emails each request |
 | `tests/` | Browser checks |
 
 ## Run it
@@ -33,6 +34,14 @@ GitHub Pages serves the `gh-pages` branch, which holds only `site/`. After chang
 git push origin "$(git subtree split --prefix=prototype/site)":refs/heads/gh-pages
 ```
 
+## Data requests
+
+The "Request the data" page links to a Google Form for a packaged test kit: the 150 cases, their draft answers and a scoring program. Each request is emailed to the owner, who replies by hand. The form checks that the email address is well formed, not who owns it.
+
+The kit itself isn't in this repository, but its cases are: 120 are on the site and 30 are in `training/typed.js`. The form shows who is interested. It doesn't keep these cases secret.
+
+To set it up, follow the steps at the top of `request-form/make_form.gs`, then put the form link in `site/forms.js`. Until then the page is closed and hidden from the menu. `node request-form/test.js` tests the script with stand-ins for Google's services.
+
 ## Rebuild it
 
 Needs Python with NumPy and scikit-learn, and Node. From `training/`, in this order:
@@ -46,7 +55,7 @@ node export.js      # site/cases500.js
 
 On 2026-12-31 this reproduced the committed cases, model and results exactly. Other library versions may differ slightly.
 
-The browser checks need Playwright and Chrome, with the site running on port 8123: `python tests/check_pages.py` and `python tests/check_review.py`.
+The browser checks need Playwright and Chrome, with the site running on port 8123: `python tests/check_pages.py`, `python tests/check_review.py` and `python tests/check_request.py`.
 
 ## Third-party model
 
