@@ -1,6 +1,8 @@
-# CP-10 — Words-and-scores prototype
+# CP-10 — Mental Health Score Check prototype
 
 **Date:** 2026-12-31  
+**Full title:** Checking depression and anxiety scores against what people say  
+**Name changed:** January 2, 2027. It was first called "Words and scores", and older commits use that name  
 **Status:** Working prototype. No clinician has reviewed the cases or the expected answers.  
 **Main result:** On 100 invented test cases, reading the words as well caught 48 of the 60 that needed follow-up, against 34 for scores alone. On 30 statements in an everyday typing style, it caught only **6 of 15**.  
 **Code:** [prototype](prototype/README.md)

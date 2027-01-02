@@ -15,7 +15,7 @@ It is led by Taskin Khaleque, a co-author of the paper, so it is an extension an
 
 ## Use this repository
 
-- **Try the prototype:** [open the live page](https://taskinsust.github.io/prostack-mh/). Its cases are invented and no clinician has reviewed them.
+- **Try the prototype, Mental Health Score Check:** [open the live page](https://taskinsust.github.io/prostack-mh/). Its cases are invented and no clinician has reviewed them.
 - **Run the prototype yourself:** it needs only Python. See the [prototype guide](prototype/README.md).
 - **Repeat the experiments:** you need your own copy of the dataset and a GPU. See [Running it](#running-it).
 - **Reuse the code:** it is under the [Apache 2.0 license](LICENSE). The [notice](NOTICE) lists what that doesn't cover, and [CITATION.cff](CITATION.cff) says how to cite it.
@@ -101,7 +101,7 @@ Dataset A is the public release by [Murarka, Radhakrishnan and Ravichandran (202
 | `CP-*-Results.json` | Totals-only results behind each table |
 | `src/prostack_mh/` | Data checks, preprocessing, metrics and the CPU baselines |
 | `kaggle/` | GPU training, stacking and final-test code, with the notebooks that ran it |
-| `prototype/` | The words-and-scores website, its invented cases and its training code |
+| `prototype/` | The Mental Health Score Check website, its invented cases and its training code |
 | `tests/` | Unit tests on invented data |
 
 ## Running it

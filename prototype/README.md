@@ -1,4 +1,6 @@
-# Words and scores: research prototype
+# Mental Health Score Check: research prototype
+
+*Checking depression and anxiety scores against what people say*
 
 A static web page that puts an invented person's PHQ-9 and GAD-7 answers beside their own words and shows when the two don't match.
 

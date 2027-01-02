@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Words and scores prototype</title>
-<meta name="claude:search" content="A research prototype that puts invented patients' PHQ-9 and GAD-7 answers beside their own words and shows when the two don't match. You can read 520 fictional cases with highlighted wording, compare the check with scores alone, type a made-up statement to check in the page, and complete a blinded clinician review. White pages, plum bands and yellow highlighter marks.">
+<title>Mental Health Score Check: checking depression and anxiety scores against what people say</title>
+<meta name="description" content="Mental Health Score Check is a research prototype: checking depression and anxiety scores against what people say. Every case is invented. Not for patient care.">
+<meta name="claude:search" content="Mental Health Score Check, a research prototype that puts invented patients' PHQ-9 and GAD-7 answers beside their own words and shows when the two don't match. You can read 520 fictional cases with highlighted wording, compare the check with scores alone, type a made-up statement to check in the page, and complete a blinded clinician review. White pages, plum bands and yellow highlighter marks.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17101a);--ink:light-dark(#1d1720,#f4eef5);--soft:light-dark(#655a69,#b9adbd);--line:light-dark(#ded6e0,#3e3043);--panel:light-dark(#f6f1f7,#231a27);--plum:light-dark(#4a1c50,#341339);--mark:light-dark(#ffe45c,#7a6400);--red:light-dark(#c42a17,#ff8b78);--redbg:light-dark(#c42a17,#8f2415);--anx:light-dark(#0f5fb8,#7fb5f5);--dep:light-dark(#8a2f96,#dc9be6)}
@@ -16,11 +17,11 @@ select,textarea,input[type=text]{width:100%;min-height:44px;padding:9px 11px;bor
 [hidden]{display:none!important}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--plum);color:#fff}header .w{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:12px}header b{font-size:19px;margin-inline-end:auto}
+header{background:var(--plum);color:#fff}header .w{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:12px}header .name{margin-inline-end:auto}header b{display:block;font-size:20px;line-height:1.25}header .name span{font-size:15px;opacity:.9}
 nav{display:flex;flex-wrap:wrap;gap:2px 20px}nav a{color:#fff;text-decoration:none;padding:9px 0;border-bottom:3px solid transparent}nav a[aria-current]{border-color:#ffe45c;font-weight:600}
 .note{background:var(--mark)}.note .w{padding-block:9px;font-size:15px}main>section{padding-block:26px 56px}
 </style>
-<header><div class="w"><b>Words and scores</b><nav id="nav" aria-label="Sections"><a href="#cases">Cases</a><a href="#try">Try your own</a><a href="#compare">Results</a><a href="#review">Clinician review</a><a href="#rules">How it decides</a></nav></div></header>
+<header><div class="w"><div class="name"><b>Mental Health Score Check</b><span>Checking depression and anxiety scores against what people say</span></div><nav id="nav" aria-label="Sections"><a href="#cases">Cases</a><a href="#try">Try your own</a><a href="#compare">Results</a><a href="#review">Clinician review</a><a href="#rules">How it decides</a></nav></div></header>
 <div class="note"><div class="w"><strong>Every case is invented.</strong> No clinician has reviewed them yet. This is a research prototype and must not be used for patient care.</div></div>
 <main>
 <style>
