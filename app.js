@@ -113,7 +113,7 @@ function rows() {
   return out.map(l => l.map(v => { v = String(v); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; }).join(",")).join("\r\n");
 }
 async function download() {
-  const name = "words-and-scores-review.csv", text = "\ufeff" + rows();
+  const name = "mental-health-score-check-review.csv", text = "\ufeff" + rows();
   try { if (window.claude && window.claude.use) { const d = await window.claude.use("downloads"); if (!d) throw 0; await d.save({ filename: name, data: new Blob([text], { type: "text/csv" }) }); }
     else { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
     $("msg").textContent = "Saved as " + name + "."; } catch { $("msg").textContent = "The file wasn't saved. Use Copy answers and paste them into an email instead."; }
