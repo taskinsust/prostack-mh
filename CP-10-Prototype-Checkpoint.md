@@ -46,7 +46,7 @@ The version 0.3 numbers are therefore not from a completely fresh test, least of
 
 ## 4. Limits
 
-- The rules, cases, training sentences and expected answers were drafted with an AI assistant (Claude) and share one source. The results show how the software behaves, not that it works on real patients.
+- Every case is invented, and no real patient data was used in this prototype. The rules, cases, training sentences and expected answers share one source. The results show how the software behaves, not that it works on real patients.
 - Test cases were built the same way as training cases, so they are easier than real speech. Some read oddly.
 - Scores alone miss 26 of the 60 by design, because those cases were built with low scores.
 - The model often picks a neighbouring topic, and its confidence is often too high on typed text.

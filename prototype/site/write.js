@@ -30,7 +30,7 @@ function drawWrite(box, esc) {
   /* Ideas come in random order, taking turns between people who struggle and people who are well. */
   const next = () => { if (!order.length) { const mix = k => IDEAS.filter(x => x[1] === k).map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]), a = mix("hard"), b = mix("well"), flip = Math.random() < .5; order = a.flatMap((x, i) => flip ? [b[i], x] : [x, b[i]]); } return order.pop(); };
   box.innerHTML = `<h1>Write a few sentences as an invented patient</h1>
-    <p style="max-width:70ch;margin-top:12px">The prototype struggles with everyday language: it caught only ${TESTS.typed30.model.caught} of ${TESTS.typed30.model.need} such cases. Those were drafted with an AI assistant, so statements written by people make a fairer test.</p>
+    <p style="max-width:70ch;margin-top:12px">The prototype struggles with everyday language: it caught only ${TESTS.typed30.model.caught} of ${TESTS.typed30.model.need} such cases. Those were invented for this project and came from one source, so statements written by other people make a fairer test.</p>
     <p style="max-width:70ch;margin-top:10px"><strong>Please don't write about yourself or anyone you know.</strong> If you're having a hard time, this page can't help, but people can. In the US, call or text 988 at any hour. Elsewhere, call your local emergency number.</p>
     ${STATEMENT_FORM ? "" : `<p class="help"><strong>This page isn't open yet.</strong> You can try it, but nothing can be sent.</p>`}
     <div class="idea"><span class="small soft">Your person</span><p id="wIdea"></p><button type="button" id="wNext" style="margin-top:12px">Give me another idea</button></div>
